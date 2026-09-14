@@ -52,7 +52,7 @@
 - 旧统一工程与公开审计：baseline PASS。
 - 源码发布、独立clone与源码tar恢复：已核对精确提交及文件哈希。
 - GitHub独立报告构建与解压版报告构建：PASS。
-- Lean独立冷构建：以[运行34846808565](https://github.com/subfish-zhou/q2-research/actions/runs/34846808565)最终真实状态、源码和公理回执为准，本页不预先声明PASS。
+- Lean独立冷构建：PASS；[运行34846808565](https://github.com/subfish-zhou/q2-research/actions/runs/34846808565)的构建与直接公开审计均退出0。测试提交为8e70728，后续交接补充未改整个Lean目录；完整来源与范围见[迁移验收](../verification/MIGRATION_ACCEPTANCE.json)。未额外执行全库leanchecker。
 - 后续分拣与补充原件：[HISTORY_SUPPLEMENT.md](HISTORY_SUPPLEMENT.md)；其中历史脚本、蓝图和旧Lean不是新增验收成果。
 - 旧数据删除：未授权、未执行；源码发布不等于整根可删。
 

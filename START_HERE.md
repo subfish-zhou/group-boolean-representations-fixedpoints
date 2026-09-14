@@ -44,4 +44,4 @@ python3 Lean/scripts/verify_closeout.py
 
 脚本按自身位置定位 Lean 根；会构建指定目标、重新 elaboration 公开审计、核选定公理锥与隔离检查，不只是读一个旧 PASS。它使用 Linux 的 `taskset` 和 Python CPU affinity 接口；工具链与依赖锁定见 [Lean/](Lean/)，不要用 `lake update` 代替复现。
 
-既有机器成功仅为 **baseline**。源码已经发布并独立clone／解压核对；GitHub独立报告构建及解压版报告构建通过。Lean冷构建的最终结果须单独核对 [Full verification 运行](https://github.com/subfish-zhou/q2-research/actions/runs/34846808565)，不从其他检查推断成功。新增历史材料见 [补充说明](research/HISTORY_SUPPLEMENT.md)。重跑时同时核本次命令退出、对应日志与提交，不凭残留PASS文件验收；不要同时启动第二份昂贵构建。
+既有机器成功仅为 **baseline**。源码已经发布并独立clone／解压核对；GitHub独立报告构建及解压版报告构建通过。Lean独立冷构建也已通过，构建、公开审计、公理锥和隔离回执已下载核对；测试提交及后续源码不变关系见 [迁移验收](verification/MIGRATION_ACCEPTANCE.json)。这不解决一般FPF，也不消除显式数学前提。新增历史材料见 [补充说明](research/HISTORY_SUPPLEMENT.md)。重跑时同时核本次命令退出、对应日志与提交，不凭残留PASS文件验收；不要同时启动第二份昂贵构建。

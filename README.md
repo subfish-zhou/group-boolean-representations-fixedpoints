@@ -23,6 +23,10 @@
 - [原基线验收](verification/baseline/README.md)：是原始验收证据，不冒充新机器的运行结果。
 - [补充分拣与历史恢复](research/HISTORY_SUPPLEMENT.md)：补齐遗漏全文、精选有限数据和历史修订；压缩历史不进入默认数学入口。
 
+## 迁移验收
+
+GitHub独立环境已完成锁定依赖准备、项目冷构建、45个选定公开声明的公理审计及历史隔离检查；报告独立构建也通过。详见[实际迁移回执](verification/MIGRATION_ACCEPTANCE.json)。后续历史补充没有改变已测Lean源码，恢复另行实测。此结论不等于一般Q2fpf已解决，也不代表全库额外leanchecker重放。
+
 ## 重建
 
 支持 Linux。先安装 `elan`，再在新 clone 中运行：
