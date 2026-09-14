@@ -1,6 +1,9 @@
 name: Full verification
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - .github/workflows/full-verification.yml
 permissions:
   contents: read
 concurrency:
@@ -33,6 +36,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-verification-${{ github.sha }}
+          include-hidden-files: true
           path: |
             Lean/.lake/build/closeout-verification/*.json
             Lean/.lake/build/closeout-verification/*.log
