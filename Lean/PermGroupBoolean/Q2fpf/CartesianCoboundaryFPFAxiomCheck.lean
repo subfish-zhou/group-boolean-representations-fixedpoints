@@ -1,0 +1,11 @@
+import PermGroupBoolean.Q2fpf.CartesianCoboundaryFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#print axioms cartesianCoboundaryMap_fixedPointFree
+#print axioms Sym_cartesianCoboundaryMap_eq_cartesianCoboundarySubgroup
+#print axioms cartesianCoboundarySubgroup_fpfRepresentable
+
+end PermGroupBoolean.Q2fpf

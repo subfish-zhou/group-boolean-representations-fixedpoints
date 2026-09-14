@@ -1,0 +1,22 @@
+import PermGroupBoolean.Q2fpf.SourceStabilizerTargetSupply
+
+open PermGroupBoolean.Q2fpf
+
+#check PermGroupBoolean.Q2fpf.sourceStabilizer
+#check PermGroupBoolean.Q2fpf.SourceOrbitLabel.baseValue_fixedTarget
+#check PermGroupBoolean.Q2fpf.fixedTarget_transport_eq
+#check PermGroupBoolean.Q2fpf.sourceOrbitLabelOfFixedTarget
+#check PermGroupBoolean.Q2fpf.canonicalComplementActiveFPFLabel
+#check PermGroupBoolean.Q2fpf.canonicalZeroOrbitFPFLabel_not_active
+#check PermGroupBoolean.Q2fpf.canonicalOneOrbitFPFLabel_not_active
+#check PermGroupBoolean.Q2fpf.fixedTargetsEquivOrbitFunctions
+#check PermGroupBoolean.Q2fpf.card_fixedTargets
+
+#print axioms PermGroupBoolean.Q2fpf.SourceOrbitLabel.baseValue_fixedTarget
+#print axioms PermGroupBoolean.Q2fpf.fixedTarget_transport_eq
+#print axioms PermGroupBoolean.Q2fpf.sourceOrbitLabelOfFixedTarget
+#print axioms PermGroupBoolean.Q2fpf.canonicalComplementActiveFPFLabel
+#print axioms PermGroupBoolean.Q2fpf.canonicalZeroOrbitFPFLabel_not_active
+#print axioms PermGroupBoolean.Q2fpf.canonicalOneOrbitFPFLabel_not_active
+#print axioms PermGroupBoolean.Q2fpf.fixedTargetsEquivOrbitFunctions
+#print axioms PermGroupBoolean.Q2fpf.card_fixedTargets

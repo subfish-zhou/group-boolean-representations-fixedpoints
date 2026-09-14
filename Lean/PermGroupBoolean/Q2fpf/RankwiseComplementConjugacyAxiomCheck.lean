@@ -1,0 +1,65 @@
+import PermGroupBoolean.Q2fpf.RankwiseComplementConjugacy
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+#check ComplementSymmetricBits
+#check rankwiseComplement
+#check rankwiseComplement_rightAct
+#check rankwiseComplement_natural
+#check rankwiseComplement_involutive
+#check rankwiseComplement_bijective
+#check rankwiseComplementEquiv
+#check rankwiseComplementEquiv_apply
+#check rankwiseComplementEquiv_symm_apply
+#check rankwiseComplementEquiv_self_apply
+#check rankwiseComplementEquiv_rightAct
+
+#check postRankwiseComplement
+#check preRankwiseComplement
+#check rankwiseComplementComposite
+#check Sym_postRankwiseComplement_eq
+#check Sym_preRankwiseComplement_eq
+#check Sym_rankwiseComplementComposite_eq
+
+#check FixedPointFree_postRankwiseComplement_iff
+#check FixedPointFree_preRankwiseComplement_iff
+#check FixedPointFree_rankwiseComplementComposite_iff
+#check FixedPointFree_postRankwiseComplement_of_avoidance
+#check FixedPointFree_preRankwiseComplement_of_avoidance
+#check FixedPointFree_rankwiseComplementComposite_of_avoidance
+#check FPFRepresentable_postRankwiseComplement_on_Sym
+#check FPFRepresentable_preRankwiseComplement_on_Sym
+#check FPFRepresentable_rankwiseComplementComposite_on_Sym
+#check FPFRepresentable_postRankwiseComplement_of_Sym_eq
+#check FPFRepresentable_preRankwiseComplement_of_Sym_eq
+#check FPFRepresentable_rankwiseComplementComposite_of_Sym_eq
+
+#print axioms ComplementSymmetricBits
+#print axioms rankwiseComplement
+#print axioms rankwiseComplement_rightAct
+#print axioms rankwiseComplement_involutive
+#print axioms rankwiseComplement_bijective
+#print axioms rankwiseComplementEquiv
+#print axioms rankwiseComplementEquiv_apply
+#print axioms rankwiseComplementEquiv_symm_apply
+#print axioms rankwiseComplementEquiv_self_apply
+#print axioms rankwiseComplementEquiv_rightAct
+#print axioms postRankwiseComplement
+#print axioms preRankwiseComplement
+#print axioms rankwiseComplementComposite
+#print axioms Sym_postRankwiseComplement_eq
+#print axioms Sym_preRankwiseComplement_eq
+#print axioms Sym_rankwiseComplementComposite_eq
+#print axioms FixedPointFree_postRankwiseComplement_iff
+#print axioms FixedPointFree_preRankwiseComplement_iff
+#print axioms FixedPointFree_rankwiseComplementComposite_iff
+#print axioms FixedPointFree_postRankwiseComplement_of_avoidance
+#print axioms FixedPointFree_preRankwiseComplement_of_avoidance
+#print axioms FixedPointFree_rankwiseComplementComposite_of_avoidance
+#print axioms FPFRepresentable_postRankwiseComplement_on_Sym
+#print axioms FPFRepresentable_preRankwiseComplement_on_Sym
+#print axioms FPFRepresentable_rankwiseComplementComposite_on_Sym
+#print axioms FPFRepresentable_postRankwiseComplement_of_Sym_eq
+#print axioms FPFRepresentable_preRankwiseComplement_of_Sym_eq
+#print axioms FPFRepresentable_rankwiseComplementComposite_of_Sym_eq

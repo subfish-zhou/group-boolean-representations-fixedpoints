@@ -1,0 +1,28 @@
+import PermGroupBoolean.Q2fpf.FourColourOwnerEscape
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open LowerShadowStorage
+
+#check colourBit0Root
+#check colourBit1Root
+#check colourRoot_escape_of_transport
+#check colourRoot_Sym_escape_of_transport
+#check PairwiseDisjointPackets
+#check exactColourRootMembership_of_pairwiseDisjoint
+#check PacketPartitionOn
+#check PacketPartitionOn.existsUnique_owner
+#check PacketPartitionOn.exactColourRootMembership
+#check finiteOwners_pointwise_colourRoot_Sym_escape
+#check finiteOwners_disjoint_colourRoot_Sym
+
+#print axioms colourRoot_escape_of_transport
+#print axioms colourRoot_Sym_escape_of_transport
+#print axioms exactColourRootMembership_of_pairwiseDisjoint
+#print axioms PacketPartitionOn.exactColourRootMembership
+#print axioms finiteOwners_pointwise_colourRoot_Sym_escape
+
+end PermGroupBoolean.Q2fpf

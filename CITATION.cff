@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the relevant manuscript and its exact theorem scope; this repository does not claim a general Q2fpf solution."
+title: "Q2 Boolean permutation-group research handoff"
+type: software
+authors:
+  - family-names: Zhou
+    given-names: Ziyu
+repository-code: "https://github.com/subfish-zhou/q2-research"
+url: "https://github.com/subfish-zhou/q2-research"
+abstract: "Lean formalization, core manuscripts, and curated research history with explicit proof and trust boundaries."

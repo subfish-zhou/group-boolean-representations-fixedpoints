@@ -1,0 +1,13 @@
+import PermGroupBoolean.Q2fpf.MapClosure
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms mapClosure
+#print axioms mem_mapClosure_iff
+#print axioms subgroup_le_mapClosure
+#print axioms mapClosure_eq_of_representable
+#print axioms permutationKernelFixesAll_mem_mapClosure_of_eval_covers_gMaps
+#print axioms permutationKernelFixesAll_mem_G_of_representable_of_eval_covers_gMaps
+#print axioms bundledGMaps_kernel_eq_mapClosure
+#print axioms allBooleanMaps_kernel_mem_G_of_representable
+#print axioms bundledGMaps_kernel_mem_G_of_representable

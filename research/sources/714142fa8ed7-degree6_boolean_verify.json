@@ -1,0 +1,8 @@
+{
+  "actual_subgroups": 1455,
+  "all_passed": true,
+  "failures": [],
+  "representable_implies_fpf": true,
+  "results_sha256": "777ec3fcab92cfc99a4c23c78b7a5131c4e2184dc4e7e87ec8f8c86deefc5994",
+  "verified_classes": 56
+}

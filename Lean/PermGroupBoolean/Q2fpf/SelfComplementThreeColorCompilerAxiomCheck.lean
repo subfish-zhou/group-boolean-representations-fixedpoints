@@ -1,0 +1,19 @@
+import PermGroupBoolean.Q2fpf.SelfComplementThreeColorCompiler
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms selfComplementThreeColorCompiler
+#print axioms selfComplementThreeColorCompiler_G_equivariant
+#print axioms selfComplementThreeColorCompiler_fixedPointFree
+
+#print axioms colorZeroLocus_iff_compiler_eq_zero
+#print axioms colorOneLocus_iff_compiler_eq_one
+#print axioms colorTwoLocus_iff_compiler_eq_complement
+
+#print axioms mem_coloredFamilyStabilizer_of_mem_Sym
+#print axioms mem_outsidePayloadStabilizer_of_mem_Sym
+#print axioms Sym_selfComplementThreeColorCompiler_eq_of_colored_outside_exact
+
+#print axioms selfComplementThreeColorCompilerComplementBackground_G_equivariant
+#print axioms selfComplementThreeColorCompilerComplementBackground_fixedPointFree
+#print axioms selfComplementThreeColorCompilerComplementBackground_finalVisible

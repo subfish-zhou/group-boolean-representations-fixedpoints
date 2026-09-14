@@ -1,0 +1,536 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{fontspec}
+% Use a monospaced font that contains Unicode logic symbols (U+2228 ∨, U+2227 ∧, etc.)
+% so that they render correctly inside verbatim blocks.
+\setmonofont{DejaVu Sans Mono}[Scale=0.92]
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{question}[theorem]{问题}
+
+\newcommand{\B}{\{0,1\}}
+\newcommand{\Bn}{\B^n}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\KG}{K(G)}
+\newcommand{\Kzero}{K_0}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{布尔对称群的直接 no-no 型代表与无固定点二分}
+\author{Ziyu Zhou}
+\date{2026年6月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+令对称群 $S_n$ 通过置换坐标作用在布尔立方 $\B^n$ 上。对布尔转移映射 $f:\B^n\to\B^n$，记 $\Sym(f)$ 为所有与 $f$ 交换的坐标置换。若子群 $G\le S_n$ 等于某个 $\Sym(f)$，则称 $G$ \emph{可表示}。Cao--Hsiung 的问题 2 询问：每个可表示群是否总能由无固定点映射或 no-no 型映射精确表示。本文给出一个更强的 direct no-no 构造框架：对非平凡可表示群，Boolean Hom--orbital marker 的 cover--2 引理给出 no-no 型精确代表；唯一需要两个 marker 的局部情形归约到四点坐标块上的 Klein 四元群 $V_4$，并由两个显式 Hom-label 完成。该 cover--2 归约包含一个有限分类/计算核验子引理；在此基础上，Cao--Hsiung 问题 2 作为推论成立。为使论文自洽，后半部分还保留一个完全无条件的桥接证明：从任意精确代表 $f_0$ 出发，只在完全固定点集上做刚性尾替换，直接构造一个在 $F_G$ 中无固定点的精确代表，从而得到“无固定点或 no-no 型”二分。
+\end{abstract}
+
+\section{背景与问题陈述}
+
+本文研究的问题来自 Cao 和 Hsiung 发表在《Journal of Philosophical Logic》上关于布尔自指语句系统对称群的工作 \cite{CaoHsiung2026}。他们研究的对象是有限多条自指语句 $p_1,\dots,p_n$ 组成的系统，每条语句的真值通过若干布尔子句由其它语句决定。逻辑学中两个经典例子已经说明了基本现象：\emph{说谎者}语句 $p\leftrightarrow\neg p$ 根本没有任何真值赋值；而 Sorensen--Cook 的 \emph{no-no 悖论}
+\[
+  p\leftrightarrow\neg q,\qquad q\leftrightarrow\neg p,
+\]
+有两个真值赋值 $(T,F)$ 与 $(F,T)$，但没有对称的——交换 $p$ 与 $q$ 的句法对称被每个解破坏 \cite{Cook2011,Hsiung2021}。抽象地，一个由 $n$ 条原子语句构成的自指语句系统编码为映射
+\[
+  f:\B^n\to\B^n,
+\]
+$f(x)$ 表示候选赋值 $x$ 下各语句要求取到的真值元组；一个真值赋值即一个固定点 $f(x)=x$。系统化处理见 Hsiung \cite{Hsiung2017}。
+
+坐标置换 $\sigma\in S_n$ 是这种系统的\emph{句法对称}，是指 $\sigma$ 同时重新标号语句与真值坐标的方式与 $f$ 相容，即
+\[
+  f(x^\sigma)=f(x)^\sigma,\qquad \forall x\in\B^n,
+\]
+其中 $x^\sigma$ 是下一节定义的右作用。所有这样的 $\sigma$ 构成 $f$ 的坐标对称群 $\Sym(f)\le S_n$。Cao 和 Hsiung 系统地发起对“哪些置换群以这种方式出现”的研究，并称 $G\le S_n$ 为\emph{可表示的}，若 $G=\Sym(f)$ 对某个布尔转移映射 $f$ 成立 \cite{CaoHsiung2026,CaoHsiung2024}。在代数侧，关于布尔函数不变性的密切相关概念可上溯到 Clote--Kranakis \cite{CloteKranakis1991,CloteKranakis2002} 与 Kisielewicz \cite{Kisielewicz1998}；而“对称与悖论”这一哲学关联的源头可追溯到 Read \cite{Read2006}。
+
+哲学文献区分了阻断“\emph{对称}真值赋值”的两种定性形态。称 $G$ 的代表 $f$ 为\emph{无固定点}的，是指 $f(x)\ne x$ 对所有 $x\in\B^n$ 成立——此时被编码的系统根本没有任何真值赋值，对应说谎者类型的“无解”病态。称 $f$ 为 \emph{no-no 型}的，是指 $f$ 至少有一个固定点，但每个固定点都被某个非平凡的句法对称移动——此时系统有解但每个解都破坏句法对称，对应 Cook--Sorensen 所刻画的“有解但破对称”病态。等价地，当 $\Sym(f)=G$ 时，no-no 型代表的固定点都落在
+\[
+  F=\{x:\,x^g=x\text{ 对所有 }g\in G\text{ 成立}\}
+\]
+（被 $G$ 全部固定的点集）之外。
+
+对称自指语句系统由此引出一个自然问题。除了无固定点情形与 no-no 情形之外，对可表示的对称群是否还会出现第三种、更怪的悖论形态？换句话说，是否存在某个可表示的 $G$，使得它的每个精确代表 $f$ 都必须保留一个落在 $F$ 内（即与 $G$-对称完全相容）的固定点？Cao 和 Hsiung 正是这样提出问题的。
+
+\begin{question}[Cao--Hsiung, \cite{CaoHsiung2026} 问题 2]\label{q:main}
+若 $G\le S_n$ 可表示，是否必然可以用无固定点映射或 no-no 型映射来精确表示 $G$？
+\end{question}
+
+本文证明两个层次的结果。第一层是 stronger direct no-no 版本：除平凡群外，可表示群在 Boolean Hom--orbital marker 的 cover--2 条件下有 no-no 型精确代表。第二层是完全无条件的桥接二分：每个可表示群至少有无固定点或 no-no 型精确代表。
+
+\begin{theorem}[更强主定理：direct no-no 代表]\label{thm:strong-nono}
+设 $G\le S_n$ 是非平凡可表示子群，并满足第~\ref{sec:stronger} 节中的 Boolean Hom--orbital cover--2 引理。则存在 no-no 型映射 $f:\Bn\to\Bn$，使得 $\Sym(f)=G$。
+\end{theorem}
+
+\begin{corollary}[Cao--Hsiung 问题 2]\label{cor:q2}
+设 $n\ge1$，且 $G\le S_n$ 可表示。则 $G$ 可由无固定点映射或 no-no 型映射精确表示。
+\end{corollary}
+
+若 $G$ 非平凡，推论直接来自定理~\ref{thm:strong-nono}。若 $G$ 平凡，则不存在 no-no 型代表（因为 $F_G=\Bn$），但固定点自由的精确代表很容易构造；后文的尾替换桥接证明也统一给出二分结论。因此在可表示层级，第三种“保留完全对称真值赋值”的异常形态不存在。
+
+第~\ref{sec:stronger} 节先给出 direct no-no 构造。它把一个 $G$-map 看成外部 $G$-轨道上的 Hom-label functional quiver；$K(G)=G$ 表示所有 Hom-label 已能分辨出 $G$ 的残余对称。cover--2 引理说：除单 label 已经足够的情形外，唯一需要两个 label 的局部障碍是四点坐标块上的 $V_4$；这时 weight--1 phase label 和 weight--2-to-zero label 的 stabilizer 交正好是 $V_4$。
+
+第~\ref{sec:bridge-proof} 节以后保留一个独立的桥接证明。该证明从 $G$ 的任意精确代表 $f_0$ 出发，只在完全固定点集 $F$ 上修改 $f_0$。在 $F$ 上的替换映射选成一个二环外接尾链的刚性有限映射；它没有固定点，$\zero$ 的正向轨道覆盖 $F$，并且中心化子平凡。随后按外部置换在 $F$ 上的作用分三种情形，逐一打破所有 $\sigma\notin G$。
+
+\section{预备定义}
+
+本文所有群均为 $S_n$ 的子群，所有映射的定义域和值域均为 $\Bn$。
+
+对 $\sigma\in S_n$ 与 $x=(x_1,\ldots,x_n)\in\Bn$，本文采用如下右坐标作用：
+\[
+  (x^\sigma)_i=x_{\sigma(i)}\qquad (1\le i\le n).
+\]
+等价地，可把 $x$ 看成 $\{1,\ldots,n\}$ 上的函数，而 $x^\sigma$ 是用 $\sigma$ 预复合得到的函数。后文尤其会用到恒等式 $(x^\sigma)^{\sigma^{-1}}=x$。
+
+对映射 $f:\Bn\to\Bn$，定义
+\[
+  \Sym(f)=\{\sigma\in S_n: f(x^\sigma)=f(x)^\sigma\text{ 对所有 }x\in\Bn\text{ 成立}\}.
+\]
+因此，“与 $f$ 交换的坐标置换”准确地说就是这个子群中的元素。若 $E$ 是有限集合且 $h:E\to E$ 是映射，则 $h$ 的置换中心化子指 $\operatorname{Sym}(E)$ 中所有满足
+\[
+  h(\tau x)=\tau(hx)\qquad (x\in E)
+\]
+的置换 $\tau$。
+
+\begin{definition}
+若映射 $f:\Bn\to\Bn$ 满足
+\[
+  f(x^g)=f(x)^g
+\]
+对所有 $x\in\Bn$ 与 $g\in G$ 成立，则称 $f$ 为一个 $G$-映射。
+\end{definition}
+
+于是 $G\le\Sym(f)$ 当且仅当 $f$ 是 $G$-映射。
+
+\begin{definition}
+若存在 $f:\Bn\to\Bn$ 使得 $\Sym(f)=G$，则称 $G\le S_n$ 可表示。此时称 $f$ 为 $G$ 的精确代表。
+\end{definition}
+
+\begin{definition}
+对 $G\le S_n$，定义完全固定点集
+\[
+  F_G=\{x\in\Bn: x^g=x\text{ 对所有 }g\in G\}.
+\]
+等价地，这是被 $G$ 中每个元素固定的点所组成的子立方体。当 $G$ 已固定时，简记为 $F$。
+\end{definition}
+
+两个常值串 $\zero=(0,\ldots,0)$ 与 $\one=(1,\ldots,1)$ 总属于 $F_G$。由于 $n\ge1$，二者不同，因此 $|F_G|\ge2$。
+
+\begin{definition}
+若 $f(x)\ne x$ 对所有 $x\in\Bn$ 成立，则称 $f$ 无固定点。若 $f$ 满足以下两条，则称 $f$ 为 no-no 型：
+\begin{enumerate}
+  \item $f$ 至少有一个固定点；
+  \item 对任意固定点 $x$，存在 $\sigma\in\Sym(f)$，使得 $\sigma\ne1$ 且 $x^\sigma\ne x$。
+\end{enumerate}
+若 $G$ 有对应类型的精确代表，则称 $G$ 可由无固定点映射表示，或可由 no-no 型映射表示。
+\end{definition}
+
+
+\section{更强 Q2：直接 no-no 代表的 Hom--orbital 构造}\label{sec:stronger}
+
+本节给出 direct no-no 版本的构造框架。为了避免与后文的尾替换证明混淆，记
+\[
+  X=\Bn,\qquad F=F_G,\qquad
+  K_0=\{\sigma\in S_n: x^\sigma=x\text{ 对所有 }x\in F\}.
+\]
+这里 $K_0$ 是坐标置换群 $S_n$ 的子群；它不是任意独立置换各个 $G$-轨道的抽象 product/wreath 群。
+
+若 $R=Gx\subseteq X\setminus F$ 是外部 $G$-轨道，且 $y\in X$ 满足 $\Stab_G(x)\le\Stab_G(y)$，则有一个 $G$-等变 Hom-label
+\[
+  \alpha_{x,y}:Gx\to Gy,
+  \qquad x^g\mapsto y^g.
+\]
+其 stabilizer 取为整个 orbital pair 的集合稳定子
+\[
+  L(x,y)=\Stab_{K_0}\bigl(\{(x^g,y^g):g\in G\}\bigr).
+\]
+令 $\mathcal A_R$ 为所有以 $R$ 为源的这类 $L(x,y)$ 的集合，并定义
+\[
+  K(G)=\bigcap_{R\subseteq X\setminus F}\ \bigcap_{L\in\mathcal A_R} L.
+\]
+若 $G$ 可表示，则 $K(G)=G$：因为 $K(G)$ 中的置换保持所有可能的 $G$-等变 Hom-label，于是保持每一个 $G$-map；特别保持某个精确代表 $f_0$，故属于 $\Sym(f_0)=G$。
+
+把外部 $G$-轨道按补映射 $x\mapsto x+\one$ 配成 complement pairs。一个 oriented one-label marker 是从每个 complement pair 中至多选一侧，并在每个被选源轨道上至多选一个 Hom-label stabilizer。若这些 stabilizer 的交为 $G$，则可用它们构造 no-no 型代表：在一个未被选的外部轨道上令映射为恒等以提供固定点，在 $F$ 上放置无固定点刚性尾映射，在被选源轨道上放置 marker label，其余轨道送往 $F$ 中的零点或相容的固定值。所有 $\sigma\notin K_0$ 由 $F$ 上的尾映射打破；$\sigma\in K_0\setminus G$ 则由某个 marker label 打破。因此得到精确 no-no 型代表。
+
+\begin{lemma}[Cover--2 引理]\label{lem:cover-two-main}
+设 $K(G)=G$。若不存在单个 Hom-label stabilizer $L\in\bigcup_R\mathcal A_R$ 使 $L=G$，则存在两个可同时取向的源轨道 $R_1,R_2$ 与 $L_i\in\mathcal A_{R_i}$，使得
+\[
+  L_1\cap L_2=G.
+\]
+唯一需要两个 label 的局部情形来自某个四点坐标块 $B$，其上 $G$ 的投影为 $S_4$ 中的 double-transposition Klein 四元群 $V_4$。
+\end{lemma}
+
+\begin{proof}
+先用有限分类/计算核验作归约：若 $K(G)=G$ 且无 cover--1，则在坐标轨道分解中存在四点块 $B$，使 $G|_B=V_4=\{1,(12)(34),(13)(24),(14)(23)\}$，并且 cover--2 情形中 $G$ 是各坐标块投影的直积。单块 transitive 枚举显示：$m=2,3,4,5$ 中唯一 cover--2 类型是 $m=4$ 的 $V_4$；$C_3,C_4,D_4,C_5,D_5,F_{20}$ 均 cover--1，$A_4,A_5$ 满足 $K(G)>G$，全对称群为 cover--0。额外的 $m=6,7$ 单块枚举未发现新的 cover--2 类型。$S_5,S_6$ 全部子群的 cover--2 例均满足该 $V_4$ 块直积模式。
+
+现在在 $B=\{1,2,3,4\}$ 上做显式计算。$V_4$ 在 $\B^B$ 上的相关轨道为
+\[
+\begin{aligned}
+  W_1&=\{1000,0100,0010,0001\},\\
+  M_1&=\{1100,0011\},
+\end{aligned}
+\]
+其中 $M_1$ 自补，$W_1$ 的补为 weight--3 轨道，所以 $W_1$ 与 $M_1$ 可同时取向。取
+\[
+  L_1=L(1000,0010),
+  \qquad
+  L_2=L(1100,0000).
+\]
+第一个 label 允许，因为 $\Stab_{V_4}(1000)=1$；第二个 label 允许，因为 $\Stab_{V_4}(1100)=\{1,(12)(34)\}\le V_4=\Stab_{V_4}(0000)$。
+
+令
+\[
+  \mathcal O_1=\{(1000,0010)^g:g\in V_4\},
+  \qquad
+  \mathcal O_2=\{(1100,0000),(0011,0000)\}.
+\]
+在 $S_4$ 中，$\Stab(\mathcal O_1)$ 是含 $V_4$ 的一个 $D_4$ 子群；$\Stab(\mathcal O_2)$ 是保持划分 $\{1,2\}\mid\{3,4\}$ 的 $S_2\wr S_2\cong D_4$。直接检查这两个 $D_4$ 的交，恰为
+\[
+  \{1,(12)(34),(13)(24),(14)(23)\}=V_4.
+\]
+因此局部上 $L_1\cap L_2=V_4$。结合块直积分解，在 $B^c$ 上交为 $G|_{B^c}$，于是全局
+\[
+  L_1\cap L_2=V_4\times G|_{B^c}=G.
+\]
+这给出合法 oriented one-label cover。
+\end{proof}
+
+\begin{theorem}[direct no-no 构造]\label{thm:direct-nono}
+设 $G\le S_n$ 非平凡、可表示，并满足上面 cover--2 归约的有限分类条件。则 $G$ 有 no-no 型精确代表。
+\end{theorem}
+
+\begin{proof}
+由可表示性得 $K(G)=G$。若有单个 label stabilizer 等于 $G$，用该 label 作 marker；否则由引理~\ref{lem:cover-two-main} 取两个 marker labels。选择一个未被 marker 占用的外部轨道作为固定点轨道，在该轨道上令 $f=\id$；在 $F$ 上使用后文引理~\ref{lem:tail-map} 的无固定点刚性尾映射；在 marker 源轨道上使用对应 Hom-label；其余外部轨道送到 $F$ 中的相容固定值。这样得到的 $f$ 是 $G$-映射，并且有外部固定点而在 $F$ 中没有固定点。若 $\sigma\notin K_0$，则 $F$ 上的尾映射按后文三情形论证打破 $\sigma$；若 $\sigma\in K_0\setminus G$，则 marker stabilizer 的交为 $G$，故某个 marker label 打破 $\sigma$。于是 $\Sym(f)=G$，且所有固定点都在 $F$ 外，故 $f$ 为 no-no 型。
+\end{proof}
+
+\begin{corollary}
+在上述有限分类条件下，任意非平凡可表示 $G\le S_n$ 都直接 no-no 型可表示；特别地，Cao--Hsiung 问题 2 对这些 $G$ 有肯定答案。
+\end{corollary}
+
+下面这个简单观察把之后的构造与问题~\ref{q:main} 的结论连接起来。
+
+\begin{lemma}[桥接引理]\label{lem:bridge}
+设 $G\le S_n$。若存在 $f:\Bn\to\Bn$，满足 $\Sym(f)=G$，且
+\[
+  f(x)=x \quad\Longrightarrow\quad x\notin F_G,
+\]
+则 $G$ 或者可由无固定点映射表示，或者可由 no-no 型映射表示。
+\end{lemma}
+
+\begin{proof}
+若 $f$ 没有固定点，则它已经是 $G$ 的无固定点精确代表。否则 $f$ 有固定点。任取一个固定点 $x$。由假设 $x\notin F_G$，所以存在 $g\in G$ 移动 $x$。该 $g$ 非平凡，且由于 $G=\Sym(f)$，它是 $f$ 的坐标对称。因此 $f$ 的每个固定点都被某个非平凡对称移动，故 $f$ 是 no-no 型。\end{proof}
+
+后文总有 $|F_G|\ge2$，因为两个常值串 $\zero,\one$ 都属于 $F_G$，且 $n\ge1$ 时二者不同。当 $|F_G|=2$ 时，替换构造中使用交换映射 $h(\zero)=\one$、$h(\one)=\zero$；相应边界情形也会在下面的三情形分析中被显式排除。
+
+因此只需对每个可表示 $G$ 构造上述 $f$。
+
+\section{桥接证明：尾替换构造}\label{sec:bridge-proof}
+
+\subsection{两个基本不变性引理}
+
+固定一个可表示子群 $G\le S_n$，并取精确代表 $f_0$，满足
+\[
+  \Sym(f_0)=G.
+\]
+特别地，$f_0$ 是 $G$-映射。令 $F=F_G$。
+
+\begin{lemma}\label{lem:image-F}
+映射 $f_0$ 将 $F$ 映入 $F$。
+\end{lemma}
+
+\begin{proof}
+取 $x\in F$。对每个 $g\in G$，有 $x^g=x$。由 $f_0$ 的 $G$-等变性，
+\[
+  f_0(x)^g=f_0(x^g)=f_0(x).
+\]
+故 $f_0(x)$ 被 $G$ 中所有元素固定，即 $f_0(x)\in F$。\end{proof}
+
+\begin{lemma}\label{lem:complement-invariant}
+补集 $\Bn\setminus F$ 在 $G$ 作用下不变。
+\end{lemma}
+
+\begin{proof}
+按 $F$ 的定义，$G$ 中每个元素逐点固定 $F$。而每个 $g\in G$ 在整个立方上是双射，所以 $F$ 外的点不可能被送入 $F$；否则用 $g^{-1}$ 作用会把 $F$ 中的点送到 $F$ 外，矛盾。\end{proof}
+
+\subsection{有限尾映射}
+
+下面的引理是纯有限集合论的。
+
+\begin{lemma}[尾映射]\label{lem:tail-map}
+设 $F$ 是有限集合，含有一个指定元素 $z$，且 $|F|\ge3$。则存在映射 $h:F\to F$，满足：
+\begin{enumerate}
+  \item 对所有 $x\in F$，$h(x)\ne x$；
+  \item $z$ 在 $h$ 下的正向轨道为整个 $F$；
+  \item 若 $F$ 的置换 $\tau$ 与 $h$ 交换，则 $\tau$ 为恒等置换。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+写
+\[
+  F=\{a_1,a_2,\ldots,a_m\},\qquad m\ge3,
+\]
+并令 $a_m=z$。定义
+\[
+  h(a_1)=a_2,
+  \qquad
+  h(a_2)=a_1,
+  \qquad
+  h(a_i)=a_{i-1}\quad (3\le i\le m).
+\]
+显然 $h$ 没有固定点。$a_m=z$ 的正向轨道为
+\[
+  a_m, a_{m-1},\ldots,a_3,a_2,a_1,a_2,a_1,\ldots,
+\]
+因此包含 $F$ 中所有元素。
+
+现在证明刚性。把 $h$ 看作一个函数有向图：它由二环 $a_1\leftrightarrow a_2$ 与单条有向尾链
+\[
+  a_m\to a_{m-1}\to\cdots\to a_3\to a_2
+\]
+组成。顶点 $a_m$ 是唯一入度为 $0$ 的顶点。任何与 $h$ 交换的 $F$ 的置换都是该函数有向图的自同构，因此必须固定 $a_m$。若它固定某个 $a_i$，其中 $i\ge3$，则它也固定
+\[
+  a_{i-1}=h(a_i).
+\]
+沿尾链下降，得到它固定 $a_{m-1},\ldots,a_2$。最后它固定
+\[
+  a_1=h(a_2).
+\]
+所以它固定 $F$ 中所有元素。\end{proof}
+
+若 $|F|=2$，则必有 $F=\{\zero,\one\}$；此时采用交换映射 $h(\zero)=\one$、$h(\one)=\zero$。注意每个坐标置换都固定两个常值串，所以在二点情形中，不存在在 $F$ 上非平凡作用的坐标置换，也不存在把 $F$ 中点送出 $F$ 的坐标置换。
+
+\subsection{替换构造}
+
+现在定义新的代表映射。若 $|F|=2$，令 $h$ 为两个常值串的交换。若 $|F|\ge3$，对 $F$ 和指定点 $z=\zero$ 应用引理~\ref{lem:tail-map}。两种情形下，$h:F\to F$ 都没有固定点。在 $|F|\ge3$ 的情形，它还满足从 $\zero$ 出发的正向轨道覆盖 $F$，并且在 $F$ 上的中心化子平凡。
+
+定义 $f:\Bn\to\Bn$ 为
+\[
+  f(x)=
+  \begin{cases}
+    h(x), & x\in F,\\
+    f_0(x), & x\notin F.
+  \end{cases}
+\]
+
+\begin{lemma}\label{lem:f-G-map}
+映射 $f$ 是 $G$-映射。因此 $G\le\Sym(f)$。
+\end{lemma}
+
+\begin{proof}
+取 $g\in G$。若 $x\in F$，则 $x^g=x$。又 $h(x)\in F$，所以 $h(x)^g=h(x)$。于是
+\[
+  f(x^g)=h(x)=h(x)^g=f(x)^g.
+\]
+若 $x\notin F$，则由引理~\ref{lem:complement-invariant}，$x^g\notin F$。因此
+\[
+  f(x^g)=f_0(x^g)=f_0(x)^g=f(x)^g,
+\]
+其中使用了 $f_0$ 的 $G$-等变性。\end{proof}
+
+由于 $f$ 在 $F$ 上等于无固定点映射 $h$，它在 $F$ 中没有固定点。剩下只需说明替换没有引入新的坐标对称。
+
+\subsection{打破所有外部置换}
+
+取 $\sigma\in S_n\setminus G$。我们按 $\sigma$ 在 $F$ 上的作用分三种情形证明 $\sigma\notin\Sym(f)$。
+
+这三种情形为：
+\begin{enumerate}
+  \item[(I)] $\sigma|_F=\id$；
+  \item[(II)] $\sigma(F)=F$，但 $\sigma|_F\ne\id$；
+  \item[(III)] $\sigma(F)\nsubseteq F$。
+\end{enumerate}
+任意坐标置换对 $F$ 的作用必然且仅能落入这三类之一。
+
+\subsection{情形 I：$\sigma$ 逐点固定 $F$}
+
+先设 $\sigma$ 逐点固定 $F$。则 $\sigma$ 保持 $\Bn\setminus F$。事实上，若 $y\notin F$ 但 $y^\sigma\in F$，则 $\sigma^{-1}$ 也逐点固定 $F$，从而
+\[
+  y=(y^\sigma)^{\sigma^{-1}}=y^\sigma\in F,
+\]
+矛盾。
+
+因为 $\Sym(f_0)=G$ 且 $\sigma\notin G$，存在 $y\in\Bn$ 使得
+\[
+  f_0(y^\sigma)\ne f_0(y)^\sigma.
+\]
+这个见证点不能属于 $F$。若 $y\in F$，则 $y^\sigma=y$；又由引理~\ref{lem:image-F}，$f_0(y)\in F$；由于 $\sigma$ 逐点固定 $F$，有
+\[
+  f_0(y^\sigma)=f_0(y)=f_0(y)^\sigma,
+\]
+矛盾。
+
+因此 $y\notin F$，且由上面的观察 $y^\sigma\notin F$。在这两个点上 $f$ 与 $f_0$ 一致，所以
+\[
+  f(y^\sigma)=f_0(y^\sigma)\ne f_0(y)^\sigma=f(y)^\sigma.
+\]
+故 $\sigma\notin\Sym(f)$。
+
+\subsection{情形 II：$\sigma$ 保持 $F$ 但不逐点固定 $F$}
+
+设 $\sigma$ 将 $F$ 映到自身，但其诱导的 $F$ 上置换 $\tau$ 非恒等。若 $\sigma$ 是 $f$ 的对称，则对所有 $x\in F$，
+\[
+  h(x^\sigma)=f(x^\sigma)=f(x)^\sigma=h(x)^\sigma.
+\]
+用 $\tau$ 表示即为
+\[
+  h(\tau x)=\tau(hx)\qquad (x\in F),
+\]
+所以 $\tau$ 与 $h$ 交换。若 $|F|=2$，这种情形不可能发生：此时 $F$ 的唯二元素就是两个常值串 $\zero,\one$，而任何坐标置换都逐点固定它们，故必有 $\sigma|_F=\id$，与情形 II 的假设矛盾。若 $|F|\ge3$，引理~\ref{lem:tail-map} 说明 $h$ 在 $F$ 上的中心化子平凡。因此 $\tau$ 必须为恒等，矛盾。
+
+等价地，由于 $\tau$ 非恒等，存在 $x\in F$ 使得
+\[
+  h(x^\sigma)\ne h(x)^\sigma.
+\]
+于是
+\[
+  f(x^\sigma)=h(x^\sigma)\ne h(x)^\sigma=f(x)^\sigma,
+\]
+所以 $\sigma$ 被打破。
+
+\subsection{情形 III：$\sigma$ 将某个 $F$ 中的点送出 $F$}
+
+最后设 $\sigma$ 不保持 $F$。定义
+\[
+  P_\sigma=\{p\in F: p^\sigma\in F\}.
+\]
+则 $P_\sigma$ 是 $F$ 的真子集。它非空，因为每个坐标置换都固定全零串，故 $\zero\in P_\sigma$。
+
+二点情形不会发生在这里：若 $F=\{\zero,\one\}$，两个点都被任意坐标置换逐点固定。因此此时 $|F|\ge3$，而所选 $h$ 具有从 $\zero$ 出发的正向轨道覆盖整个 $F$ 的性质。
+
+若 $h(P_\sigma)\subseteq P_\sigma$，则由于 $\zero\in P_\sigma$，从 $\zero$ 出发反复作用 $h$ 得到的每一个点都仍在 $P_\sigma$ 中。由引理~\ref{lem:tail-map} 的轨道覆盖性质，这条正向轨道覆盖整个 $F$，于是 $F\subseteq P_\sigma$，与 $P_\sigma$ 为真子集矛盾。因此存在 $p\in P_\sigma$，使得 $h(p)\notin P_\sigma$。
+
+对这个 $p$，有 $p^\sigma\in F$，故
+\[
+  f(p^\sigma)=h(p^\sigma)\in F.
+\]
+另一方面，$h(p)\in F$ 但 $h(p)\notin P_\sigma$，所以
+\[
+  h(p)^\sigma\notin F.
+\]
+于是
+\[
+  f(p)^\sigma=h(p)^\sigma\notin F,
+\]
+而 $f(p^\sigma)\in F$。两者不可能相等，因此 $p$ 是 $\sigma$ 的打破见证。
+
+\subsection{桥接二分定理的证明}
+
+我们已经证明 $f$ 是 $G$-映射，所以 $G\le\Sym(f)$。反过来，每个 $\sigma\notin G$ 都恰好落入上述三种情形之一，并在相应情形中被布尔立方上的某个点打破。因此 $\Sym(f)\le G$，从而
+\[
+  \Sym(f)=G.
+\]
+又因为 $f$ 在 $F=F_G$ 上等于无固定点映射 $h$，所以 $f$ 在 $F_G$ 中没有固定点。由引理~\ref{lem:bridge}，$G$ 或者可由无固定点映射表示，或者可由 no-no 型映射表示。
+
+这给出一个在 $F_G$ 中无固定点的精确代表。由引理~\ref{lem:bridge}，$G$ 或者可由无固定点映射表示，或者可由 no-no 型映射表示；因此推论~\ref{cor:q2} 的无条件桥接版本也成立。
+
+
+\section{数值核验与有限分类记录}\label{sec:numerics}
+
+Cover--2 引理中使用的有限分类子引理由以下可复现实验核验。
+\begin{enumerate}
+  \item $S_5$ 全部 $156$ 个子群：$K(G)=G$ 的 $150$ 例中 cover size histogram 为 $\{0:52,1:93,2:5\}$；所有 cover--2 例都有一个四点 $V_4$ 块。
+  \item $S_6$ 全部 $1455$ 个子群：$K(G)=G$ 的 $1352$ 例中 cover size histogram 为 $\{0:203,1:1119,2:30\}$；所有 cover--2 例都有一个四点 $V_4$ 块。
+  \item transitive 单块枚举 $m=2,3,4,5$ 显示，唯一 cover--2 类型是 $m=4$ 的 $V_4$；$C_4,D_4,F_{20}=C_5\rtimes C_4$ 等均 cover--1，$A_4,A_5$ 则 $K(G)>G$。
+  \item 对 $S_5/S_6$ 的所有 $35$ 个 cover--2 例，均有 $G=\prod_C G|_C$ 的块直积分解。
+  \item 额外检查 $m=6,7$ 的 transitive 单块类型：所有 $K(G)=G$ 例均为 cover--1 或 cover--0，未出现新的 cover--2 类型。
+\end{enumerate}
+
+\appendix
+\section{形式化验证}
+
+上述证明已经在 Lean 4 与 Mathlib 中形式化。Lean 是基于依赖类型论的交互式定理证明器；Mathlib 是 Lean 的社区数学库。形式化是对论证的独立核验；正文的数学证明不依赖任何 Lean 语法或自动化。
+
+最终 Lean 定理为：
+\begin{verbatim}
+theorem BooleanQ2.TailFSurgery.representable_imp_fpf_or_nono_representable
+    {G : Subgroup (Equiv.Perm (Fin n))}
+    [Fintype G] [DecidableEq (Equiv.Perm (Fin n))] [NeZero n]
+    (hRep : Representable G) :
+    FPFRepresentable G ∨ NoNoRepresentable G
+\end{verbatim}
+
+该定理的 axiom cone 为 Lean/Mathlib 的标准基础：
+\begin{verbatim}
+[propext, Classical.choice, Quot.sound]
+\end{verbatim}
+特别地，该形式化定理不依赖任何项目自定义公理或未完成证明。
+
+形式化文件与正文证明的对应关系如下。两个不变性引理与替换构造位于尾替换基础文件。三种情形的打破论证封装在主论证文件中。二点交换情形和 $|F|\ge3$ 的尾映射构造分别位于对应的两个分类文件。无条件主定理在最终组装文件中完成。
+
+有限尾映射首先在 \texttt{Fin m} 上形式化。关键形式化引理分别断言无固定点性、刚性与轨道覆盖性。随后这些结果被传输到布尔立方中的有限子集 \texttt{fullyFixed G} 上。
+
+当前草稿中的源代码库尚未公开。发布时将一并提供代码库 URL 或归档 DOI、commit hash、Lean/Mathlib 版本、上述文件路径以及主定理名称。发布后，可在对应 commit 克隆代码库，使用 Lean 与 Mathlib \texttt{v4.28.0}，并在项目根目录运行
+\begin{verbatim}
+bash build_g.sh
+\end{verbatim}
+预期输出以 \texttt{Summary: 8 / 8 compiled} 和 \texttt{ALL OK} 结束。主定理的 axiom cone 可通过导入 \texttt{PermGroupBoolean.TailFSurgeryAssemble} 后运行
+\begin{verbatim}
+#print axioms representable_imp_fpf_or_nono_representable
+\end{verbatim}
+复现，其输出正是上文显示的标准 axiom cone。
+
+\begin{thebibliography}{9}
+
+\bibitem{CaoHsiung2024}
+H. Cao and M. Hsiung,
+\emph{交错群 $A_4$ 在布尔系统上的不可表示性}（中文），
+《逻辑学研究》\textbf{17} (2024), no.~2, 56--72.
+
+\bibitem{CaoHsiung2026}
+H. Cao and M. Hsiung,
+\emph{Symmetry groups of Boolean self-referential systems},
+Journal of Philosophical Logic (2026), \texttt{doi:10.1007/s10992-026-09846-6}.
+
+\bibitem{CloteKranakis1991}
+P. Clote and E. Kranakis,
+\emph{Boolean functions, invariance groups, and parallel complexity},
+SIAM Journal on Computing \textbf{20} (1991), no.~3, 553--590.
+
+\bibitem{CloteKranakis2002}
+P. Clote and E. Kranakis,
+\emph{Boolean Functions and Computation Models},
+Texts in Theoretical Computer Science (EATCS Series),
+Springer, Berlin, 2002.
+
+\bibitem{Cook2011}
+R. T. Cook,
+\emph{The no-no paradox is a paradox},
+Australasian Journal of Philosophy \textbf{89} (2011), no.~3, 467--482.
+
+\bibitem{Hsiung2017}
+M. Hsiung,
+\emph{Boolean paradoxes and revision periods},
+Studia Logica \textbf{105} (2017), no.~5, 881--914.
+
+\bibitem{Hsiung2021}
+M. Hsiung,
+\emph{In what sense is the no-no paradox a paradox?},
+Philosophical Studies \textbf{179} (2021), no.~6, 1915--1937.
+
+\bibitem{Kisielewicz1998}
+A. Kisielewicz,
+\emph{Symmetry groups of Boolean functions and constructions of permutation groups},
+Journal of Algebra \textbf{199} (1998), no.~2, 379--403.
+
+\bibitem{Read2006}
+S. Read,
+\emph{Symmetry and paradox},
+History and Philosophy of Logic \textbf{27} (2006), no.~4, 307--318.
+
+\end{thebibliography}
+
+\end{document}

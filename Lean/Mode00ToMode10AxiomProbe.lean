@@ -1,0 +1,6 @@
+import PermGroupBoolean.Q2fpf.Mode00ToMode10Bridge
+open PermGroupBoolean
+open PermGroupBoolean.Mode00ToMode10Bridge
+#print axioms endpoint_mode00_to_mode10
+#print axioms outsideExactIn_of_exact
+#print axioms mode00_to_mode10

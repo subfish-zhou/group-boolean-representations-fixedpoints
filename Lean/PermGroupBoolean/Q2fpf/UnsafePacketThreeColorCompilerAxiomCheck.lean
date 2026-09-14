@@ -1,0 +1,20 @@
+import PermGroupBoolean.Q2fpf.UnsafePacketThreeColorCompiler
+
+open PermGroupBoolean
+namespace PermGroupBoolean.Q2fpf
+open BooleanQ2
+
+#check UnsafePacketThreeColorCompilerData
+#check UnsafePacketThreeColorCompilerData.compiledMap
+#check UnsafePacketThreeColorCompilerData.compiledMap_fixedPointFree
+#check UnsafePacketThreeColorCompilerData.compiledMap_isGMap
+#check UnsafePacketThreeColorCompilerData.compiledMap_symm_eq
+#check UnsafePacketThreeColorCompilerData.toFPFRepresentable
+
+#print axioms unsafePacketThreeColorMap
+#print axioms UnsafePacketThreeColorCompilerData.compiledMap_fixedPointFree
+#print axioms UnsafePacketThreeColorCompilerData.compiledMap_isGMap
+#print axioms UnsafePacketThreeColorCompilerData.compiledMap_symm_eq
+#print axioms UnsafePacketThreeColorCompilerData.toFPFRepresentable
+
+end PermGroupBoolean.Q2fpf

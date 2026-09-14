@@ -1,0 +1,27 @@
+import PermGroupBoolean.Q2fpf.AllGroundOrbitRegularPrefixInheritance
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check isRegular_range_of_equivariant
+#check leftPrefixOrbitClassifierEquiv
+#check leftPrefixGroundOrbitOriginalLabel
+#check leftPrefixGroundOrbitOriginalLabel_eq_blockIndex
+#check mem_leftPrefix_canonicalGroundOrbit_iff
+#check leftPrefixRestrictionOrbitEquiv
+#check leftPrefixGroundOrbitRestrictionCarrierEquiv
+#check leftPrefix_groundOrbitRestrictionHom_intertwines
+#check leftPrefix_groundOrbitRestrictionImage_eq_range_comp
+#check leftPrefix_allGroundOrbitRestrictionsRegular
+#check leftPredPrefix_allGroundOrbitRestrictionsRegular
+
+#print axioms isRegular_range_of_equivariant
+#print axioms leftPrefixGroundOrbitOriginalLabel_eq_blockIndex
+#print axioms mem_leftPrefix_canonicalGroundOrbit_iff
+#print axioms leftPrefix_groundOrbitRestrictionHom_intertwines
+#print axioms leftPrefix_groundOrbitRestrictionImage_eq_range_comp
+#print axioms leftPrefix_allGroundOrbitRestrictionsRegular
+#print axioms leftPredPrefix_allGroundOrbitRestrictionsRegular
+
+end PermGroupBoolean.Q2fpf

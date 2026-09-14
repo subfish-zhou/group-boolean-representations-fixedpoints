@@ -1,0 +1,15 @@
+import PermGroupBoolean.Q2fpf.FiniteActiveHittingFamily
+
+open PermGroupBoolean.Q2fpf
+
+#check OutsiderIndex
+#check FiniteActiveHittingFamily
+#check FiniteActiveHittingFamily.selectedLabel
+#check PermGroupBoolean.Q2fpf.selectedLabelOfKActExact
+#check PermGroupBoolean.Q2fpf.finiteActiveHittingFamilyOfKActExact
+
+#print axioms PermGroupBoolean.Q2fpf.exists_hittingLabel_of_outsider
+#print axioms PermGroupBoolean.Q2fpf.selectedLabelOfKActExact
+#print axioms PermGroupBoolean.Q2fpf.not_preserves_selectedLabelOfKActExact
+#print axioms PermGroupBoolean.Q2fpf.mem_of_preserves_selectedFamily
+#print axioms PermGroupBoolean.Q2fpf.finiteActiveHittingFamilyOfKActExact

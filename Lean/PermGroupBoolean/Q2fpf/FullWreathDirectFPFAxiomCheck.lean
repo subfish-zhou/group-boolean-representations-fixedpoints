@@ -1,0 +1,27 @@
+import PermGroupBoolean.Q2fpf.FullWreathDirectFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check canonicalWreathBlockSetoid
+#check blockStabilizer_canonicalWreathBlockSetoid_eq_fullWreathSubgroup
+#check fullWreathDirectMap
+#check fullWreathDirectMap_eq_blockClosureThenComplement
+#check Sym_fullWreathDirectMap_eq_blockStabilizer
+#check Sym_fullWreathDirectMap_eq_fullWreathSubgroup
+#check fullWreathDirectMap_fixedPointFree
+#check fullWreathDirectMap_spec
+#check fullWreathDirect_fpfRepresentable
+#check fullWreathDirect_q2fpf
+
+#print axioms fullWreathDirectMap_eq_blockClosureThenComplement
+#print axioms Sym_fullWreathDirectMap_eq_fullWreathSubgroup
+#print axioms fullWreathDirectMap_fixedPointFree
+#print axioms fullWreathDirectMap_spec
+#print axioms fullWreathDirect_fpfRepresentable
+#print axioms fullWreathDirect_q2fpf
+
+end PermGroupBoolean.Q2fpf

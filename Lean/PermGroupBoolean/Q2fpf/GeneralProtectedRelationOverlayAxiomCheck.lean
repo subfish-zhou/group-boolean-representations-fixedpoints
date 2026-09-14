@@ -1,0 +1,24 @@
+import PermGroupBoolean.Q2fpf.GeneralProtectedRelationOverlay
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+#check GeneralProtectedRelationOverlayData
+#check generalPacketSource
+#check generalOverlayLabel
+#check generalFinalMap
+#check relationDirectReadout
+#check relationDirectReadout_iff_mem
+#check unrestrictedLabelGraphStabilizer
+#check generalJointMeetRecovers
+#check GeneralProtectedRelationOverlayData.general_relation_readout
+#check GeneralProtectedRelationOverlayData.sym_le_relationStabilizer
+#check GeneralProtectedRelationOverlayData.sym_le_unrestrictedLabelGraphStabilizer
+#check GeneralProtectedRelationOverlayData.exact_symmetry
+#check GeneralProtectedRelationOverlayData.fpf_representable
+
+#print axioms relationDirectReadout_iff_mem
+#print axioms GeneralProtectedRelationOverlayData.general_relation_readout
+#print axioms GeneralProtectedRelationOverlayData.sym_le_unrestrictedLabelGraphStabilizer
+#print axioms GeneralProtectedRelationOverlayData.exact_symmetry
+#print axioms GeneralProtectedRelationOverlayData.fpf_representable

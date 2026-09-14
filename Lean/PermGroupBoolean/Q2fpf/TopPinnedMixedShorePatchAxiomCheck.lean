@@ -1,0 +1,33 @@
+import PermGroupBoolean.Q2fpf.TopPinnedMixedShorePatch
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+open PermGroupBoolean.Q2fpf.TopPinnedMixedShorePatch
+
+#check TopPinnedMixedOwner
+#check IsTopPinnedMixedDestination
+#check isMultiRootMixedDestination_of_isTopPinned
+#check baselineDestinationOutput_eq_one
+#check selectedDestination_baseline_eq_one
+#check automaticNNDestinationSeparated
+#check localFactorFamily
+#check finalMap
+#check finalMap_mixedRoot_top
+#check finalMap_selectedDestination_nonTop
+#check finalMap_eq_topPatch_of_not_destination
+#check finalMap_eq_baseline_of_not_destination_of_nonzero
+#check finalMap_eq_localFactorValueAt
+#check mixedFinalFailedEquation
+#check forall_finalFailedEquation
+#check symm_eq
+#check fpfRepresentable
+
+#print axioms TopPinnedMixedOwner
+#print axioms IsTopPinnedMixedDestination
+#print axioms baselineDestinationOutput_eq_one
+#print axioms automaticNNDestinationSeparated
+#print axioms finalMap
+#print axioms mixedFinalFailedEquation
+#print axioms forall_finalFailedEquation
+#print axioms symm_eq
+#print axioms fpfRepresentable

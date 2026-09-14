@@ -1,0 +1,72 @@
+import PermGroupBoolean.Q2fpf.ExactWitnessFiveEdgePacketDecomposition
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check FiveEdgePacketName
+#check ExactWitness.edgePacketName
+#check ExactWitness.namedSource
+#check ExactWitness.targetZeroSource
+#check ExactWitness.targetOneSource
+#check ExactWitness.loopSource
+#check ExactWitness.complementSource
+#check ExactWitness.goodSource
+
+#check ExactWitness.targetZeroSource_iff
+#check ExactWitness.targetOneSource_iff
+#check ExactWitness.loopSource_iff
+#check ExactWitness.complementSource_iff
+#check ExactWitness.goodSource_iff
+
+#check ExactWitness.mem_namedSource_rightAct_iff
+#check ExactWitness.mem_namedSource_iff_of_sameGOrbit
+#check ExactWitness.mem_targetZeroSource_rightAct_iff
+#check ExactWitness.mem_targetZeroSource_iff_of_sameGOrbit
+#check ExactWitness.mem_goodSource_rightAct_iff
+#check ExactWitness.mem_goodSource_iff_of_sameGOrbit
+
+#check ExactWitness.goodPayload
+#check ExactWitness.goodPayload_nonzero
+#check ExactWitness.goodPayload_nonone
+#check ExactWitness.goodPayload_nonloop
+#check ExactWitness.goodPayload_noncomplement
+
+#check ExactWitness.existsUnique_namedSource
+#check ExactWitness.namedSource_pairwiseDisjoint
+#check ExactWitness.iUnion_namedSource_eq_univ
+#check ExactWitness.union_namedSource_eq_univ
+
+#check ExactWitness.fullLiteralGraph
+#check ExactWitness.namedComponent
+#check ExactWitness.namedComponent_pairwiseDisjoint
+#check ExactWitness.fullLiteralGraph_eq_iUnion_namedComponent
+
+#check ExactWitness.targetZeroStabilizerIn
+#check ExactWitness.targetOneStabilizerIn
+#check ExactWitness.loopStabilizerIn
+#check ExactWitness.complementStabilizerIn
+#check ExactWitness.goodStabilizerIn
+#check ExactWitness.namedComponentStabilizerIn
+#check ExactWitness.fivePacketNamedMeet
+
+#check ExactWitness.mem_targetZeroStabilizerIn_iff
+#check ExactWitness.mem_targetOneStabilizerIn_iff
+#check ExactWitness.mem_loopStabilizerIn_iff
+#check ExactWitness.mem_complementStabilizerIn_iff
+#check ExactWitness.mem_goodStabilizerIn_iff
+#check ExactWitness.mem_fivePacketNamedMeet_iff
+
+#check ExactWitness.fullLiteralGraph_stabilizer_eq_fivePacketNamedMeet
+#check ExactWitness.fullLiteralGraph_stabilizer_eq_G
+#check ExactWitness.fivePacketNamedMeet_eq_G
+
+#print axioms ExactWitness.goodSource_iff
+#print axioms ExactWitness.mem_namedSource_rightAct_iff
+#print axioms ExactWitness.existsUnique_namedSource
+#print axioms ExactWitness.fullLiteralGraph_eq_iUnion_namedComponent
+#print axioms ExactWitness.fullLiteralGraph_stabilizer_eq_fivePacketNamedMeet
+#print axioms ExactWitness.fullLiteralGraph_stabilizer_eq_G
+#print axioms ExactWitness.fivePacketNamedMeet_eq_G
+
+end PermGroupBoolean.Q2fpf

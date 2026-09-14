@@ -1,0 +1,11 @@
+import PermGroupBoolean.Q2fpf.OrientedLegBank
+
+#print axioms PermGroupBoolean.Q2fpf.orderedLegSource
+#print axioms PermGroupBoolean.Q2fpf.orderedLegStabilizerMeet
+#print axioms PermGroupBoolean.Q2fpf.orderedLegSource_rightAct_mem_of_mem_Sym
+#print axioms PermGroupBoolean.Q2fpf.symm_le_relationStabilizer_orderedLegSource
+#print axioms PermGroupBoolean.Q2fpf.OrientedLegBankEndpoint.sourceLeg_pairwise_disjoint
+#print axioms PermGroupBoolean.Q2fpf.OrientedLegBankEndpoint.subgroup_le_sourceLeg_stabilizer
+#print axioms PermGroupBoolean.Q2fpf.OrientedLegBankEndpoint.symm_le_orderedLegStabilizerMeet
+#print axioms PermGroupBoolean.Q2fpf.OrientedLegBankEndpoint.Sym_Q_eq_G
+#print axioms PermGroupBoolean.Q2fpf.OrientedLegBankEndpoint.toFPFRepresentable

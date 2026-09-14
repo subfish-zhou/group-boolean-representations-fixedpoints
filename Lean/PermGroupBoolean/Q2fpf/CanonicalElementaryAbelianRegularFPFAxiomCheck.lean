@@ -1,0 +1,59 @@
+import PermGroupBoolean.Q2fpf.CanonicalElementaryAbelianRegularFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check BitVector
+#check canonicalTranslation
+#check canonicalRegularTranslations
+#check canonicalTranslationRangeSubgroup
+#check canonicalRegularTranslations_eq_rangeSubgroup
+#check mem_canonicalRegularTranslations_iff
+#check r1288SingletonTarget
+#check r1288S5Code
+#check r1288S5Vector
+#check r1288ExtraPairRow
+#check r1288PairTarget
+#check r1288Map
+#check r1288ExtraPairRow_rank_two
+#check r1288PairTarget_card
+#check r1288MatchingDirection_cardinality_recover
+#check r1288Map_fixedPointFree
+#check r1288ExtraPairRow_rightAct
+#check r1288PairTargetPoint_translate
+#check r1288SingletonTarget_translate
+#check r1288PairTarget_translate
+#check r1288Map_isGMap
+#check canonicalRegularTranslations_le_Sym_r1288Map
+#check r1288BaseColor_four_injective
+#check r1288BaseRootedAutomorphism_eq_one
+#check r1288ExtraDirection_preserved_of_mem_Sym
+#check r1288Conjugate_fibre_splicing_rigidity
+#check Sym_r1288Map_le_canonicalRegularTranslations
+#check r1288Map_symmetry_exact
+#check canonicalRegularTranslations_FPFRepresentable
+#check canonicalElementaryMap
+#check canonicalElementaryMap_fixedPointFree
+
+#print axioms canonicalRegularTranslations_eq_rangeSubgroup
+#print axioms r1288PairTarget_card
+#print axioms r1288MatchingDirection_cardinality_recover
+#print axioms r1288Map_fixedPointFree
+#print axioms r1288ExtraPairRow_rightAct
+#print axioms r1288SingletonTarget_translate
+#print axioms r1288PairTarget_translate
+#print axioms r1288Map_isGMap
+#print axioms canonicalRegularTranslations_le_Sym_r1288Map
+#print axioms r1288BaseColor_four_injective
+#print axioms r1288BaseRootedAutomorphism_eq_one
+#print axioms r1288ExtraDirection_preserved_of_mem_Sym
+#print axioms r1288Conjugate_fibre_splicing_rigidity
+#print axioms Sym_r1288Map_le_canonicalRegularTranslations
+#print axioms r1288Map_symmetry_exact
+#print axioms canonicalRegularTranslations_FPFRepresentable
+#print axioms canonicalElementaryMap_fixedPointFree
+
+end PermGroupBoolean.Q2fpf

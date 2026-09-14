@@ -1,0 +1,8 @@
+import PermGroupBoolean.Q2fpf.FiniteCerts.AGammaL18
+
+open PermGroupBoolean.Q2fpf.FiniteCerts
+
+#print axioms canonicalAGammaL18Natural
+#print axioms Sym_canonicalAGammaL18FixedPointFreeMap_eq_natural
+#print axioms canonicalAGammaL18FixedPointFreeMap_fpf
+#print axioms canonicalAGammaL18_fixedPointFreeRepresentable

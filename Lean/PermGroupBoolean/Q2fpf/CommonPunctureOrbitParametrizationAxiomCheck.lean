@@ -1,0 +1,27 @@
+import PermGroupBoolean.Q2fpf.CommonPunctureOrbitParametrization
+
+open PermGroupBoolean.Q2fpf
+
+#check sourceOrbitRepresentative
+#check LocalFactor
+#check localFactor_card_ge_three_of_nonendpoint
+#check exists_localFactor_ne_two_of_nonendpoint
+#check commonPunctureOrbitwiseParametrization
+#check nonempty_nowhereZeroGMap_iff_forall_nonempty_localFactor
+#check card_nowhereZeroGMap
+#check restrictNowhereZeroGMap
+#check restrictNowhereZeroGMap_injective
+#check range_restrictNowhereZeroGMap
+#check overgroupEvent_inter_eq_overgroupEvent_sup
+
+#print axioms sourceOrbitRepresentative
+#print axioms LocalFactor
+#print axioms localFactor_card_ge_three_of_nonendpoint
+#print axioms exists_localFactor_ne_two_of_nonendpoint
+#print axioms commonPunctureOrbitwiseParametrization
+#print axioms nonempty_nowhereZeroGMap_iff_forall_nonempty_localFactor
+#print axioms card_nowhereZeroGMap
+#print axioms restrictNowhereZeroGMap
+#print axioms restrictNowhereZeroGMap_injective
+#print axioms range_restrictNowhereZeroGMap
+#print axioms overgroupEvent_inter_eq_overgroupEvent_sup

@@ -1,0 +1,280 @@
+\section{R01：\texorpdfstring{位移等价、端点与全固定源规范化}{位移等价、端点与全固定源规范化}}
+\label{route:R01}
+\paragraph{目标} 把原函数的不动点问题转为同载体非空输出问题；消去全群固定的坏不动点。
+\paragraph{构造} h(A)=A\ensuremath{\triangle}u(A)；端点交换；在P(\ensuremath{\Omega})\textasciicircum{}G安装从空源可读的原子链或循环。
+\paragraph{实际所得} 位移双向保完整对称群，u逐行非空等价h无不动点；固定源链的准确一般式是Sym(N\_Gq)=Sym(q)\ensuremath{\cap}K\ensuremath{{}_0}，而非对任意G等变q保原群；已有exactG输入时K\ensuremath{{}_0}包含G，故保群。
+\paragraph{明确前提} \ensuremath{\Omega}有限非空；K\ensuremath{{}_0}逐个保持地面G轨道；冻结范围须相对实际规范化后函数。
+\paragraph{首个未证步骤} 规范化不消除全部移动源上的零／loop；不能由固定源完成推断全表FPF。
+\paragraph{结案层级} 已证工具；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R02：\texorpdfstring{单零轨道、互补负载路径与冻结池反例}{单零轨道、互补负载路径与冻结池反例}}
+\label{route:R02}
+\paragraph{目标} 保留旧非零行，局部消去零轨道，并尝试互补轨道联合搬运。
+\paragraph{构造} 八点三坐标半空间SZC；九点仿射例；complement payload exchange；identity、complement、diagonal通道路径。
+\paragraph{实际所得} SZC一般为假：实际全域表的每种合法单轨道补值都引入额外坐标对称。互补搬运在非中层和明确隔离条件下给实际exact FPF；PairPaths两个条件正引理已据历史验收接通。固定互补池即使联合重选也可饱和失败。
+\paragraph{明确前提} 零源统一秩k>0且k\ensuremath{\ne}n\ensuremath{-}k；最初搬运排除与新互补标记相同的未修改行；各路径另有原图空通道条件。
+\paragraph{首个未证步骤} 原表示性不保证标记隔离、路径有空出口；自互补中层不能伪造第二独立槽。负例只否定冻结池／局部模板。
+\paragraph{结案层级} 模板失效＋条件已证；非原题反例
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R03：\texorpdfstring{边界层、九轨道库存、folded中层及全层组装}{边界层、九轨道库存、folded中层及全层组装}}
+\label{route:R03}
+\paragraph{目标} 从局部修复走向无次数上界的逐层真实FPF生产。
+\paragraph{构造} singleton fresh-cardinality；同稳定子型根保持轨道交换；非中层九槽；自互补中层三槽；零源严格下降组装。
+\paragraph{实际所得} singleton/co-singleton清零及四边界层规范化；九源轨道双层修复；folded三槽中层修复；n\ensuremath{\leq}5真实FPF终点；AllLayer存在性在全部内部非中层源商\ensuremath{\leq}9、中层folded源商\ensuremath{\leq}3下成立。
+\paragraph{明确前提} 正次数；轨道数是实际G源商，不是抽象标签；中层使用folded源对；计数条件随同群迭代保留。
+\paragraph{首个未证步骤} 一般群未必满足库存界。rank-two稿的六点结论只针对零行限二元源的修复，不是完整degree-six定理；可逆邻面门的非空性被实际十六点模板否定。
+\paragraph{结案层级} 条件已证＋模板失效；无界一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R04：\texorpdfstring{三表／六种规范合并与coatom抽取}{三表／六种规范合并与coatom抽取}}
+\label{route:R04}
+\paragraph{目标} 将联合exact的几张安全表压成单张，或靠上群格排除全部增群。
+\paragraph{构造} 零值改\ensuremath{\Omega}/A/A补三表；四规范模式合并为三安全模式的六候选；单秩及逐秩版本。
+\paragraph{实际所得} 三表任意两张共同群G；六候选任意两群交G；coatom或适当覆盖数界可抽取exact单表；相关阶乘积与六群和界成立。
+\paragraph{明确前提} 端点先规范；完整环境相同；非规范域和背景可读；单秩候选可能仍有其它秩零，不能套全安全最小群。
+\paragraph{首个未证步骤} 两两交G不推出某张群G；固定六选一普遍成功已被八点平移表否定，但同表有QT安全出口。极小零域中的严格六群尚未被排除。
+\paragraph{结案层级} 条件已证；固定模板失效；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R05：\texorpdfstring{实际包络、正规化子三色与逃逸}{实际包络、正规化子三色与逃逸}}
+\label{route:R05}
+\paragraph{目标} 在实际可写源域保背景写回，并弱化G在包络中的正规要求。
+\paragraph{构造} E\ensuremath{\to}D\ensuremath{\to}B\ensuremath{\to}局部骨架H、P；仅N\_H(G)在P/G上作用；内部生产三色；G\ensuremath{\leq}L\ensuremath{\leq}H与L\ensuremath{\cap}N\_H(G)=G；次正规链相交逃逸。
+\paragraph{实际所得} 交换商、正规幂零商、次正规＋正规化子商幂零，再到标准超可解商的真实FPF入口已有历史Lean验收；H幂零可用正规化子条件，不额外要求G正规；普通超可解忠实作用存在一个刚性三色。
+\paragraph{明确前提} 实际g端点不固定；H由同一g定义。次正规和正规化子商超可解须明示，不能由H超可解/G超可解/商超可解单独替代；规范化后重新求H。
+\paragraph{首个未证步骤} 任意Representable尚未给这些结构资格。仅交正规化子为G不能排除非次正规自正规化扩群。
+\paragraph{结案层级} 结构定理已证；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R06：\texorpdfstring{相对着色、正规core压缩与阿贝尔仿射终点}{相对着色、正规core压缩与阿贝尔仿射终点}}
+\label{route:R06}
+\paragraph{目标} 脱离普通刚性三色G=1，构造任意轨道闭G的相对三色。
+\paragraph{构造} 实际作用像；N\ensuremath{\lhd}H且N\ensuremath{\leq}G的轨道商精确压缩；不传递局部先闭包后拼接；互素仿射cocycle分裂；非互素改用一个轨道捕获、primary周期群和次正规逃逸。
+\paragraph{实际所得} 相对阿贝尔二色；超可解本原相对三色；互素有限阿贝尔V\ensuremath{\rtimes}A的相对三色及actual写回、正规正则图表和逐轨道/core入口已有历史Lean验收。非互素有限阿贝尔V,A全域相对三色已有完整纸面稿及父核接受，不能仍列为未解互素余项。
+\paragraph{明确前提} 相对轨道闭性；实际作用而非仅抽象群同构。已形式化版本保互素条件；去互素新证明未Lean化、未生产新Boolean包络实例。
+\paragraph{首个未证步骤} 一般标准超可解相对三色仍卡在core-free、传递非本原厚薄块的全局同步，普通三色不能替代；任意原表不自动有阿贝尔仿射源作用。
+\paragraph{结案层级} 分域已证；去互素纸面已闭；一般相对命题未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R07：\texorpdfstring{本原终点与分类来源边界}{本原终点与分类来源边界}}
+\label{route:R07}
+\paragraph{目标} 把完整本原可表示群从一般FPF剩余中扣除。
+\paragraph{构造} 低次数；包含交错群分支的根旗奇置换校正；DVS relation-or-ten分类；ordinary relation\ensuremath{\to}FPF及项目本地七正三负终点。
+\paragraph{实际所得} 现行正向核心列本原Representable\ensuremath{\to}FPF为已付。DVS十项是四个set-transitive加六个proper orbit-equivalent lower actions；七项本地FPF，三项EndCl真扩群排资格；十四项旧分类错位不能当现时缺口。
+\paragraph{明确前提} 本原actual action；DVS不含Alt分支；同载体共轭；文献分类生产者依赖保留。七正三负归项目而非归DVS；subset closure、EndCl和二闭包不得混淆。
+\paragraph{首个未证步骤} 本原分支不是当前首缺；缺在非传递G<C及传递非本原G<C。本次仅核状态和来源，不重验Lean分类实现。
+\paragraph{结案层级} 已被既有结果覆盖
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R08：\texorpdfstring{二闭构造、最小安全群及相对\ensuremath{\to}全环境投影}{二闭构造、最小安全群及相对→全环境投影}}
+\label{route:R08}
+\paragraph{目标} 将一般安全exact存在性真正归约到C=G\ensuremath{{}^2}内。
+\paragraph{构造} 根稳定子子轨道嵌套Boolean系数构造二闭包；全安全最小群；非平凡总交n\ensuremath{-}2半层压缩；双控制器与升降传播；向下封闭类极小化。
+\paragraph{实际所得} 同\ensuremath{\Omega}安全exact G\ensuremath{{}^2}无需原exact输入；每个全安全最小群夹在G和G\ensuremath{{}^2}之间。对安全q与二闭C，B=Sym\ensuremath{\Gamma}(q)\ensuremath{\cap}C\ensuremath{\ne}1可由另一安全q′作为完整\ensuremath{\Gamma}群实现；所以安全C-exactG存在与安全\ensuremath{\Gamma}-exactG存在等价。
+\paragraph{明确前提} 非空有限载体、B非平凡；类对完整群非严格包含下降封闭，包括等群换表；n\ensuremath{-}2工具继承Whiston/Cameron–Cara、CFSG及小次数分类依赖。
+\paragraph{首个未证步骤} 投影不给原q自动\ensuremath{\Gamma}-exact；仍未排除G<L\ensuremath{\leq}G\ensuremath{{}^2}。C保地面轨道和G二元关系，但不一定正规化G或作用G源轨道商。
+\paragraph{结案层级} 已证归约；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R09：\texorpdfstring{四色规范关联QT、R固定及连通边工具}{四色规范关联QT、R固定及连通边工具}}
+\label{route:R09}
+\paragraph{目标} 把保群的根邻位对合与填空结合，获得真实非线性安全单表。
+\paragraph{构造} T(f)(A)\_x=f(A\ensuremath{\triangle}\{x\})\_x；Q填零\ensuremath{\Omega}；全规范及逐部分内外常值；单侧共享；R固定底表＋源标量；连通K不变边上的端位异或。
+\paragraph{实际所得} T为\ensuremath{\Gamma}自然对合。全规范四值f经QT安全保完整\ensuremath{\Gamma}群，故普通源四色／两个标量二着色共同群已经单表可编码。逐部分规范、逐层单侧共享、单秩/无差二信息秩、R固定及连通边条件有已付出口。
+\paragraph{明确前提} 分部分版本要求环境逐个保部分，非仅搬动块；连通工具要求同一K不变立方体边集L连通且d\_f在L上K不变；R固定标记仅在真非空行域可读。
+\paragraph{首个未证步骤} 普通源四色已闭不等于任意根旗／实际边四色可降二色。一般f未被证明能进入这些条件域；固定非规范域加第二安全表仍只是交群。
+\paragraph{结案层级} 强正向工具已证；多次重发现已覆盖
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R10：\texorpdfstring{互补覆盖、双掩码、星交换及可逆位重编}{互补覆盖、双掩码、星交换及可逆位重编}}
+\label{route:R10}
+\paragraph{目标} 扩大QT安全输入和可恢复状态域。
+\paragraph{构造} 互补源覆盖/J\ensuremath{{}^{+}}；根邻T与Q的SR动力学；安全逆像由满源清零集合I参数化；两掩码I,O；四态/九态、边层重编及源星边反转。
+\paragraph{实际所得} 已有互补覆盖及J\ensuremath{{}^{+}}条件安全保群；SR的安全逆像、双向安全底表和全部原表双掩码坐标可精确记录原完整群；极端行、满源星交换等有独审／父核限定工具。
+\paragraph{明确前提} 标记可读、AD\_t(I)邻域禁零条件；O落在F(Rt)而非自动F(t)；不同操作保群、安全、冻结资格须分别记。
+\paragraph{首个未证步骤} 两掩码不能无证合成一份安全标记。四态/九态编码精确不等于单表安全；各逆像或交换域仅是充分子域，非一般正则形。
+\paragraph{结案层级} 条件已证；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R11：\texorpdfstring{逐行自然重编码、秩掩码、zeta及统一编译器}{逐行自然重编码、秩掩码、zeta及统一编译器}}
+\label{route:R11}
+\paragraph{目标} 尝试用保群可逆算子或固定安全规则一次处理所有输入。
+\paragraph{构造} 逐源输出双射；边秩四态置换；逐秩异或掩码；zeta/Boolean系数变换；统一仿射或线性算子后填空。
+\paragraph{实际所得} 固定环境自然双射保完整群；已存实际同输入饱和反例否定若干普遍安全门族；固定\ensuremath{\Gamma}自然逐行安全规则对n\ensuremath{\geq}3不能对所有合法输入保exact。
+\paragraph{明确前提} 明确区分先看f再选规则、固定G选择与同一规则跨所有G；规则若仅C自然，不能直接套\ensuremath{\Gamma}反例。
+\paragraph{首个未证步骤} 可逆性付exact不付安全；Q付安全不付逆包含。固定模板失败不否定全表自适应或按G直接存在性。
+\paragraph{结案层级} 模板失效；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R12：\texorpdfstring{功能图、全固定循环、迭代幂与安全复合}{功能图、全固定循环、迭代幂与安全复合}}
+\label{route:R12}
+\paragraph{目标} 通过重接有向功能图、折叠值或多步复合去零。
+\paragraph{构造} 固定源循环锚；周期核、高次幂；全幂集无不动点对合；双射单值合并；三角更新与安全因子复合。
+\paragraph{实际所得} 全固定源链／循环的交群公式可复用；有限幂可到周期部分，完整群只保证包含；双射输入合并两个环境固定值有特定保群引理；安全复合有准确像上取消条件。
+\paragraph{明确前提} 全幂集自映射与地面坐标置换作用不可替换为任意辅助函数图群；双射、固定值、可取消性均非原题自带。
+\paragraph{首个未证步骤} 迭代丢前驱信息；安全因子各自exact不付复合exact；小表安全见证未必单位，跨切片选择未付；主问题不要求最终表双射。
+\paragraph{结案层级} 条件工具＋模板失效；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R13：\texorpdfstring{源搬迁、路径包、局部轨道手术与标记运输}{源搬迁、路径包、局部轨道手术与标记运输}}
+\label{route:R13}
+\paragraph{目标} 允许动旧安全行，将零源或区分信息移到其它源。
+\paragraph{构造} 根保持实际轨道交换；沿G运输源路径；可读行型；单轨道填空；可读旗胞腔和源标记位差编码。
+\paragraph{实际所得} 指定不交性、稳定子递增和终点可恢复条件下可得同表安全及完整\ensuremath{\Gamma}逆包含；可读旗胞腔工具可单表实现L\ensuremath{\cap}Stab(Q)，L=H且Q有损失时真实严格降群。
+\paragraph{明确前提} 路径须在同\ensuremath{\Omega}，根化稳定子等式；新表可读域必须实际保环境；局部safe不自动属于极小exact或更窄封闭类。
+\paragraph{首个未证步骤} 一般未证存在合资格可删有损失胞腔或路径包；旧群损失不抵新增群；标记恢复不能由辅助表或外给decoder代付。
+\paragraph{结案层级} 局部已证；一般触发未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R14：\texorpdfstring{完整安全乘积、枚举公式与Möbius正性}{完整安全乘积、枚举公式与Möbius正性}}
+\label{route:R14}
+\paragraph{目标} 在全部而非固定模板安全G表上证明exact数量严格为正。
+\paragraph{构造} 按G源轨道选任意非空G\_A不变输出；P(K)、Q(K)局部乘积；区间[G,C]极小上群坏事件；交事件对应真实join；群格Möbius/容斥。
+\paragraph{实际所得} 完整候选参数化和Q(K)/Q(G)事件概率精确；原exact见证给全值域的同时避群点；所有安全表共同群G及两事件非覆盖已付。
+\paragraph{明确前提} G\_A是集合稳定子；不得令非正规C自动作用G源轨道商；所有源及所有运输元必须检验。
+\paragraph{首个未证步骤} 未证明完整安全候选坏事件之并为真子集／exact常数项正。局部事件小、逐个可避、有限和公式和原全值exact均不付安全联合非覆盖。
+\paragraph{结案层级} 一般未闭；大量日志为同机制重发现
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R15：\texorpdfstring{概率预算、循环损失与联合模}{概率预算、循环损失与联合模}}
+\label{route:R15}
+\paragraph{目标} 用实际Boolean旗损失加强全候选坏事件控制。
+\paragraph{构造} 源轨道损失d、包含旗循环损失c、\ensuremath{\eta}=4d+2c；上下界；升降算子传播；实际join损失子空间相加；首次融合、全阶加权零源惩罚。
+\paragraph{实际所得} 既有完整概率界36\textasciicircum{}(\ensuremath{-}d)9\textasciicircum{}(\ensuremath{-}c)\ensuremath{\leq}Q(K)/Q(G)\ensuremath{\leq}12\textasciicircum{}(\ensuremath{-}d)4\textasciicircum{}(\ensuremath{-}c)，以及实际join模恒等式和二闭区间低阶损失消失；首次秩粗界弱于该基线。
+\paragraph{明确前提} 固定实际Boolean置换模；商线性空间不自动是更大群的表示；扣交项需概率下界；事件不独立。
+\paragraph{首个未证步骤} 一般上群数／联合并预算未付；局部概率反向不推出整个事件反向，边际比较不推出并事件比较；导数或消失阶不付安全边界正质量。
+\paragraph{结案层级} 已证估计；一般非覆盖未闭；多次重发现被旧强界覆盖
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R16：\texorpdfstring{Boolean环、安全消失理想与分离多项式}{Boolean环、安全消失理想与分离多项式}}
+\label{route:R16}
+\paragraph{目标} 把全安全域非覆盖转成代数非消失。
+\paragraph{构造} 平方差分离乘积、点指示、多线性正规形、逐行穿孔立方体、低次数限制、有限域／射影／张量编码。
+\paragraph{实际所得} 已得全表exact的分离多项式、安全消失理想与适用的逐行次数限制同构；实际全位多项式可忠实编码原exact条件。
+\paragraph{明确前提} 次数界或不在安全理想必须实际证明；不同多项式不可无证共享旧反例；辅助射影点/张量点不是原安全标准基点。
+\paragraph{首个未证步骤} 有非零多项式或域外exact点不保证在安全域非零；投影降次／改域／高系数支撑均未提供目标非消失。
+\paragraph{结案层级} 一般未闭；部分固定投影模板失效
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R17：\texorpdfstring{实值循环流、平均边界、支撑极小与符号舍入}{实值循环流、平均边界、支撑极小与符号舍入}}
+\label{route:R17}
+\paragraph{目标} 先在实值空间精确分离，再转成Boolean安全表并迭代下降。
+\paragraph{构造} 实值exact循环流；同号群平均；保向边界t\ensuremath{-}ca；零域标记；四色边界；泛型余维一；凸包/正权/支撑面。
+\paragraph{实际所得} 可造实值exact流及安全符号起点；在该起点用单一活动层G边轨道标记有一次真正完整群下降；支撑极值边界保向、余维一及实际G商圈结构有父核限定证明。
+\paragraph{明确前提} 极值域是实流＋零标记P\_G，不等全安全域；下一竞争者须同时支付实值／标记共同exact；K\_U不自动保旧支撑或作用G轨道商。
+\paragraph{首个未证步骤} 四色边界共同群G不付一个二值标记；全部同支撑实值重选也归约到该选择缺口；一次下降缺闭包不能迭代成终点。
+\paragraph{结案层级} 局部真实进展已证；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R18：\texorpdfstring{全位证书、森林翻色与安全子句}{全位证书、森林翻色与安全子句}}
+\label{route:R18}
+\paragraph{目标} 保留每个外部置换的实际失配见证，再联合选择分支颜色避免零行。
+\paragraph{构造} G旗轨道上的异色见证边；每分量森林化；分支翻色；零行柱事件；单调证书消去和逻辑消元。
+\paragraph{实际所得} 每一翻色赋值仍exactG；森林化保持分量与可翻色域；零行柱及交计数精确；极小覆盖核心有单秩、四规范行、混合内外圈及Hall缺陷等已核必要结构。
+\paragraph{明确前提} 见证须来自同一原表及实际坐标\ensuremath{\sigma}；\ensuremath{\sigma}不自动作用G旗轨道商；固定源链与根邻移不必交换。
+\paragraph{首个未证步骤} 该exact子族是否有安全点未证；一棵森林全失败不排全自由域。消去次序、局部私有赋值或宽度条件不保证最终安全赋值。
+\paragraph{结案层级} 已证证书工具；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R19：\texorpdfstring{Boolean子代数、正规轨道并域和固定源面替换}{Boolean子代数、正规轨道并域和固定源面替换}}
+\label{route:R19}
+\paragraph{目标} 用真实较小载体归纳在原表中消去一整片零。
+\paragraph{构造} proper G不变f闭Boolean子代数的原子载体；正规轨道饱和域；固定外源T切片；块内源域L及补域U。
+\paragraph{实际所得} 在较小载体原一般归纳下，相应同完整群安全替换精确删掉指定域零；极小零源的G轨道生成全Boolean-f代数，core\_G(G\_A)=1；无共同G不动点；零源在每地面轨道混合；块内／补块源域可清。
+\paragraph{明确前提} 归纳对象必须是实际小表自身完整群M，M=1用安全链；子代数proper且f闭；固定外源T须被全部C固定；块内共享空源另处理。
+\paragraph{首个未证步骤} 不保证有可用proper闭域覆盖全部零；core-free不等于源稳定子平凡；块条件只给A及补各碰至少两块，不是每块都混合。
+\paragraph{结案层级} 条件归约已证；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R20：\texorpdfstring{坐标依赖图与简单Boolean扩张}{坐标依赖图与简单Boolean扩张}}
+\label{route:R20}
+\paragraph{目标} 把一般最小反例压至不可约代数结构，尝试由插值给一元安全表。
+\paragraph{构造} D\_f中j\ensuremath{\to}i表示翻输入j改变输出i；自治输出坐标全域替换；无跨分量运输；三层极值；简单Boolean-f代数的满投影子代数及多数插值。
+\paragraph{实际所得} 非强连通D\_f在较小载体归纳下可整表安全C-exact；最小载体反例的全部C-exact输入均强连通。再取最大反例群后每张C-exact输入实际\ensuremath{\Gamma}-exact。简单代数二份满投影只有直积或自同构图；有限多份及生成元组插值有完整父核正向输入。
+\paragraph{明确前提} 先最小载体、再最大反例群、再最少零；满投影必须满到整个Boolean代数；有序生成元组的稳定子平凡。
+\paragraph{首个未证步骤} 强连通本身不矛盾；多元生成元组插值不是一元原表。G\_A core-free不足以等变选有序生成元组；一般一元等变函数未必为项。
+\paragraph{结案层级} 强正向归约已证；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R21：\texorpdfstring{完整非传递：切片相对独立、子直积与跨轨道耦合}{完整非传递：切片相对独立、子直积与跨轨道耦合}}
+\label{route:R21}
+\paragraph{目标} 关闭全部非传递G<C，而非仅逐地面分量解题。
+\paragraph{构造} \ensuremath{\Omega}=X\ensuremath{\sqcup}Y切片F\_B；原输出的两侧分解；相对小表安全化及运输；Goursat共同商I/J核；模块Hom剪切及源核饱和。
+\paragraph{实际所得} 指定切片替换保局部实际完整群；若参数源留在同限制像轨道，可恢复相应运输。子直积资格给J\_X=J\_Y=1、I\_X\ensuremath{\cap}I\_Y=1及G\_(I\_XI\_Y)内源轨道相同的相对出口。
+\paragraph{明确前提} C逐个保地面轨道，但未必保限制像子集轨道，C也未必包含在两限制像直积内；必须检所有源与运输者。
+\paragraph{首个未证步骤} 局部同群不保跨参数同构型及整表耦合；不能把完整exact资格下推成限制像Representable。联合安全小表族／相对GN\ensuremath{{}_0}群不足全部C逆包含。
+\paragraph{结案层级} 局部工具已证；完整分支未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R22：\texorpdfstring{完整传递非本原：块运输、核像及删点带根族}{完整传递非本原：块运输、核像及删点带根族}}
+\label{route:R22}
+\paragraph{目标} 关闭全部传递非本原G<C，利用相同块系但不假局部资格。
+\paragraph{构造} 真块系及块补源；同步块更新；地面根索引参与运输的删点小表族；共同乘数／块平移与核—像重建。
+\paragraph{实际所得} C与G有相同不变等价关系，故保同一块系；合资格块内源域可清；真实带根安全删点族可保持完整坐标群。
+\paragraph{明确前提} C只置换块，不逐块固定；归纳只能对实际小表完整群；原群不一定是块核与顶群的直积／全花环。
+\paragraph{首个未证步骤} 根索引额外地址、逐块安全见证或正确核像仍不是P\ensuremath{\Omega}\ensuremath{\to}P\ensuremath{\Omega}单张表；跨块运输与全C逆包含未支付。
+\paragraph{结案层级} 条件工具；完整分支未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R23：\texorpdfstring{辅助关系、响应图、末端选择及典范压缩}{辅助关系、响应图、末端选择及典范压缩}}
+\label{route:R23}
+\paragraph{目标} 把整张exact资料化成关系／图／签名，再抽取一张安全表。
+\paragraph{构造} 全位关联、全源轮廓、响应迹与交叉比较图；极小根、最大打散坐标、柱面证书、终端分量、偏序/面复形和关系代数原子。
+\paragraph{实际所得} 若保留全部关联位，任意表与关系R\ensuremath{\subseteq}P\ensuremath{\Omega}\ensuremath{\times}\ensuremath{\Omega}完整群等价；多种辅助资料可保exact，个别选择规则自动安全G等变。
+\paragraph{明确前提} 辅助载体、额外根、颜色、整表记录不能当同\ensuremath{\Omega}单表；自然选择只给G正包含；群级closure等式不等选一关系。
+\paragraph{首个未证步骤} 终端／取并／首点／原子选择抹掉区分信息；完整辅助群不能倒推最终输出群。具体模板否证不否全部全局方法。
+\paragraph{结案层级} 模板失效＋一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R24：\texorpdfstring{全安全最小群、交换净损与共轭重选}{全安全最小群、交换净损与共轭重选}}
+\label{route:R24}
+\paragraph{目标} 在完整安全候选域构造必触发的严格完整群阶下降。
+\paragraph{构造} 安全底表q加G旗位差e；旧群损失L(e)、新群A(e)；轨道—稳定子阶比；全exact最少零和全安全最小群分账；最大反例群。
+\paragraph{实际所得} 完整阶差等于新增元素数减损失元素数；全域差表参数化准确；任意填空r满足Stab\_Sym(r)(Z)=G；原exact的可运输差在G固定域恰正规化子轨道。
+\paragraph{明确前提} 竞争者先须属于所用极值域；可以不可比群下降，但须比较全部新群；共轭原exact表保零数，不自动安全。
+\paragraph{首个未证步骤} 没有一般保证新增对称少于破坏的旧对称；交群严格小不付群阶下降；循环更新和记录史没有已证全域无环性。
+\paragraph{结案层级} 已证身份式与条件下降；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R25：\texorpdfstring{实际反例方向与双五点重复校准}{实际反例方向与双五点重复校准}}
+\label{route:R25}
+\paragraph{目标} 给actual可表示G却无任意安全exact表的真正反例。
+\paragraph{构造} 交错／奇偶耦合、对角双副本、点—匹配关联、仿射中点、扭转正方形等真实作用；原资格门及全部安全域门分开。
+\paragraph{实际所得} 已得多种模板反例和资格反例，但有些全域排外同时排除原exact；另一些群已有普通四色、二闭、缺值或单秩安全出口。双五点对角A\ensuremath{{}_5}有安全exact，而单份限制像A\ensuremath{{}_5}不Representable，准确否定限制像归纳资格。
+\paragraph{明确前提} 原题反例须同\ensuremath{\Omega}上有actual \ensuremath{\Gamma}-exact输入，并排尽所有非空G\_A不变输出联合选择；不能只击败指定修补族。
+\paragraph{首个未证步骤} 没有存活的原题全安全域反例。20260914T070020Z双五点构造重现20260913T225456Z §2，冗余端点和匹配不构成新机制或新覆盖。
+\paragraph{结案层级} 已被旧结果覆盖／资格失败；无原题反例
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R26：\texorpdfstring{原Q2另一析取：可移动函数不动点}{原Q2另一析取：可移动函数不动点}}
+\label{route:R26}
+\paragraph{目标} 区别原Q2的FPF\ensuremath{\vee}NoNo与持续研究的纯FPF加强式。
+\paragraph{构造} Whiston/Cameron–Cara相对独立临界界\ensuremath{\to}非平凡交n\ensuremath{-}2压缩\ensuremath{\to}可删内部源秩\ensuremath{\to}造移动不动点\ensuremath{\to}空源交换清除全群固定坏点。
+\paragraph{实际所得} 文献依赖下，对非平凡可表示群有同载体h，至少一个函数不动点，且每个函数不动点都可被某个g移动。不是无不动点结论。
+\paragraph{明确前提} \ensuremath{\forall}A\ensuremath{\exists}g而非同一g；保CFSG、Cameron–Cara所载小次数手算/GAP分类；非平凡总交；不把n\ensuremath{\leq}6分类覆盖说成初等无计算。
+\paragraph{首个未证步骤} 此另一析取的纸面文献链已闭；未把它升级成FPF。Q2总体和形式化状态交父级与独立Lean审计合并。
+\paragraph{结案层级} 已证另一结论；不抵扣FPF首缺
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R27：\texorpdfstring{文献桥、源规格与closure不等于单表}{文献桥、源规格与closure不等于单表}}
+\label{route:R27}
+\paragraph{目标} 检索既有一般定理能否直接覆盖同地面安全关联关系。
+\paragraph{构造} HPR二值函数族closure；DVS关系群；图/立方体表示文献；exact incidence等价；源页证据和引用冻结。
+\paragraph{实际所得} 原表确已是一张exact关联关系；任何R\ensuremath{\subseteq}P\ensuremath{\Omega}\ensuremath{\times}\ensuremath{\Omega}可直接读出总向量表，逐纤维非空恰安全。HPR所核结论为closure等式／全特征函数族，不给一张所需安全表。
+\paragraph{明确前提} 保持原坐标作用和原载体；图表示增加顶点、不同automorphism群、闭包或多色族不能偷换。
+\paragraph{首个未证步骤} 本地审查未找到支付一般安全替换的文献源；不据此断言学界开放或不存在证明。
+\paragraph{结案层级} 文献范围核清；一般未闭
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+
+\section{R28：\texorpdfstring{运行失败、恢复稿、无实质回稿与停止状态}{运行失败、恢复稿、无实质回稿与停止状态}}
+\label{route:R28}
+\paragraph{目标} 保全最后各轮实际交付及失败证据，而非继续攻证。
+\paragraph{构造} 按RESULT、PARENT\_REVIEW、RECOVERY、EXIT/DONE和状态顶栏分开记录；骨架、恢复后推导、作者完成及数学闭合独立。
+\paragraph{实际所得} 最新STATE顶栏为stopped\_research\_closeout\_active；旧active/在途/下一轮均是历史。最近双CLI退出码1且无RESULT/DONE；此前900秒/三次重试、403和外部500并非数学反例。
+\paragraph{明确前提} 本次不重跑、不诊断配置、不联系代理；不以旧PID句柄代停止证据。本次只读退出回执；原四PID不存在由SCOPE记载，未独立重查进程。
+\paragraph{首个未证步骤} 没有结果的叶不作数学审定；恢复执行成功亦不证明一般目标成功。停止授权覆盖旧长期研究。
+\paragraph{结案层级} 运行时失败／无实质交付／已停止研究
+{\small 完整研究锚点按本机制编号连接到仓库 \path{research/SOURCES.md}；研究史与失败边界见 \path{research/HISTORY.md}。}
+

@@ -1,0 +1,116 @@
+import PermGroupBoolean.Q2fpf.KActExactDischarge
+import Mathlib.Data.Fintype.Pi
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+variable {n : ℕ}
+
+noncomputable section
+
+/-- Although no instance is generated automatically, active labels form a finite
+(type with proof-valued structure fields over finite Boolean carriers). -/
+theorem finite_activeFPFLabel (G : Subgroup (Equiv.Perm (Fin n))) :
+    Finite (ActiveFPFLabel G) := by
+  classical
+  let encode : ActiveFPFLabel G →
+      (BoolSeq n → Bool) × (BoolSeq n → BoolSeq n) :=
+    fun α => ((fun x => decide (x ∈ α.source)), α.label)
+  apply @Finite.of_injective _ _ (inferInstance : Finite
+    ((BoolSeq n → Bool) × (BoolSeq n → BoolSeq n))) encode
+  intro α β h
+  have hsource : α.source = β.source := by
+    ext x
+    have hmem := congrFun (congrArg Prod.fst h) x
+    change decide (x ∈ α.source) = decide (x ∈ β.source) at hmem
+    by_cases ha : x ∈ α.source <;> by_cases hb : x ∈ β.source <;> simp_all
+  have hlabel : α.label = β.label := congrArg Prod.snd h
+  cases α
+  cases β
+  simp only at hsource hlabel
+  cases hsource
+  cases hlabel
+  rfl
+
+/-- The subgroup attached to one active label for the meet-irredundance reduction. -/
+def activeLabelStab
+    {G : Subgroup (Equiv.Perm (Fin n))} (α : ActiveFPFLabel G) :
+    Subgroup (Equiv.Perm (Fin n)) :=
+  graphStabIn (outsideStab G) (labelGraph α)
+
+/-- Every element of `G` belongs to every active-label graph stabilizer. -/
+theorem le_activeLabelStab
+    {G : Subgroup (Equiv.Perm (Fin n))} (α : ActiveFPFLabel G) :
+    G ≤ activeLabelStab α := by
+  intro g hg
+  refine ⟨le_outsideStab G hg, ?_, ?_⟩
+  · intro p hp
+    rcases hp with ⟨hpSource, hpLabel⟩
+    change p.1 ∈ α.source at hpSource
+    change p.2 = α.label p.1 at hpLabel
+    change p.1.rightAct g ∈ α.source ∧
+      p.2.rightAct g = α.label (p.1.rightAct g)
+    refine ⟨α.source_invariant p.1 hpSource g hg, ?_⟩
+    rw [hpLabel]
+    exact (α.equivariant g hg p.1 hpSource).symm
+  · intro p hp
+    rcases hp with ⟨hpSource, hpLabel⟩
+    change p.1 ∈ α.source at hpSource
+    change p.2 = α.label p.1 at hpLabel
+    have hginv : g⁻¹ ∈ G := G.inv_mem hg
+    change p.1.rightAct g⁻¹ ∈ α.source ∧
+      p.2.rightAct g⁻¹ = α.label (p.1.rightAct g⁻¹)
+    refine ⟨α.source_invariant p.1 hpSource g⁻¹ hginv, ?_⟩
+    rw [hpLabel]
+    exact (α.equivariant g⁻¹ hginv p.1 hpSource).symm
+
+/-- Membership in the graph stabilizer of one label implies the one-sided
+`preservesLabel` predicate used by `KActExact`. -/
+theorem preservesLabel_of_mem_activeLabelStab
+    {G : Subgroup (Equiv.Perm (Fin n))} (α : ActiveFPFLabel G)
+    {σ : Equiv.Perm (Fin n)} (hσ : σ ∈ activeLabelStab α) :
+    preservesLabel α σ := by
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    have hpair := hσ.2.1 (x, α.label x) (by exact ⟨hx, rfl⟩)
+    exact hpair.1
+  · intro x hx
+    have hpair := hσ.2.1 (x, α.label x) (by exact ⟨hx, rfl⟩)
+    exact hpair.2.symm
+
+/-- `KActExact` says that the meet of all active-label stabilizers is no larger
+than `G`. This is the exact input available to a Whiston meet-irredundance
+argument before any orbit-separation requirement is imposed. -/
+theorem mem_G_of_mem_all_activeLabelStab
+    {G : Subgroup (Equiv.Perm (Fin n))} (hK : KActExact G)
+    {σ : Equiv.Perm (Fin n)} (hσU : σ ∈ outsideStab G)
+    (hσ : ∀ α : ActiveFPFLabel G, σ ∈ activeLabelStab α) :
+    σ ∈ G := by
+  apply hK σ hσU
+  intro α
+  exact preservesLabel_of_mem_activeLabelStab α (hσ α)
+
+/-- Compactness is elementary here: because the Boolean carrier is finite,
+`KActExact` has a finite named-label meet witness.  Notice that the conclusion
+is deliberately a meet statement, not exactness of the uncoloured union graph. -/
+theorem exists_finite_activeLabel_meet_recovers
+    {G : Subgroup (Equiv.Perm (Fin n))} (hK : KActExact G) :
+    ∃ S : Finset (ActiveFPFLabel G),
+      ∀ σ : Equiv.Perm (Fin n), σ ∈ outsideStab G →
+        (∀ α ∈ S, σ ∈ activeLabelStab α) → σ ∈ G := by
+  classical
+  letI : Finite (ActiveFPFLabel G) := finite_activeFPFLabel G
+  letI : Fintype (ActiveFPFLabel G) := Fintype.ofFinite _
+  refine ⟨Finset.univ, ?_⟩
+  intro σ hσU hσ
+  exact mem_G_of_mem_all_activeLabelStab hK hσU (fun α => hσ α (Finset.mem_univ α))
+
+end
+
+#print axioms PermGroupBoolean.Q2fpf.finite_activeFPFLabel
+#print axioms PermGroupBoolean.Q2fpf.le_activeLabelStab
+#print axioms PermGroupBoolean.Q2fpf.preservesLabel_of_mem_activeLabelStab
+#print axioms PermGroupBoolean.Q2fpf.exists_finite_activeLabel_meet_recovers
+
+end PermGroupBoolean.Q2fpf

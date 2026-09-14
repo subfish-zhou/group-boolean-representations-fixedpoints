@@ -1,0 +1,48 @@
+import PermGroupBoolean.Q2fpf.PointedWExactSelectorCounting
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {M X : Type*} [Group M] [MulAction M X]
+variable {n : ℕ}
+variable (G H J : Subgroup (Equiv.Perm (Fin n)))
+
+#check invariantOrbitSetoid
+#check InvariantOrbitQuotient
+#check IsInvariantBoolSelector
+#check InvariantBoolSelectorSpace
+#check invariantBoolSelectorEquivOrbitFunctions
+#check card_invariantBoolSelectorSpace
+
+#check StrictPointedInvariantSelectorSpace
+#check strictPointedInvariantSelectorEquivOrbitFunctions
+#check card_strictPointedInvariantSelectorSpace
+#check strictPointedOvergroupBadEvent
+#check StrictPointedOvergroupBadEventType
+#check strictPointedOvergroupBadEventEquivOrbitFunctions
+#check card_strictPointedOvergroupBadEvent
+#check strictPointedOvergroupBadEvent_inter_eq_overgroupBadEvent_sup
+#check strictPointedMinimalProperOvergroupBadEventUnion
+#check strictPointedRelationStabilizer_eq_of_avoids_minimalProperOvergroupBadEventUnion
+#check exists_exactStrictPointedRelation_of_exists_selector_outside_minimalProperOvergroupBadEventUnion
+#check fpfRepresentable_of_exists_selector_outside_minimalProperOvergroupBadEventUnion
+
+#synth Finite (StrictPointedInvariantSelectorSpace (n := n) G)
+#synth Fintype (StrictPointedInvariantSelectorSpace (n := n) G)
+#synth Fintype (StrictPointedOvergroupBadEventType (n := n) G H)
+
+#print axioms invariantBoolSelectorEquivOrbitFunctions
+#print axioms card_invariantBoolSelectorSpace
+#print axioms strictPointedInvariantSelectorEquivOrbitFunctions
+#print axioms card_strictPointedInvariantSelectorSpace
+#print axioms strictPointedOvergroupBadEventEquivOrbitFunctions
+#print axioms card_strictPointedOvergroupBadEvent
+#print axioms strictPointedOvergroupBadEvent_inter_eq_overgroupBadEvent_sup
+#print axioms strictPointedRelationStabilizer_eq_of_avoids_minimalProperOvergroupBadEventUnion
+#print axioms exists_exactStrictPointedRelation_of_exists_selector_outside_minimalProperOvergroupBadEventUnion
+#print axioms fpfRepresentable_of_exists_selector_outside_minimalProperOvergroupBadEventUnion
+
+end PermGroupBoolean.Q2fpf

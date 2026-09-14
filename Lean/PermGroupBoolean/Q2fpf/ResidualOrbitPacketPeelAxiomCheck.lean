@@ -1,0 +1,26 @@
+import PermGroupBoolean.Q2fpf.ResidualOrbitPacketPeel
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check ExactWitness
+#check orbitPacketGraph
+#check edgeOrbitPacketGraph
+#check residualOrbitSource
+#check residualOrbitGraph
+#check ResidualOrbitPacketPeelData
+#check ExactWitness.produceResidualOrbitPacketPeel
+#check ResidualOrbitPacketPeelData.root_edge_mem_packet
+#check ResidualOrbitPacketPeelData.sector_mem_iff
+#check ResidualOrbitPacketPeelData.sector_eq
+#check ResidualOrbitPacketPeelData.progress
+#check ResidualOrbitPacketPeelData.lex_measure_decrease
+
+#print axioms ExactWitness.produceResidualOrbitPacketPeel
+#print axioms ResidualOrbitPacketPeelData.sector_eq
+#print axioms ResidualOrbitPacketPeelData.lex_measure_decrease
+
+end PermGroupBoolean.Q2fpf

@@ -1,0 +1,42 @@
+import PermGroupBoolean.Q2fpf.HookedOutsideStabSeal
+
+open PermGroupBoolean.Q2fpf
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open HookedOutsideStabSealData
+
+variable {n : ℕ}
+variable {G : Subgroup (Equiv.Perm (Fin n))}
+
+#check HookedOutsideStabSealData
+#check HookedOutsideStabSealData.hookedCode
+#check HookedOutsideStabSealData.rankOneDisplacement
+#check HookedOutsideStabSealData.rankOneDisplacement_ne_singleton
+#check HookedOutsideStabSealData.HookedCodeCovariant
+#check HookedOutsideStabSealData.hookedChainRigidity
+#check HookedOutsideStabSealData.totalMap
+#check HookedOutsideStabSealData.totalMap_fixedPointFree
+#check HookedOutsideStabSealData.totalMap_isGMap
+#check HookedOutsideStabSealData.blockPreserving_of_mem_Sym
+#check HookedOutsideStabSealData.Sym_totalMap_le_outsideStab
+#check HookedOutsideStabSealData.totalMap_isOutsideStabMap
+#check HookedOutsideStabSealData.Sym_totalMap_eq_outsideStab
+#check HookedOutsideStabSealData.buildEndpoint
+#check HookedOutsideStabSealData.singleBlockTotalMap
+#check HookedOutsideStabSealData.buildSingleBlockEndpoint
+#check HookedOutsideStabSealData.buildSingletonCoordinateEndpoint
+#check HookedOutsideStabSealData.HookedOutsideStabSealEndpoint
+
+#print axioms HookedOutsideStabSealData.rankOneDisplacement_ne_singleton
+#print axioms HookedOutsideStabSealData.hookedChainRigidity
+#print axioms HookedOutsideStabSealData.totalMap_fixedPointFree
+#print axioms HookedOutsideStabSealData.totalMap_isGMap
+#print axioms HookedOutsideStabSealData.blockPreserving_of_mem_Sym
+#print axioms HookedOutsideStabSealData.Sym_totalMap_eq_outsideStab
+#print axioms HookedOutsideStabSealData.buildEndpoint
+#print axioms HookedOutsideStabSealData.buildSingleBlockEndpoint
+#print axioms HookedOutsideStabSealData.buildSingletonCoordinateEndpoint
+
+end PermGroupBoolean.Q2fpf

@@ -1,0 +1,21 @@
+import PermGroupBoolean.Q2fpf.PrimitiveConditionalDispatcher
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check PrimitiveConditionalOutcome
+#check PrimitiveConditionalOutcome.naturalAlternating
+#check PrimitiveConditionalOutcome.toFPFRepresentable
+#check PrimitiveDVSClassificationOutcome
+#check PrimitiveDVSClassificationOutcome.relation
+#check PrimitiveDVSClassificationOutcome.naturalAlternating
+#check PrimitiveDVSClassificationOutcome.dvsException
+#check PrimitiveDVSClassificationOutcome.toFPFRepresentable
+
+#print axioms PrimitiveConditionalOutcome.toFPFRepresentable
+#print axioms PrimitiveDVSClassificationOutcome.toFPFRepresentable
+
+end PermGroupBoolean.Q2fpf

@@ -1,0 +1,43 @@
+import PermGroupBoolean.Q2fpf.OutsideStabChainSeal
+
+open PermGroupBoolean.Q2fpf
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open GroundOrbitChainSealData
+
+variable {n : ℕ}
+variable {G : Subgroup (Equiv.Perm (Fin n))}
+
+#check GroundOrbitChainSealData
+#check GroundOrbitChainSealData.rankOneDisplacement
+#check GroundOrbitChainSealData.totalMap
+#check GroundOrbitChainSealData.totalMap_fixedPointFree
+#check GroundOrbitChainSealData.totalMap_isGMap
+#check GroundOrbitChainSealData.rankOneDisplacement_mem_fullyFixed
+#check GroundOrbitChainSealData.rankOneDisplacement_rightAct_of_mem_outsideStab
+#check GroundOrbitChainSealData.blockPreserving_of_mem_outsideStab
+#check GroundOrbitChainSealData.totalMap_isOutsideStabMap
+#check GroundOrbitChainSealData.chainCovariance_forces_blockPreserving
+#check GroundOrbitChainSealData.Sym_totalMap_le_outsideStab
+#check GroundOrbitChainSealData.outsideStab_le_Sym_totalMap
+#check GroundOrbitChainSealData.Sym_totalMap_eq_outsideStab
+#check GroundOrbitChainSealData.blockPreserving_of_mem_Sym
+#check GroundOrbitChainSealData.buildEndpoint
+#check GroundOrbitChainSealData.GroundOrbitChainSealEndpoint
+
+#print axioms GroundOrbitChainSealData.totalMap_fixedPointFree
+#print axioms GroundOrbitChainSealData.totalMap_isGMap
+#print axioms GroundOrbitChainSealData.rankOneDisplacement_mem_fullyFixed
+#print axioms GroundOrbitChainSealData.rankOneDisplacement_rightAct_of_mem_outsideStab
+#print axioms GroundOrbitChainSealData.blockPreserving_of_mem_outsideStab
+#print axioms GroundOrbitChainSealData.totalMap_isOutsideStabMap
+#print axioms GroundOrbitChainSealData.chainCovariance_forces_blockPreserving
+#print axioms GroundOrbitChainSealData.Sym_totalMap_le_outsideStab
+#print axioms GroundOrbitChainSealData.outsideStab_le_Sym_totalMap
+#print axioms GroundOrbitChainSealData.Sym_totalMap_eq_outsideStab
+#print axioms GroundOrbitChainSealData.blockPreserving_of_mem_Sym
+#print axioms GroundOrbitChainSealData.buildEndpoint
+
+end PermGroupBoolean.Q2fpf

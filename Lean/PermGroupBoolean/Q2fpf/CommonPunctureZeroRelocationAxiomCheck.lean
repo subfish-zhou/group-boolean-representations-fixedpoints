@@ -1,0 +1,15 @@
+import PermGroupBoolean.Q2fpf.CommonPunctureZeroRelocation
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms depunctureByTag_zeroRelocated_eq
+#print axioms zeroFill_rightAct_eq_of_source_fixed
+#print axioms Sym_zeroRelocated_eq
+#print axioms AmbientSaturationZeroRelocationData.toZeroRelocationTagData
+#print axioms Sym_zeroRelocated_eq_of_ambientSaturation
+#print axioms Sym_replaceZeroByOne_eq
+#print axioms fpfRepresentable_of_zeroRelocationTagData
+#print axioms fpfRepresentable_of_ambientSaturationZeroRelocationData
+#print axioms fpfRepresentable_of_commonPuncture_zeroRelocationTagData
+#print axioms fpfRepresentable_of_commonPuncture_ambientSaturationZeroRelocationData
+#print axioms fpfRepresentable_of_commonPuncture_replaceZeroByOne

@@ -1,0 +1,11 @@
+import PermGroupBoolean.Q2nono.Q2B2.A95_VennCoherentSetup
+
+namespace PermGroupBoolean.Q2nono.Q2B2
+
+#print axioms CriticalVennBranch
+#print axioms B2VennCoherentSetup
+#print axioms B2VennCoherentSetup.toB2StrongerNoNoSetup
+#print axioms B2VennCoherentSetup.q2b2_closed_of_vennCoherent
+#print axioms B2VennCoherentSetup.mount1_no_counterexample_of_vennCoherent
+
+end PermGroupBoolean.Q2nono.Q2B2

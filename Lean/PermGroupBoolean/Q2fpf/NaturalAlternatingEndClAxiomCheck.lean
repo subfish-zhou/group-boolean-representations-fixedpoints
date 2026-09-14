@@ -1,0 +1,17 @@
+import PermGroupBoolean.Q2fpf.NaturalAlternatingEndCl
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check naturalAlternating_rankTransport
+#check naturalAlternating_fourTargetFixedLocus
+#check not_representable_natural_alternating_of_ge_four
+
+#print axioms naturalAlternating_rankTransport
+#print axioms naturalAlternating_fourTargetFixedLocus
+#print axioms not_representable_natural_alternating_of_ge_four
+
+end PermGroupBoolean.Q2fpf

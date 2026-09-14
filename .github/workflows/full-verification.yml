@@ -1,0 +1,63 @@
+name: Full verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q2-full-verification
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install locked Lean and public mathlib cache
+        uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          lake-package-directory: Lean
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          leanchecker: 'false'
+          axiom-audit: 'false'
+      - name: Build source and audit the actual public interface
+        run: python3 Lean/scripts/verify_closeout.py --threads 1
+      - name: Upload exact-run verification evidence (not build objects)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: |
+            Lean/.lake/build/closeout-verification/*.json
+            Lean/.lake/build/closeout-verification/*.log
+          if-no-files-found: warn
+          retention-days: 14
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install document toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-xetex texlive-lang-chinese texlive-latex-extra fonts-noto-cjk fonts-dejavu poppler-utils
+      - name: Build repository-local report and full embedded manuscripts
+        working-directory: papers/report
+        run: python3 build_report.py
+      - name: Upload report and its real build receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: report-verification-${{ github.sha }}
+          path: |
+            papers/report/report.pdf
+            papers/report/build/BUILD_VERIFICATION.json
+            papers/report/build/*-pass*.log
+          if-no-files-found: warn
+          retention-days: 14

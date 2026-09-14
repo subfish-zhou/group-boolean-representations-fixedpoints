@@ -1,0 +1,30 @@
+import PermGroupBoolean.Q2fpf.TransitiveProductFPFClosure
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check productDirectFPF_actual_spec
+#check productDirectFPFActualWitness
+#check productDirectFPFActualWitness_spec
+#check blockDiag_fpfRepresentable_of_transitive
+#check q2fpf_transitive_blockDiag
+#check TransitiveFPFDatum.witness
+#check TransitiveFPFDatum.productWitness
+#check TransitiveFPFDatum.productWitness_spec
+#check TransitiveFPFDatum.blockDiag_fpfRepresentable
+#check TransitiveFPFDatum.q2fpf_pair
+#check NonemptyTransitiveFPFList.singleton_fpfRepresentable
+#check NonemptyTransitiveFPFList.pair_twoBlock_fpfRepresentable
+
+#print axioms productDirectFPF_actual_spec
+#print axioms productDirectFPFActualWitness_spec
+#print axioms blockDiag_fpfRepresentable_of_transitive
+#print axioms q2fpf_transitive_blockDiag
+#print axioms TransitiveFPFDatum.productWitness_spec
+#print axioms TransitiveFPFDatum.blockDiag_fpfRepresentable
+#print axioms TransitiveFPFDatum.q2fpf_pair
+#print axioms NonemptyTransitiveFPFList.singleton_fpfRepresentable
+#print axioms NonemptyTransitiveFPFList.pair_twoBlock_fpfRepresentable
+
+end PermGroupBoolean.Q2fpf

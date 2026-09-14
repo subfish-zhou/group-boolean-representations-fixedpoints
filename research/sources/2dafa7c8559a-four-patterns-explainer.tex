@@ -1,0 +1,439 @@
+% !TEX program = xelatex
+\documentclass[11pt,fontset=none]{ctexart}
+
+\usepackage[a4paper,margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{needspace}
+
+\setCJKmainfont[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  BoldItalicFont={Noto Serif CJK SC Bold}
+]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.90]
+
+\definecolor{deepblue}{HTML}{24476B}
+\definecolor{softblue}{HTML}{EEF5FA}
+\definecolor{softgray}{HTML}{F4F4F4}
+\definecolor{softgreen}{HTML}{EDF7F0}
+\definecolor{softorange}{HTML}{FFF3E8}
+\hypersetup{
+  pdftitle={同一个对称群的四种不动点模式：从自指系统到布尔网络吸引子综合},
+  pdfauthor={Ziyu Zhou}
+}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.35}
+
+\newcommand{\Bn}{\{0,1\}^n}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fixin}{\operatorname{Fix}_{\mathrm{in}}}
+\newcommand{\Fixout}{\operatorname{Fix}_{\mathrm{out}}}
+\newcommand{\yes}{\textcolor{deepblue}{\textbf{有}}}
+\newcommand{\no}{\textcolor{gray}{\textbf{无}}}
+
+\newenvironment{takeaway}
+  {\begin{center}\begin{minipage}{0.92\textwidth}\color{deepblue}\hrule\vspace{0.65em}\color{black}}
+  {\vspace{0.65em}\color{deepblue}\hrule\end{minipage}\end{center}}
+
+\title{\textcolor{deepblue}{同一个对称群的四种不动点模式}\\[0.4em]
+\large 从自指系统到布尔网络吸引子综合}
+\author{子鱼}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{takeaway}
+给定一个置换群 $G$，我们寻找布尔自映射 $f:\Bn\to\Bn$，使 $f$ 的精确坐标对称群恰好是 $G$。同一个 $G$ 可以由许多不同的函数表示，而这些函数的不动点行为未必相同。记号 $00,01,10,11$ 用两个比特记录两件事：有没有保持全部 $G$ 对称的不动点，以及有没有打破某些 $G$ 对称的不动点。
+\end{takeaway}
+
+\section{什么叫函数精确表示一个群？}
+
+置换 $\sigma\in S_n$ 同时重排输入和输出的坐标。若
+\[
+                 f(x^\sigma)=f(x)^\sigma
+                 \qquad (x\in\Bn),
+\]
+则称 $\sigma$ 是 $f$ 的坐标对称。所有这样的置换组成群
+\[
+ \Sym(f)=\{\sigma\in S_n:
+       f(x^\sigma)=f(x)^\sigma\text{ 对所有 }x\in\Bn\}.
+\]
+当 $\Sym(f)=G$ 时，我们说 $f$ \textbf{精确表示} $G$。这里的“精确”很重要：$f$ 不仅必须保留 $G$ 中的对称，也不能意外拥有 $G$ 之外的额外坐标对称。
+
+不动点是满足 $f(x)=x$ 的布尔行。它们组成
+\[
+                         \Fix(f)=\{x\in\Bn:f(x)=x\}.
+\]
+但不动点还要按自身是否保持群对称继续细分。令
+\[
+ F_G=\{x\in\Bn:x^g=x\text{ 对所有 }g\in G\}.
+\]
+这是被整个 $G$ 逐点固定的布尔行集合。于是
+\[
+ \Fixin(f)=\Fix(f)\cap F_G,
+ \qquad
+ \Fixout(f)=\Fix(f)\setminus F_G.
+\]
+$\Fixin(f)$ 中的点保持全部 $G$ 对称；$\Fixout(f)$ 中的点会被某些 $g\in G$ 移动，因此是对称破缺不动点。
+
+\clearpage
+\section{同一个数学对象的几种语言}
+
+布尔自映射 $f:\Bn\to\Bn$ 可以来自逻辑、离散动力系统或网络更新规则。
+这些背景关心的对象其实相同：状态空间是布尔立方，系统每一步按 $f$ 更新，
+坐标置换群描述变量重标号对\mbox{更新规则}的精确对称，而方程 $f(x)=x$ 刻画静止状态。
+四模式问题问的是：固定精确坐标对称群 $G$ 后，静止状态能以哪些 $G$-轨道形状出现？
+
+为了避免把严格推论和相邻研究混在一起，下面使用三种关系标签：
+\begin{itemize}
+\item \textbf{直接问题}：本文定理确实回答了已有文献中的具名问题；
+\item \textbf{等价重述}：只是把同一个有限映射换成另一个领域的标准语言；
+\item \textbf{相邻问题}：研究对象接近，但还附加了交互图、单调性、阈值形式或复杂度等约束，本文结论不能自动满足这些约束。
+\end{itemize}
+
+\subsection{Cao--Hsiung 的布尔自指系统：直接问题}
+
+Cao 与 Hsiung 把 $n$ 条相互引用的布尔语句写成映射
+\[
+                         f:\Bn\longrightarrow\Bn.
+\]
+向量 $x$ 是一次候选真值赋值，$f(x)$ 是各语句在赋值 $x$ 下重新计算得到的
+真值。于是 $f(x)=x$ 恰好表示 $x$ 是相容赋值。坐标置换同时重命名语句和
+真值坐标；$\Sym(f)$ 因而是系统的精确句法重标号群。
+
+他们研究 no-no 型自指悖论及其置换对称，并询问是否存在一个布尔可表示群，
+既不能由无不动点系统精确表示，也不能由只有对称破缺不动点的系统精确表示
+\cite{CaoHsiung2026}。在这套语言中，$F_G$ 是保持全部句法对称的真值赋值：
+
+\begin{center}
+\begin{tabular}{c|l}
+\toprule
+模式 & 自指系统中的含义 \\
+\midrule
+$00$ & 没有相容真值赋值 \\
+$01$ & 有相容赋值，但每个相容赋值都破坏某个句法对称 \\
+$10$ & 有相容赋值，且所有相容赋值都保持全部句法对称 \\
+$11$ & 完全对称与对称破缺的相容赋值同时存在 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+无条件的 $01$ 定理已经直接回答 Cao--Hsiung 的问题；完整四模式定理若成立，
+则会进一步说明：每个非平凡布尔可表示句法群都允许四套不同的自指系统，
+它们具有同一个精确重标号群，却分别表现出上述四种相容性图景。
+
+\subsection{有限布尔等变动力系统：等价重述}
+
+把 $f$ 看成离散时间系统
+\[
+                            x_{t+1}=f(x_t),
+\]
+条件 $G\leq\Sym(f)$ 就是 $G$-等变性：先重标号状态再更新，与先更新再重标号
+得到同一结果。这里我们要求更强的 $\Sym(f)=G$，也就是系统没有未登记的额外
+坐标对称。
+
+不动点集合 $\Fix(f)$ 自然成为一个有限 $G$-集合。其 $G$-不动部分正是
+\[
+                       \Fix(f)^G=\Fixin(f),
+\]
+其余元素组成若干大小大于一的 $G$-轨道。四模式只是这个 $G$-集合轨道谱的
+最粗二比特投影：它不记录各轨道的稳定子和重数，只记录平凡轨道与非平凡轨道
+是否出现。因此完整方阵可以等价地表述为：对每个非平凡布尔可表示群 $G$，
+存在四个精确 $G$-等变布尔系统，其平衡态 $G$-集分别为空、只有非平凡轨道、
+只有平凡轨道，以及两类轨道并存。
+
+这与光滑等变动力系统中的对称破缺平衡态有直观相似之处，但不是等变分支引理。
+本文没有参数、导数、局部分支或光滑流形，因而不能从这里推出分岔结论。
+
+\subsection{同步布尔网络与吸引子综合}
+
+同步布尔网络也是更新规则 $x_{t+1}=f(x_t)$。它的状态转移图中每个顶点只有
+一条出边；周期轨道是吸引子，而不动点是长度一的周期轨道，也就是单点吸引子。
+因此四模式可以直接翻译成“是否存在完全对称或对称破缺的单点吸引子”：
+
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+模式 & 完全对称单点吸引子 & 对称破缺单点吸引子 \\
+\midrule
+$00$ & 无 & 无 \\
+$01$ & 无 & 有 \\
+$10$ & 有 & 无 \\
+$11$ & 有 & 有 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+布尔网络文献也研究预先指定单点吸引子的网络设计
+\cite{KobayashiHiraishi2014}，以及给定有符号交互图时不动点数目的上下界及其与
+编码理论的联系\cite{GadouleauRichardRiis2015}。与这些工作相比，本文直接控制
+的是另一组量：更新函数的精确坐标对称群，以及单点吸引子在该群作用下属于
+平凡轨道还是非平凡轨道。
+
+这项翻译有明确边界。我们允许任意真值表函数，没有要求网络单调、稀疏、阈值化、
+合取化，也没有预先固定交互图或限制每个节点的入度。完整四模式定理若成立，
+就会给出一个无约束的对称吸引子综合定理：固定任意非平凡布尔可表示群 $G$，
+可分别综合四个精确坐标对称群为 $G$ 的同步网络，实现四种单点吸引子模式。
+它不会自动给出满足指定生物网络拓扑、低入度或小电路规模的实现；这些仍是相邻的
+受约束综合问题。
+
+\Needspace{10\baselineskip}
+\subsection{布尔方程组、函数图与有限函数不变群}
+
+把 $f=(f_1,\ldots,f_n)$ 展开后，$f(x)=x$ 是方程组
+\[
+                  f_i(x_1,\ldots,x_n)=x_i\qquad(1\leq i\leq n).
+\]
+$\Sym(f)$ 是同时重标号变量和方程编号后保持整张真值表的群。因此完整四模式
+定理也可以说：同一个精确重标号群 $G$ 可以对应无解、只有非对称解、只有完全
+对称解，以及两类解并存的四个\mbox{布尔方程组}。
+
+这里的群不一定等于某个 CNF 或电路编码的句法自同构群。辅助变量和具体编码可能
+引入额外对称；真值表也可能指数级大。因此这是方程语义层面的等价重述，不是 SAT
+实例大小或求解复杂度的结论。
+
+从函数图看，$f$ 在 $\Bn$ 上给出一个有向函数图，不动点就是自环。四模式定理控制
+坐标置换诱导的图对称和自环所在的轨道层，而不声称控制函数图的全部抽象自同构。
+有限函数不变群及其 Galois 联系已有系统研究
+\cite{HorvathEtAl2014,HorvathPoschelReichard2020}；当前问题在“实现指定不变群”
+之外又加入了不动点轨道形状这一层要求。
+
+\clearpage
+\section{最小例子：两个坐标上的 \texorpdfstring{$S_2$}{S2}}
+
+取
+\[
+                     G=S_2=\langle\tau\rangle,
+\]
+其中 $\tau$ 交换两个坐标。它在布尔方块 $\{0,1\}^2$ 上的作用为
+\[
+00^\tau=00,\qquad 01^\tau=10,\qquad
+10^\tau=01,\qquad 11^\tau=11.
+\]
+因此
+\[
+                         F_G=\{00,11\}.
+\]
+$00$ 和 $11$ 保持交换对称；$01$ 和 $10$ 则被 $\tau$ 互换。
+
+下面给出四个函数。表中四个输入按 $00,01,10,11$ 排列。
+
+\begin{center}
+\small
+\begin{tabular}{c|cccc|c|c}
+\toprule
+ & $f(00)$ & $f(01)$ & $f(10)$ & $f(11)$
+ & $\Fixin(f)$ & $\Fixout(f)$ \\
+\midrule
+$f_{00}$ & $11$ & $10$ & $01$ & $00$
+ & $\varnothing$ & $\varnothing$ \\
+$f_{01}$ & $11$ & $01$ & $10$ & $00$
+ & $\varnothing$ & $\{01,10\}$ \\
+$f_{10}$ & $00$ & $10$ & $01$ & $00$
+ & $\{00\}$ & $\varnothing$ \\
+$f_{11}$ & $00$ & $01$ & $10$ & $00$
+ & $\{00\}$ & $\{01,10\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+每一行都与坐标交换 $\tau$ 相容。由于两个坐标上的环境置换群就是 $S_2$，这些函数的精确对称群全都等于 $G=S_2$。它们表示同一个群，区别只在不动点模式。
+
+\subsection*{模式 $00$：没有不动点}
+
+函数 $f_{00}$ 把 $00$ 与 $11$ 互换，也把 $01$ 与 $10$ 互换。没有输入等于自己的像，所以
+\[
+                 \Fixin(f_{00})=\varnothing,
+                 \qquad
+                 \Fixout(f_{00})=\varnothing.
+\]
+它给出了一个无不动点表示。在自指语义中，这相当于一个没有任何相容真值赋值的系统。
+
+\subsection*{模式 $01$：只有对称破缺不动点}
+
+函数 $f_{01}$ 固定 $01$ 和 $10$，但不固定 $00,11$。由于 $01,10\notin F_G$，所以
+\[
+                 \Fixin(f_{01})=\varnothing,
+                 \qquad
+                 \Fixout(f_{01})=\{01,10\}.
+\]
+两个不动点彼此被 $\tau$ 交换。函数本身具有 $S_2$ 对称，任意一个不动点却不保持全部 $S_2$ 对称。
+
+\subsection*{模式 $10$：只有对称保持不动点}
+
+函数 $f_{10}$ 只固定 $00$。由于 $00\in F_G$，所以
+\[
+                 \Fixin(f_{10})=\{00\},
+                 \qquad
+                 \Fixout(f_{10})=\varnothing.
+\]
+它有相容真值赋值，而且这个赋值保持系统的全部坐标对称。
+
+\subsection*{模式 $11$：两类不动点同时存在}
+
+函数 $f_{11}$ 固定 $00,01,10$。其中 $00\in F_G$，而 $01,10\notin F_G$，故
+\[
+                 \Fixin(f_{11})=\{00\},
+                 \qquad
+                 \Fixout(f_{11})=\{01,10\}.
+\]
+它既有完全对称的不动点，也有被群作用互换的对称破缺不动点。
+
+\section{为什么写成 \texorpdfstring{$00,01,10,11$}{00, 01, 10, 11}？}
+
+两个比特分别记录两个存在性命题：
+\[
+ i=\begin{cases}
+ 1,&\Fixin(f)\neq\varnothing,\\
+ 0,&\Fixin(f)=\varnothing,
+ \end{cases}
+ \qquad
+ j=\begin{cases}
+ 1,&\Fixout(f)\neq\varnothing,\\
+ 0,&\Fixout(f)=\varnothing.
+ \end{cases}
+\]
+因此模式 $ij$ 的第一位回答“有没有内部不动点”，第二位回答“有没有外部不动点”。
+
+\begin{center}
+\begin{tabular}{c|cc|l}
+\toprule
+模式 & $\Fixin\neq\varnothing$ & $\Fixout\neq\varnothing$ & 含义 \\
+\midrule
+$00$ & \no  & \no  & 无不动点 \\
+$01$ & \no  & \yes & 只有对称破缺不动点 \\
+$10$ & \yes & \no  & 只有对称保持不动点 \\
+$11$ & \yes & \yes & 两类不动点同时存在 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+这个记号首先避免了语言歧义。比如“有对称不动点”可能被误读成“函数有对称”或“不动点自身有对称”，而两个比特直接记录两个集合是否为空。
+
+其次，许多构造只改变一个比特。有根尾手术可以加入一个内部不动点，同时保留原有的外部不动点，因此它在方阵中表现为
+\[
+             \boxed{00\longrightarrow10},
+             \qquad
+             \boxed{01\longrightarrow11}.
+\]
+同一个证明同时处理两条边，构造改变了什么一眼就能看出。
+
+最后，这种记法区分了“三分类”和“四模式”。正式三分类按以下顺序判断：完全没有不动点；有不动点但没有内部不动点；存在内部不动点。第三类还可按外部不动点是否存在分成 $10$ 与 $11$。因此四模式不是四种新的群，而是同一个群被不同函数精确表示时，不动点分布的四种可能。
+
+\clearpage
+\section{当前一般定理的边界}
+
+对任意非平凡布尔可表示群，我们已经无条件得到 $01$ 和 $11$ 两种精确表示函数。也就是说，它总能由具有对称破缺不动点的函数表示，并且还能同时加入一个保持全部群对称的不动点。
+
+一般的 $00$ 和 $10$ 仍依赖可复原证书假设。前者要求为任意这样的群构造无不动点精确表示函数；一旦有了 $00$，有根尾手术便给出 $10$。因此目前的逻辑关系是
+\[
+\begin{array}{c@{\qquad}c}
+01\ \text{无条件存在} & 01\longrightarrow11,\\[1mm]
+00\ \text{依赖开放桥} & 00\longrightarrow10.
+\end{array}
+\]
+这也是四比特语言的另一个用处：它明确显示哪些格子已经无条件闭合，哪些格子仍依赖一般\mbox{无不动点构造}。
+
+\clearpage
+\section{完整四模式定理会说什么？}
+
+尚待证明的完整结论可以写成一句统一的数学陈述：
+
+\begin{takeaway}
+设 $n\geq1$，$1\neq G\leq S_n$，并且 $G$ 是布尔可表示群。则存在四个
+布尔自映射
+\[
+                  f_{00},f_{01},f_{10},f_{11}:\Bn\to\Bn
+\]
+使每个函数的精确坐标对称群都等于 $G$，而且 $f_{ij}$ 的内部、外部不动点
+存在性恰由比特 $i,j$ 指定。
+\end{takeaway}
+
+量词顺序不能省略。先固定同一个群 $G$，再选择四个不同函数；不是一个函数同时
+满足四种互斥模式，也不是说每个表示 $G$ 的函数都能任意指定不动点行为。
+
+若这个定理完成，各背景中的严格翻译如下：
+
+\begin{center}
+\small
+\begin{tabularx}{0.97\textwidth}{>{\raggedright\arraybackslash\bfseries}p{2.8cm}X}
+\toprule
+背景 & 完整定理的含义 \\
+\midrule
+Cao--Hsiung 自指系统 &
+同一个非平凡可表示句法重标号群，可以伴随无相容赋值、只有对称破缺相容赋值、
+只有完全对称相容赋值，以及两类相容赋值并存。\\
+有限等变动力系统 &
+同一个精确坐标群可以实现四种平衡态 $G$-集：空集、只有非平凡轨道、只有平凡
+轨道，以及平凡与非平凡轨道并存。\\
+同步布尔网络 &
+同一个精确网络重标号群可以实现四种单点吸引子谱：没有单点吸引子、只有
+对称破缺单点吸引子、只有完全对称单点吸引子，以及两类并存。\\
+布尔方程组 &
+同一个精确变量和方程同步重标号群，可以对应无解、只有非对称解、只有完全
+对称解，以及两类解并存。\\
+函数图 &
+同一个坐标诱导自同构群可以配备四种自环轨道模式：无自环、只有非平凡自环
+轨道、只有平凡自环轨道，以及两类自环轨道并存。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+这五行不是五个互不相关的新定理。它们是同一个有限布尔映射定理在五种标准语言
+中的翻译。真正额外的研究方向，是在保持四模式的同时再加入网络结构和复杂度限制，
+或者把二比特信息提升为完整的不动点轨道谱：指定哪些稳定子 $H<G$ 可以出现、
+轨道 $G/H$ 出现多少次，乃至指定整个有限 $G$-集 $\Fix(f)$。
+
+\begin{takeaway}
+$00,01,10,11$ 不是给群贴四种标签。它们给“群的一个具体精确表示函数”贴标签。同一个群可以有四个不同的精确表示函数，分别落在四个格子中。两个比特只记录内部不动点和外部不动点是否存在。
+\end{takeaway}
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{CaoHsiung2026}
+Hangjie Cao and Ming Hsiung,
+\emph{Symmetry Groups of Boolean Self-referential Systems},
+Journal of Philosophical Logic 55 (2026).
+\url{https://doi.org/10.1007/s10992-026-09846-6}
+
+\bibitem{KobayashiHiraishi2014}
+Koichi Kobayashi and Kunihiko Hiraishi,
+\emph{Design of Boolean Networks Based on Prescribed Singleton Attractors},
+2014 European Control Conference (ECC), IEEE, 2014.
+\url{https://doi.org/10.1109/ECC.2014.6862342}
+
+\bibitem{GadouleauRichardRiis2015}
+Maximilien Gadouleau, Adrien Richard, and S\o ren Riis,
+\emph{Fixed Points of Boolean Networks, Guessing Graphs, and Coding Theory},
+SIAM Journal on Discrete Mathematics 29(4) (2015), 2312--2335.
+\url{https://doi.org/10.1137/140988358}
+
+\bibitem{HorvathEtAl2014}
+Eszter K. Horv\'ath, G\'eza Makay, Reinhard P\"oschel, and Tam\'as Waldhauser,
+\emph{Invariance Groups of Finite Functions and Orbit Equivalence of Permutation Groups},
+Open Mathematics 13(1).
+\url{https://doi.org/10.1515/math-2015-0010}
+
+\bibitem{HorvathPoschelReichard2020}
+Eszter K. Horv\'ath, Reinhard P\"oschel, and Sven Reichard,
+\emph{Invariance Groups of Functions and Related Galois Connections},
+Beitr\"age zur Algebra und Geometrie 62(2), 495--512.
+\url{https://doi.org/10.1007/s13366-020-00525-4}
+
+\end{thebibliography}
+
+\end{document}

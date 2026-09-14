@@ -1,0 +1,14 @@
+import PermGroupBoolean.Q2fpf.FunctionalOrbitGraphFPF
+
+open PermGroupBoolean.Q2fpf
+
+#check FunctionalOrbitGraphFPFData.compiledMap
+#check FunctionalOrbitGraphFPFData.subgroup_le_Sym_compiledMap
+#check FunctionalOrbitGraphFPFData.zeroFibre_compiledMap_eq
+#check FunctionalOrbitGraphFPFData.Sym_compiledMap_le_ambient
+#check FunctionalOrbitGraphFPFData.visibleGraph_compiledMap_eq_literalGraph
+#check FunctionalOrbitGraphFPFData.Sym_compiledMap_eq
+#check FunctionalOrbitGraphFPFData.toFPFRepresentable
+
+#print axioms FunctionalOrbitGraphFPFData.Sym_compiledMap_eq
+#print axioms FunctionalOrbitGraphFPFData.toFPFRepresentable

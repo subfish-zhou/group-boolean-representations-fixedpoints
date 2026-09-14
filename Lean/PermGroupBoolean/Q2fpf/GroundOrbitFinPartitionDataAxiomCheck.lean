@@ -1,0 +1,25 @@
+import PermGroupBoolean.Q2fpf.GroundOrbitFinPartitionData
+
+open PermGroupBoolean.Q2fpf
+
+namespace PermGroupBoolean.Q2fpf
+
+variable {n : ℕ}
+
+#check groundOrbitSetoid
+#check GroundOrbitQuotient
+#check groundOrbitBlockIndex
+#check groundOrbitBlockIndex_eq_iff_groundOrbitRel
+#check groundOrbitIndexedBlock
+#check GroundOrbitFinPartitionData
+#check groundOrbitFinPartitionData
+#check groundOrbitFinPartitionData_block_stable
+#check groundOrbitFinPartitionData_blockPreserving_mem_outsideStab
+#check exists_GroundOrbitFinPartitionData
+
+#print axioms groundOrbitBlockIndex_eq_iff_groundOrbitRel
+#print axioms groundOrbitFinPartitionData_block_stable
+#print axioms groundOrbitFinPartitionData_blockPreserving_mem_outsideStab
+#print axioms exists_GroundOrbitFinPartitionData
+
+end PermGroupBoolean.Q2fpf

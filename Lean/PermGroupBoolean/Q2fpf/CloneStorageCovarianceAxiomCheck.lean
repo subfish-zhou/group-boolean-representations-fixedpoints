@@ -1,0 +1,25 @@
+import PermGroupBoolean.Q2fpf.CloneStorageCovariance
+
+open PermGroupBoolean.Q2fpf.CloneStorageCovariance
+
+#check AmbientRightAction
+#check CovariantOn
+#check NaturalOn
+#check finiteSourceInter
+#check covariantOn_image_of_comp
+#check covariantOn_of_sourceSurjOn
+#check covariantOn_finiteSourceInter_of_forall_sourceSurjOn
+#check boolSeqRightAction
+#check BoolSeqCovariantOn
+#check BoolSeqNaturalOn
+#check boolSeqFiniteSourceInter
+#check boolSeq_covariantOn_image_of_comp
+#check boolSeq_covariantOn_of_sourceSurjOn
+#check boolSeq_covariantOn_finiteSourceInter_of_forall_sourceSurjOn
+
+#print axioms covariantOn_image_of_comp
+#print axioms covariantOn_of_sourceSurjOn
+#print axioms covariantOn_finiteSourceInter_of_forall_sourceSurjOn
+#print axioms boolSeq_covariantOn_image_of_comp
+#print axioms boolSeq_covariantOn_of_sourceSurjOn
+#print axioms boolSeq_covariantOn_finiteSourceInter_of_forall_sourceSurjOn

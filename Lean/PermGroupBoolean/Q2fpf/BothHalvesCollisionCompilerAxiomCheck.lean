@@ -1,0 +1,128 @@
+import PermGroupBoolean.Q2fpf.BothHalvesCollisionCompiler
+
+open PermGroupBoolean.Q2fpf
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {n : ℕ}
+variable {G : Subgroup (Equiv.Perm (Fin n))}
+variable {f : BoolSeq n → BoolSeq n}
+variable {u : BoolSeq n → BoolSeq n}
+variable {σ : Equiv.Perm (Fin n)}
+variable {x : BoolSeq n}
+variable (κ : BothCodebook)
+variable (P : BothPairPattern n)
+variable (d : BothHalvesCollisionCompilerData (n := n) G f)
+variable (hSymf : Sym f = G)
+variable (hEndpointSeal :
+  ∀ {σ : Equiv.Perm (Fin n)}, σ ∈ Sym d.compiledMap →
+    BothHalvesCollisionCompilerData.EndpointSeal (f := f) σ)
+variable (hOutsideSeal : BothHalvesCollisionCompilerData.OutsideStabEndpointSeal (G := G) (f := f))
+variable (hCompiledOutside : Sym d.compiledMap ≤ outsideStab G)
+variable [NeZero n]
+
+#check bothCollisionCore
+#check nonendpointBothCollisionCore
+#check nonendpointHalfCollisionCore
+
+#check ComplementLabel
+#check ComplementLabel.eval
+#check PhysicalPattern
+#check PhysicalPattern.IsDiagonal
+#check PhysicalPattern.IsAsymmetric
+#check classifyPhysicalPattern
+#check classifyPhysicalPattern_exhaustive
+#check classifyPhysicalPattern_diagonal_iff
+#check classifyPhysicalPattern_asymmetric_iff
+#check diagonalPattern_capacity_ge_two
+#check asymmetricPattern_capacity_ge_one
+
+#check BothSourceState
+#check bothSourceStateOf
+#check BothCodebook
+#check BothCodebook.codeLabels
+#check BothCodebook.codePattern
+#check BothCodebook.recoverStateFromLabels
+#check BothCodebook.recoverStateFromOutputs
+#check BothCodebook.rollbackFromOutputs
+#check BothCodebook.recoverStateFromLabels_codeLabels κ
+#check BothCodebook.recoverStateFromOutputs_codeLabels κ
+
+#check GSwapWitness
+#check swapWitness_identity_iff_identity
+#check swapWitness_sourceState_not_mixed
+#check swapWitness_no_mixed_job
+#check swapWitness_compiled_pattern_isDiagonal κ
+
+#check bothHalvesCompiledMap
+#check bothHalvesCompiledMap_pair_outputs κ
+#check BothPairPattern.visible
+#check BothPairPattern.visible_iff_rightAct_of_mem_Sym
+
+#check BothHalvesCollisionCompilerData
+#check BothHalvesCollisionCompilerData.compiledMap
+#check BothHalvesCollisionCompilerData.endpoint_rows_symmetry_neutral (f := f)
+#check BothHalvesCollisionCompilerData.compiledMap_isGMap d
+#check BothHalvesCollisionCompilerData.compiledMap_fixedPointFree d
+#check BothHalvesCollisionCompilerData.compiledMap_owner_eq_partner_iff_fixed d
+#check BothHalvesCollisionCompilerData.halfRollback_exact_on_nonendpoint_owner d
+#check BothHalvesCollisionCompilerData.compiledMap_eq_endpointNormalize_of_not_visible_branches d
+#check BothHalvesCollisionCompilerData.bothRollback_exact_on_nonendpoint_both d
+#check BothHalvesCollisionCompilerData.intrinsicRollback d
+#check BothHalvesCollisionCompilerData.intrinsicRollback_rightAct_of_mem_Sym d
+#check BothHalvesCollisionCompilerData.intrinsicRollback_compiledMap_eq_endpointNormalize d
+#check BothHalvesCollisionCompilerData.mem_Sym_endpointNormalized_of_mem_Sym_compiledMap d
+#check BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap_noSeal d
+#check BothHalvesCollisionCompilerData.EndpointSeal (f := f)
+#check BothHalvesCollisionCompilerData.OutsideStabEndpointSeal (G := G) (f := f)
+#check BothHalvesCollisionCompilerData.endpointSeal_of_mem_outsideStab hOutsideSeal
+#check BothHalvesCollisionCompilerData.endpointSeal_of_compiledSymm_le_outsideStab d hOutsideSeal hCompiledOutside
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_le_original_noSeal d
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_eq_noSeal d hSymf
+#check BothHalvesCollisionCompilerData.toFPFRepresentable_noSeal d hSymf
+#check BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap d hEndpointSeal
+#check BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap_of_outsideStab d hOutsideSeal hCompiledOutside
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_le_original d hEndpointSeal
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_le_original_of_outsideStab d hOutsideSeal hCompiledOutside
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_eq d hEndpointSeal hSymf
+#check BothHalvesCollisionCompilerData.Sym_compiledMap_eq_of_outsideStab d hOutsideSeal hCompiledOutside hSymf
+#check BothHalvesCollisionCompilerData.toFPFRepresentable d hEndpointSeal hSymf
+#check BothHalvesCollisionCompilerData.toFPFRepresentable_of_outsideStab d hOutsideSeal hCompiledOutside hSymf
+
+#print axioms classifyPhysicalPattern_exhaustive
+#print axioms classifyPhysicalPattern_diagonal_iff
+#print axioms classifyPhysicalPattern_asymmetric_iff
+#print axioms diagonalPattern_capacity_ge_two
+#print axioms asymmetricPattern_capacity_ge_one
+#print axioms BothCodebook.recoverStateFromLabels_codeLabels
+#print axioms BothCodebook.recoverStateFromOutputs_codeLabels
+#print axioms swapWitness_identity_iff_identity
+#print axioms swapWitness_no_mixed_job
+#print axioms swapWitness_compiled_pattern_isDiagonal
+#print axioms BothHalvesCollisionCompilerData.endpoint_rows_symmetry_neutral
+#print axioms BothHalvesCollisionCompilerData.compiledMap_isGMap
+#print axioms BothHalvesCollisionCompilerData.compiledMap_fixedPointFree
+#print axioms BothHalvesCollisionCompilerData.halfRollback_exact_on_nonendpoint_owner
+#print axioms BothHalvesCollisionCompilerData.bothRollback_exact_on_nonendpoint_both
+#print axioms BothHalvesCollisionCompilerData.intrinsicRollback
+#print axioms BothHalvesCollisionCompilerData.intrinsicRollback_rightAct_of_mem_Sym
+#print axioms BothHalvesCollisionCompilerData.intrinsicRollback_compiledMap_eq_endpointNormalize
+#print axioms BothHalvesCollisionCompilerData.mem_Sym_endpointNormalized_of_mem_Sym_compiledMap
+#print axioms BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap_noSeal
+#print axioms BothHalvesCollisionCompilerData.endpointSeal_of_mem_outsideStab
+#print axioms BothHalvesCollisionCompilerData.endpointSeal_of_compiledSymm_le_outsideStab
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_le_original_noSeal
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_eq_noSeal
+#print axioms BothHalvesCollisionCompilerData.toFPFRepresentable_noSeal
+#print axioms BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap
+#print axioms BothHalvesCollisionCompilerData.mem_Sym_original_of_mem_Sym_compiledMap_of_outsideStab
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_le_original
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_le_original_of_outsideStab
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_eq
+#print axioms BothHalvesCollisionCompilerData.Sym_compiledMap_eq_of_outsideStab
+#print axioms BothHalvesCollisionCompilerData.toFPFRepresentable
+#print axioms BothHalvesCollisionCompilerData.toFPFRepresentable_of_outsideStab
+
+end PermGroupBoolean.Q2fpf

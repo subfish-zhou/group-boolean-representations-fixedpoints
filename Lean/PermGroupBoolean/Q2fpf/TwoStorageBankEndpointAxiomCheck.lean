@@ -1,0 +1,27 @@
+import PermGroupBoolean.Q2fpf.TwoStorageBankEndpoint
+
+open PermGroupBoolean.Q2fpf
+
+#check twoStorageBankRoot
+#check twoStorageBankRootStabilizer
+#check twoStorageBankRootStabilizerMeet
+#check TwoStorageBankEndpoint
+#check TwoStorageBankEndpoint.decodedRoot
+#check TwoStorageBankEndpoint.toOrientedLegBankEndpoint
+#check TwoStorageBankEndpoint.decodedRoot_pairwise_disjoint
+#check TwoStorageBankEndpoint.symm_le_decodedRoot_stabilizer
+#check TwoStorageBankEndpoint.subgroup_le_decodedRoot_stabilizer
+#check TwoStorageBankEndpoint.symm_le_decodedRootStabilizerMeet
+#check TwoStorageBankEndpoint.Sym_Q_eq_G
+#check TwoStorageBankEndpoint.toFPFRepresentable
+
+#print axioms twoStorageBankRoot
+#print axioms twoStorageBankRootStabilizer
+#print axioms twoStorageBankRootStabilizerMeet
+#print axioms TwoStorageBankEndpoint.toOrientedLegBankEndpoint
+#print axioms TwoStorageBankEndpoint.decodedRoot_pairwise_disjoint
+#print axioms TwoStorageBankEndpoint.symm_le_decodedRoot_stabilizer
+#print axioms TwoStorageBankEndpoint.subgroup_le_decodedRoot_stabilizer
+#print axioms TwoStorageBankEndpoint.symm_le_decodedRootStabilizerMeet
+#print axioms TwoStorageBankEndpoint.Sym_Q_eq_G
+#print axioms TwoStorageBankEndpoint.toFPFRepresentable

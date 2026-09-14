@@ -1,0 +1,9 @@
+import PermGroupBoolean.Q2fpf.SignSlack
+
+#print axioms PermGroupBoolean.Q2fpf.mem_outsideStab_iff_preservesGroundOrbitBlocks
+#print axioms PermGroupBoolean.Q2fpf.pairStab_preserves_fourCell
+#print axioms PermGroupBoolean.Q2fpf.slackBlock_iff_exists_blockSlackTransposition
+#print axioms PermGroupBoolean.Q2fpf.closure_slackTranspositions_eq_pairStab
+#print axioms PermGroupBoolean.Q2fpf.mem_signKernel_iff
+#print axioms PermGroupBoolean.Q2fpf.pairStab_image_generators_eq_slackTransposition_image_generators
+#print axioms PermGroupBoolean.Q2fpf.signMap_range_eq_top_and_pairStab_image_eq_bot_iff_le_G

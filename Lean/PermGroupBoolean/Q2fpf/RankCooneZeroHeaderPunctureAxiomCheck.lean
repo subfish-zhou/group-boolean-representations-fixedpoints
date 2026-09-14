@@ -1,0 +1,35 @@
+import PermGroupBoolean.Q2fpf.RankCooneZeroHeaderPuncture
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open LowerShadowStorage
+
+#check rankCooneConjugatedDisplacement
+#check rankCooneConjugatedDisplacement_covariant_iff
+#check rankCooneConjugatedDisplacement_isGMap_iff
+
+#check rankCooneZeroHeaderPunctureMap
+#check rankCooneZeroHeaderPuncture_covariant_iff_rankOne
+#check mem_Sym_rankCooneZeroHeaderPunctureMap_iff
+#check rankCooneZeroHeaderPunctureMap_fixedPointFree
+#check rankCooneZeroHeaderPunctureMap_isGMap
+
+#check rankCoone_raw_covariant_of_mem_Sym
+#check RankCooneDeterminesSymmetry
+#check Sym_rankCooneZeroHeaderPunctureMap_eq
+#check FPFRepresentable_of_rankCooneZeroHeaderPuncture
+
+#print axioms rankCooneConjugatedDisplacement_covariant_iff
+#print axioms rankCooneConjugatedDisplacement_isGMap_iff
+#print axioms rankCooneZeroHeaderPuncture_covariant_iff_rankOne
+#print axioms mem_Sym_rankCooneZeroHeaderPunctureMap_iff
+#print axioms rankCooneZeroHeaderPunctureMap_fixedPointFree
+#print axioms rankCooneZeroHeaderPunctureMap_isGMap
+#print axioms rankCoone_raw_covariant_of_mem_Sym
+#print axioms Sym_rankCooneZeroHeaderPunctureMap_eq
+#print axioms FPFRepresentable_of_rankCooneZeroHeaderPuncture
+
+end PermGroupBoolean.Q2fpf

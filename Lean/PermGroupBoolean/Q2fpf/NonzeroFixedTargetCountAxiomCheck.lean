@@ -1,0 +1,19 @@
+import PermGroupBoolean.Q2fpf.NonzeroFixedTargetCount
+
+open PermGroupBoolean.Q2fpf
+
+#check PermGroupBoolean.Q2fpf.NonzeroFixedTargets
+#check PermGroupBoolean.Q2fpf.exists_zero_fixedTarget
+#check PermGroupBoolean.Q2fpf.card_nonzeroFixedTargets
+#check PermGroupBoolean.Q2fpf.complementNonzeroFixedTarget
+#check PermGroupBoolean.Q2fpf.complementNonzeroFixedTarget_value
+#check PermGroupBoolean.Q2fpf.card_nonzeroFixedTargets_eq_three_of_orbit_card_eq_two
+#check PermGroupBoolean.Q2fpf.seven_le_card_nonzeroFixedTargets_of_three_le_orbit_card
+#check PermGroupBoolean.Q2fpf.NonzeroFixedTargets.NowhereZeroGMap
+
+#print axioms PermGroupBoolean.Q2fpf.exists_zero_fixedTarget
+#print axioms PermGroupBoolean.Q2fpf.card_nonzeroFixedTargets
+#print axioms PermGroupBoolean.Q2fpf.complementNonzeroFixedTarget
+#print axioms PermGroupBoolean.Q2fpf.complementNonzeroFixedTarget_value
+#print axioms PermGroupBoolean.Q2fpf.card_nonzeroFixedTargets_eq_three_of_orbit_card_eq_two
+#print axioms PermGroupBoolean.Q2fpf.seven_le_card_nonzeroFixedTargets_of_three_le_orbit_card

@@ -1,0 +1,18 @@
+import PermGroupBoolean.Q2fpf.EndpointPayloadExactBranch
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf.EndpointPayloadExactBranch
+
+#check strictPointedRelationStabilizer_univ
+#check strictPointedRelationStabilizer_empty
+#check exists_false_coordinate
+#check universal_outside_row_discrepancy
+#check endpointPayloadExact_of_normalized_stabilizerMeet_eq
+#check endpointPayloadExact_of_normalized_stabilizerMeet_eq_of_symm_eq
+
+#print axioms strictPointedRelationStabilizer_univ
+#print axioms universal_outside_row_discrepancy
+#print axioms endpointPayloadExact_of_normalized_stabilizerMeet_eq_of_symm_eq
+
+end PermGroupBoolean.Q2fpf.EndpointPayloadExactBranch

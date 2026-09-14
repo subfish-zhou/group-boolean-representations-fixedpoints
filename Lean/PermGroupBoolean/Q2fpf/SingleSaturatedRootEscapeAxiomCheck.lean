@@ -1,0 +1,88 @@
+import PermGroupBoolean.Q2fpf.SingleSaturatedRootEscape
+
+open PermGroupBoolean
+namespace PermGroupBoolean.Q2fpf
+
+#check oneLocalFactor
+#check orbitOverrideLocalFactorFamily
+#check overrideNowhereZeroGMapAtOrbit
+#check commonPunctureOrbitwiseParametrization_overrideNowhereZeroGMapAtOrbit
+#check overrideNowhereZeroGMapAtOrbit_apply_rep_self
+#check overrideNowhereZeroGMapAtOrbit_apply_rep_of_ne
+
+#check singleRootAssignment
+#check singleRootPatchedData
+#check singleRootPatchedMap
+#check singleRootPatchedData_root_pin
+#check singleRootPatchedMap_apply_rep_root
+
+#check mergeWitness_representative_equation_of_isGMap
+#check graphRepresentativeEquation_of_isGMap
+
+#check SaturatedOwnerDisplacementGraph.actualDestination_eq_transport
+#check destination_rep_nonzero
+#check SaturatedOwnerDisplacementGraph.transport_one
+#check destination_representative_nonzero
+#check destination_representative_ne_one
+#check destination_ne_root
+#check singleRootCompanionOverrideMap
+#check singleRootCompanionOverrideMap_apply_rep_destination
+#check singleRootCompanionOverrideMap_apply_rep_root
+#check destinationForbiddenTargets
+#check transport_oneLocalFactor_target_eq_one
+#check destinationForbiddenTargets_oneLocalFactor_eq_singleton
+#check destinationForbiddenTargets_card_lt_localFactor_topEdge
+#check not_isGMap_ownerOf_edge
+#check not_isGMap_ownerOf_other_edge
+#check autoDestinationFactor
+#check autoDestinationFactor_target_not_mem_destinationForbiddenTargets
+#check autoDestinationFactor_ne_transport
+#check singleRootCompanionAutoOverrideMap
+#check not_isGMap_owner_in_range
+#check symm_eq_of_ownerOf_range_univ
+#check fpfRepresentable_of_ownerOf_range_univ
+#check symm_eq_of_ownerOf_range_univ_topEdge
+#check fpfRepresentable_of_ownerOf_range_univ_topEdge
+
+#print axioms oneLocalFactor
+#print axioms orbitOverrideLocalFactorFamily
+#print axioms overrideNowhereZeroGMapAtOrbit
+#print axioms commonPunctureOrbitwiseParametrization_overrideNowhereZeroGMapAtOrbit
+#print axioms overrideNowhereZeroGMapAtOrbit_apply_rep_self
+#print axioms overrideNowhereZeroGMapAtOrbit_apply_rep_of_ne
+
+#print axioms singleRootAssignment
+#print axioms singleRootPatchedData
+#print axioms singleRootPatchedMap
+#print axioms singleRootPatchedData_root_pin
+#print axioms singleRootPatchedMap_apply_rep_root
+
+#print axioms mergeWitness_representative_equation_of_isGMap
+#print axioms graphRepresentativeEquation_of_isGMap
+
+#print axioms SaturatedOwnerDisplacementGraph.actualDestination_eq_transport
+#print axioms destination_rep_nonzero
+#print axioms SaturatedOwnerDisplacementGraph.transport_one
+#print axioms destination_representative_nonzero
+#print axioms destination_representative_ne_one
+#print axioms destination_ne_root
+#print axioms singleRootCompanionOverrideMap
+#print axioms singleRootCompanionOverrideMap_apply_rep_destination
+#print axioms singleRootCompanionOverrideMap_apply_rep_root
+#print axioms destinationForbiddenTargets
+#print axioms transport_oneLocalFactor_target_eq_one
+#print axioms destinationForbiddenTargets_oneLocalFactor_eq_singleton
+#print axioms destinationForbiddenTargets_card_lt_localFactor_topEdge
+#print axioms not_isGMap_ownerOf_edge
+#print axioms not_isGMap_ownerOf_other_edge
+#print axioms autoDestinationFactor
+#print axioms autoDestinationFactor_target_not_mem_destinationForbiddenTargets
+#print axioms autoDestinationFactor_ne_transport
+#print axioms singleRootCompanionAutoOverrideMap
+#print axioms not_isGMap_owner_in_range
+#print axioms symm_eq_of_ownerOf_range_univ
+#print axioms fpfRepresentable_of_ownerOf_range_univ
+#print axioms symm_eq_of_ownerOf_range_univ_topEdge
+#print axioms fpfRepresentable_of_ownerOf_range_univ_topEdge
+
+end PermGroupBoolean.Q2fpf

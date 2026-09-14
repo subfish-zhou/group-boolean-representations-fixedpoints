@@ -1,0 +1,17 @@
+import PermGroupBoolean.Q2fpf.SelfComplementEntropy
+
+open PermGroupBoolean.Q2fpf
+
+#check
+  PermGroupBoolean.Q2fpf.fourEmbedding_sourceStabilizerGroundOrbitQuotient_of_selfComplement
+#check
+  PermGroupBoolean.Q2fpf.four_le_card_sourceStabilizerGroundOrbitQuotient_of_selfComplement
+#check
+  PermGroupBoolean.Q2fpf.fifteen_le_card_nonzeroFixedTargets_of_selfComplement
+
+#print axioms
+  PermGroupBoolean.Q2fpf.fourEmbedding_sourceStabilizerGroundOrbitQuotient_of_selfComplement
+#print axioms
+  PermGroupBoolean.Q2fpf.four_le_card_sourceStabilizerGroundOrbitQuotient_of_selfComplement
+#print axioms
+  PermGroupBoolean.Q2fpf.fifteen_le_card_nonzeroFixedTargets_of_selfComplement

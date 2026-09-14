@@ -1,0 +1,109 @@
+/-
+# Q2fpf/QCert.lean — the Layer 2 QCert theorem (finite cases + hypothesis boundary)
+
+Author: 八千代 (Yachiyo)
+Date: 2026-07-02 (W1 axiom → W3 theorem after Layer 2 refactor)
+Trigger: 子鱼 2026-07-02 dispatch → noi audit lock 5-branch cert-type split →
+八千代 W3 Layer 2 refactor decomposed single `FPFActiveQCert` axiom into
+branch routing plus conversions. By round39c, only the branch-valued
+`qcertRouting` axiom remained. Round 42a removes that axiom from
+`Routing.lean` and replaces it with the direct recoverability boundary in
+`QCertLiterature.lean`. Round 54c routes the named concrete finite certificate
+models through Lean-checked finite witnesses before falling through to that
+external boundary. Round 58a demotes the remaining boundary to the explicit
+caller hypothesis `QCertRecoverabilityHypothesis`; this file is now axiom-free.
+
+## What this file provides
+
+**`FPFActiveQCert`** — theorem wrapper around finite certificates plus the
+narrowed recoverability hypothesis:
+
+```lean
+QCertRecoverabilityHypothesis →
+  G ≠ ⊥ → KActExact G → RecoverableActiveBaseSelection G
+    (finite concrete cases constructively, otherwise use the hypothesis)
+```
+
+The old branch target is still available as theorem-level structure in
+`Routing.lean`; `RoutingDischarge.lean` proves it is equivalent to this direct
+recoverability target once branch conversions are theorems.
+
+## History
+
+- **W1 (2026-07-02)**: `FPFActiveQCert` was declared as a single axiom
+  reflecting Noi's QCert theorem at paper/citation+finite-certificate level.
+- **W3 (2026-07-02)**: Refactored into 6 finer obligations per noi audit §3-§4:
+  - branch routing — the "5-way routing" content of the external package;
+  - 5 conversion obligations — one per certificate type (`homPair_to_recoverable`,
+    `relationDomain_to_recoverable`, `regularDRR_to_recoverable`,
+    `finiteStab_to_recoverable`, `tensorDiagonal_to_recoverable`);
+  - `FPFActiveQCert` itself became a theorem composing them.
+- **Round 42a**: Removed the branch-valued routing axiom from `Routing.lean`.
+  Since the branch target is theorem-equivalent to direct recoverability,
+  the remaining external boundary became
+  `qcertRecoverability_external : G ≠ ⊥ → KActExact G →
+  RecoverableActiveBaseSelection G`.
+- **Round 54c**: concrete finite models in `FiniteCerts/Recoverability.lean`
+  are discharged before the external call, and the external axiom is narrowed
+  to the non-`KnownFiniteRecoverabilityConjugacyCase` remainder.
+- **Round 58a**: `qcertRecoverability_external` is no longer an axiom.  The
+  non-finite remainder is exposed as the caller-supplied
+  `QCertRecoverabilityHypothesis`.
+
+## Axiom cone impact
+
+`FPFActiveQCert` cone (round58a): finite certificate files + standard cone.
+The non-`KnownFiniteRecoverabilityConjugacyCase` remainder is a theorem parameter, not
+a project axiom. This is the surviving classification/citation/certificate
+seam after the branch-conversion, finite concrete, and Bridge 2 obligations
+were discharged Lean-side.
+
+## External package documented by the hypothesis (same content as W1)
+
+- Grech–Kisielewicz / Dalla Volta–Siemons (relation groups)
+- Devillers–Morgan–Harper / Seress (finite primitive exception routing)
+- Babai DRR (finite regular representation theorem, 5 exceptions)
+- Witt / Steiner (Mathieu tail automorphisms)
+- Tensor / Diagonal assembly (product / subdirect residuals)
+- 7 finite exact certificates:
+  `C₅, PSL(2,8), Q₈, C₂³, C₃², C₂⁴, V₄` (+ affine deg-16 `2⁴:A₆, 2⁴:A₇`)
+
+Scripts under
+`~/.hermes/skills/permgroup-boolean-navigation/references/q2fpf-finite-certs/`.
+
+## Downstream
+
+`Q2fpfMain.lean` uses `FPFActiveQCert` in the exact nonzero/nontrivial range
+of `Q2FpfConjecture`, under the same explicit hypothesis.
+-/
+
+import PermGroupBoolean.Q2fpf.Definitions
+import PermGroupBoolean.Q2fpf.Cert
+import PermGroupBoolean.Q2fpf.Routing
+import PermGroupBoolean.Q2fpf.QCertLiterature
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+/-- **`FPFActiveQCert` (Layer 2 theorem, Round 58a hypothesis-parametric).**
+
+Noi's QCert theorem, exposed under the historical public name used by the
+consumer chain. The named concrete finite models are discharged by
+`recoverable_of_knownFiniteRecoverabilityCase`.  The remaining external input
+is the caller-supplied `QCertRecoverabilityHypothesis`, restricted to the
+non-finite remainder; branch conversions remain theorem-level in `Routing.lean`
+for typed certificate consumers.
+
+Proof: case-split on the conjugacy-closed finite certificate predicate. -/
+theorem FPFActiveQCert
+    (hQCert : QCertRecoverabilityHypothesis)
+    {n : ℕ} [NeZero n] (G : Subgroup (Equiv.Perm (Fin n)))
+    (hG_nontrivial : G ≠ ⊥) :
+    KActExact G → RecoverableActiveBaseSelection G := by
+  intro hK
+  by_cases hFinite : KnownFiniteRecoverabilityConjugacyCase G
+  · exact recoverable_of_knownFiniteRecoverabilityConjugacyCase hFinite
+  · exact qcertRecoverability_external hQCert G hG_nontrivial hK hFinite
+
+end PermGroupBoolean.Q2fpf

@@ -1,0 +1,23 @@
+import PermGroupBoolean.Q2fpf.ExactWitnessFourColourEscape
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open LowerShadowStorage
+
+#check ExactWitnessFourColourEscapeData
+#check ExactWitnessFourColourEscapeData.compiledMap
+#check ExactWitnessFourColourEscapeData.compiledMap_fixedPointFree
+#check ExactWitnessFourColourEscapeData.compiledMap_isGMap
+#check ExactWitnessFourColourEscapeData.owner_witness_not_mem_Sym
+#check ExactWitnessFourColourEscapeData.owner_not_le_Sym
+#check ExactWitnessFourColourEscapeData.owners_escape
+
+#print axioms ExactWitnessFourColourEscapeData.compiledMap_fixedPointFree
+#print axioms ExactWitnessFourColourEscapeData.compiledMap_isGMap
+#print axioms ExactWitnessFourColourEscapeData.owner_witness_not_mem_Sym
+#print axioms ExactWitnessFourColourEscapeData.owner_not_le_Sym
+
+end PermGroupBoolean.Q2fpf

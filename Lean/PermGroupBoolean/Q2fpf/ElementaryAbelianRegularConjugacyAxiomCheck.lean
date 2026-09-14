@@ -1,0 +1,45 @@
+import PermGroupBoolean.Q2fpf.ElementaryAbelianRegularConjugacy
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {k : ℕ}
+variable {G : Subgroup (Equiv.Perm (Fin (2 ^ k)))}
+variable {hk : 1 ≤ k}
+
+#check canonicalEABToR1288Relabel
+#check canonicalEABToR1288Relabel_permCongr
+#check relabelSubgroup_canonicalRegularEAB_eq_r1288
+#check canonicalEABToR1288SameCarrierConjugacy
+#check canonicalRegularEAB_fpfRepresentable
+
+#check ElementaryAbelianRegularActionData
+#check ElementaryAbelianRegularActionData.root
+#check ElementaryAbelianRegularActionData.iso
+#check ElementaryAbelianRegularActionData.root_regular
+#check ElementaryAbelianRegularActionData.orbitPoint
+#check ElementaryAbelianRegularActionData.orbitEquiv
+#check ElementaryAbelianRegularActionData.canonicalOrbitPoint
+#check ElementaryAbelianRegularActionData.canonicalOrbitEquiv
+#check ElementaryAbelianRegularActionData.relabel
+#check ElementaryAbelianRegularActionData.relabel_permCongr_iso
+#check ElementaryAbelianRegularActionData.relabelSubgroup_eq_canonical
+#check ElementaryAbelianRegularActionData.sameCarrierConjugacy
+#check ElementaryAbelianRegularActionData.toFPFRepresentable
+
+#check ElementaryAbelianRegularPredicate
+#check ElementaryAbelianRegularActionData.toPredicate
+#check elementaryAbelianRegular_sameCarrierConjugacy
+#check elementaryAbelianRegularPredicate_fpfRepresentable
+#check elementaryAbelianRegularPredicate_q2fpf
+
+#print axioms canonicalRegularEAB_fpfRepresentable
+#print axioms ElementaryAbelianRegularActionData.relabelSubgroup_eq_canonical
+#print axioms ElementaryAbelianRegularActionData.toFPFRepresentable
+#print axioms elementaryAbelianRegularPredicate_fpfRepresentable
+#print axioms elementaryAbelianRegularPredicate_q2fpf
+
+end PermGroupBoolean.Q2fpf

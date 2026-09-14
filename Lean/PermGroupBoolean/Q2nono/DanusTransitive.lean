@@ -1,0 +1,20 @@
+import PermGroupBoolean.Q2nono.DanusTransitive.RelationTerminal
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveTerminals
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveAffine8
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePSL28
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePGL29
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePGammaL28
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePGammaL29
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveM10
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveM9
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePSL29
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePSL211
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitivePGLSmall
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveS6Degree10
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveMathieuM11M12
+import PermGroupBoolean.Q2nono.DanusTransitive.PrimitiveM11Degree12
+import PermGroupBoolean.Q2nono.DanusTransitive.Interfaces
+import PermGroupBoolean.Q2nono.DanusTransitive.AlternatingBoundaryConcrete
+import PermGroupBoolean.Q2nono.DanusTransitive.ImprimitiveCompilerConcrete
+
+/-! Aggregator for the corrected same-ground transitive formalization. -/

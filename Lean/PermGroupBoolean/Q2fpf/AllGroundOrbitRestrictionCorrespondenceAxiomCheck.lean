@@ -1,0 +1,33 @@
+import PermGroupBoolean.Q2fpf.AllGroundOrbitRestrictionCorrespondence
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check AllGroundOrbitRestrictionsRegular
+#check groundOrbitPrefix_stable
+#check groundOrbitPrefix_pred_compl_eq_last
+#check lastGroundOrbit_rightRestriction_regular
+#check groundOrbitRel_A_iff
+#check leftPrefixOrbitLabel_eq_iff
+#check leftPrefixOrbitLabel_surjective
+#check leftPrefix_groundOrbitQuotient_card
+#check leftPredPrefix_groundOrbitQuotient_card
+#check leftCard_groundOrbitPrefix_pred_pos
+#check rightCard_groundOrbitPrefix_pred_pos
+#check leftCard_groundOrbitPrefix_pred_lt
+
+#print axioms groundOrbitPrefix_stable
+#print axioms groundOrbitPrefix_pred_compl_eq_last
+#print axioms lastGroundOrbit_rightRestriction_regular
+#print axioms groundOrbitRel_A_iff
+#print axioms leftPrefixOrbitLabel_eq_iff
+#print axioms leftPrefixOrbitLabel_surjective
+#print axioms quotientEquivOfSurjectiveClassifier
+#print axioms leftPrefix_groundOrbitQuotient_card
+#print axioms leftPredPrefix_groundOrbitQuotient_card
+#print axioms leftCard_groundOrbitPrefix_pred_pos
+#print axioms rightCard_groundOrbitPrefix_pred_pos
+#print axioms leftCard_groundOrbitPrefix_pred_lt
+
+end PermGroupBoolean.Q2fpf

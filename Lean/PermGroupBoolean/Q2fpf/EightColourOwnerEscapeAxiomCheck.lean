@@ -1,0 +1,38 @@
+import PermGroupBoolean.Q2fpf.EightColourOwnerEscape
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open LowerShadowStorage
+
+#check Colour3
+#check colour3Bit0Root
+#check colour3Bit1Root
+#check colour3Bit2Root
+#check ExactColour3RootMembership
+#check exactColour3RootMembership_of_pairwiseDisjoint
+#check colour3Root_escape_of_transport
+#check colour3Root_Sym_escape_of_transport
+#check HasColour3TransportWitness
+#check finiteOwners_pointwise_colour3Root_Sym_escape
+#check finiteOwners_disjoint_colour3Root_Sym
+#check ExactWitnessEightColourEscapeData
+#check ExactWitnessEightColourEscapeData.compiledMap_fixedPointFree
+#check ExactWitnessEightColourEscapeData.compiledMap_isGMap
+#check ExactWitnessEightColourEscapeData.owner_witness_not_mem_Sym
+#check ExactWitnessEightColourEscapeData.owner_not_le_Sym
+#check ExactWitnessEightColourEscapeData.owners_escape
+
+#print axioms exactColour3RootMembership_of_pairwiseDisjoint
+#print axioms colour3Root_escape_of_transport
+#print axioms colour3Root_Sym_escape_of_transport
+#print axioms finiteOwners_pointwise_colour3Root_Sym_escape
+#print axioms ExactWitnessEightColourEscapeData.compiledMap_fixedPointFree
+#print axioms ExactWitnessEightColourEscapeData.compiledMap_isGMap
+#print axioms ExactWitnessEightColourEscapeData.owner_witness_not_mem_Sym
+#print axioms ExactWitnessEightColourEscapeData.owner_not_le_Sym
+#print axioms ExactWitnessEightColourEscapeData.owners_escape
+
+end PermGroupBoolean.Q2fpf

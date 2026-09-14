@@ -1,0 +1,39 @@
+\chapter{原 Q2 相对正规形：P1 中文全文}
+\label{app:p1}
+接下来的完整论文为《Cao--Hsiung 问题 2 与表示函数的相对正规形》，中文原 TeX 的 SHA-256 为
+\path{682ec81bc2b99a50d246765a84c39a1ee149a6790b0067c4c444ddc5e4789976}。
+本报告把原字节复制到 \path{../core/P1.tex}，独立用 XeLaTeX 编译后整篇嵌入，没有只取摘要或证明目录。原文的文献、形式化段及历史发布日期保持原样；本次工程总状态见第\ref{ch:verification}章。
+
+阅读顺序为原第1--2节的问题与量词，第3节的两项不变性，第4节的二环与有限尾，第5节的实际拼接，第6节的三类外部置换见证，第7节的总装证明。正文第\ref{ch:normal}章已经给出完整中文论证，本附录保留原稿的详细版本和参考文献。
+\clearpage
+\includepdf[pages=-,pagecommand={\thispagestyle{plain}},scale=0.92]{build/P1.pdf}
+
+\chapter{对称破缺定理与条件四性质：P5b 中文全文}
+\label{app:p5}
+接下来的完整原稿为《布尔固定点—对称性精确实现：无条件对称破缺定理与条件四模式方阵》的中文多语言扩展版，来源 Git blob 为
+\path{a8e3562ee8b75f6517749a47dbb8421a13b53b13}；本报告独立编译副本为 \path{../core/P5b.tex}，字节身份列在 \path{../../provenance/core-papers.json}。
+
+原文“无条件”指不依赖项目开放选择假设，仍使用 HB 与 DVS；条件无不动点与四模式定理保留完整假设。原文的十四模型边界是其写作时的范围，不能覆盖后来已证家族。原稿附录中的 Lean 记录也是历史来源，不是新统一工程回执。
+
+为便于寻找长证明，以下以原 TeX 行段定位：
+\begin{itemize}
+\item L238--525：正式三分类、四种性质、外部不变量及有根尾；
+\item L529--701：通道精简、普通与带锚恒等插入、链预算；
+\item L703--985：本原关系分类、十实际作用、八点仿射精确性、同底集共轭及交错边界；
+\item L987--1718：传递非本原，二点块、三点块、大块矩判据、全部有限前沿及最终组装；
+\item L1720--1834：非传递严格预算、累积锚与两种残余剖面计算；
+\item L1838--2099：有效标签恢复、可复原单图消费者、开放选择桥及具名模型；
+\item L2101--2243：主定理总装与不同数学语言中的精确推论；
+\item L2247--2707：形式化声明地图、文献输入及参考文献。
+\end{itemize}
+完整有限前沿的表、坏项收费与低端根计算均在本附录中，不以本页导航替代。
+\clearpage
+\includepdf[pages=-,pagecommand={\thispagestyle{plain}},scale=0.92]{build/P5b.pdf}
+
+\chapter{核心版本与修订边界}
+\label{app:versions}
+本精简仓库保留 P1 中文、P5b 中文及 P5b 英文扩展完整原稿，分别位于 \path{papers/core/P1.tex}、\path{papers/core/P5b.tex}、\path{papers/core/P5b-en.tex}。报告不另写或擅改作者英文原稿。
+
+旧账本指定的 P5a 中文 canonical 与 P5b 的实际差分位于 \path{papers/core/P5a-to-P5b.patch}；既有版本审计确认差异集中于摘要、引言、多语言推论与参考文献，核心数学证明主体未变。这里选 P5b 为接班阅读本，不将较晚版本名当作一般 FPF 已完成的证据。
+
+P2、P3、P4及早期独立FPF稿的漏洞与更强主张，以修订说明及必要研究原件保留在 \path{research/HISTORY.md}、\path{research/FAILED_APPROACHES.md} 与 \path{research/SOURCES.md}。不迁移所有重复TeX/PDF并不表示那些旧主张重新获得已证地位。核心版本字节身份见 \path{provenance/core-papers.json}。

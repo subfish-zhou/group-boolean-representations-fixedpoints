@@ -1,0 +1,44 @@
+import PermGroupBoolean.Q2fpf.SubdirectSeamCodec
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {m n : ℕ}
+variable {G : Subgroup (Perm (m + n))}
+variable (d : SubdirectSeamCodecData m n G)
+
+#check SubdirectSeamCodecData
+#check SubdirectSeamCodecData.leftFactor
+#check SubdirectSeamCodecData.rightFactor
+#check SubdirectSeamCodecData.leftEndpoint
+#check SubdirectSeamCodecData.rightEndpoint
+#check SubdirectSeamCodecData.left_nonempty
+#check SubdirectSeamCodecData.right_nonempty
+#check SubdirectSeamCodecData.seamSource
+#check SubdirectSeamCodecData.seamOutput
+#check SubdirectSeamCodecData.directedSeam
+
+#check subdirectSeamCompiledCore_symm_le_ambient
+#check SubdirectSeamCodecData.ambientSubgroup
+#check SubdirectSeamCodecData.pureLeftDomain
+#check SubdirectSeamCodecData.pureRightDomain
+#check SubdirectSeamCodecData.subdirectSeamCompiled
+#check SubdirectSeamCodecData.ambient_decompose
+#check SubdirectSeamCodecData.ambientContainment_of_mem_Sym
+#check SubdirectSeamCodecData.couplingMembership_of_mem_Sym
+#check SubdirectSeamCodecData.graphStabIn_ambient_directedSeam_eq
+#check SubdirectSeamCodecData.subdirectSeamCompiled_fixedPointFree
+#check SubdirectSeamCodecData.subdirectSeamCompiled_isGMap
+#check SubdirectSeamCodecData.sym_subdirectSeamCompiled_eq
+#check SubdirectSeamCodecData.subdirectSeamCompiled_fpfRepresentable
+
+#print axioms subdirectSeamCompiledCore_symm_le_ambient
+#print axioms SubdirectSeamCodecData.subdirectSeamCompiled_fixedPointFree
+#print axioms SubdirectSeamCodecData.subdirectSeamCompiled_isGMap
+#print axioms SubdirectSeamCodecData.sym_subdirectSeamCompiled_eq
+#print axioms SubdirectSeamCodecData.subdirectSeamCompiled_fpfRepresentable
+
+end PermGroupBoolean.Q2fpf

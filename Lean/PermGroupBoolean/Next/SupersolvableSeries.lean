@@ -1,0 +1,2 @@
+import PermGroupBoolean.Next.SupersolvableSeriesNilpotent
+import PermGroupBoolean.Next.SupersolvableSeriesFinite

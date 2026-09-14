@@ -1,0 +1,21 @@
+import PermGroupBoolean.Q2fpf.L04PGammaL28DirectFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check l04_pgammal28_G
+#check l04_pgammal28_nucleusMap
+#check l04_pgammal28_nucleusMap_fpf
+#check l04_pgammal28_nucleusMap_equivariant
+#check l04_pgammal28_nucleusMap_symmetry_exact
+#check l04_pgammal28_fpfRepresentable
+
+#print axioms l04_pgammal28_G
+#print axioms l04_pgammal28_nucleusMap
+#print axioms l04_pgammal28_nucleusMap_fpf
+#print axioms l04_pgammal28_nucleusMap_equivariant
+#print axioms l04_pgammal28_nucleusMap_symmetry_exact
+#print axioms l04_pgammal28_fpfRepresentable
+
+end PermGroupBoolean.Q2fpf

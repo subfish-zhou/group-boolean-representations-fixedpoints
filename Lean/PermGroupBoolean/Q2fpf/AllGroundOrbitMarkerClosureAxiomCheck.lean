@@ -1,0 +1,23 @@
+import PermGroupBoolean.Q2fpf.AllGroundOrbitMarkerClosure
+
+namespace PermGroupBoolean.Q2fpf
+
+#check oneGroundOrbitMarkerDatum
+#check lastGroundOrbitRightMarkerDatum
+#check allGroundOrbitMarkerEndpointFPFDatum
+#check allGroundOrbitMarkerMap
+#check allGroundOrbitMarkerMap_symm_eq
+#check allGroundOrbitMarkerMap_fixedPointFree
+#check allGroundOrbitMarker_fpfRepresentable
+#check q2fpf_allGroundOrbitMarkerClosure
+
+#print axioms oneGroundOrbitMarkerDatum
+#print axioms lastGroundOrbitRightMarkerDatum
+#print axioms allGroundOrbitMarkerEndpointFPFDatum
+#print axioms allGroundOrbitMarkerMap
+#print axioms allGroundOrbitMarkerMap_symm_eq
+#print axioms allGroundOrbitMarkerMap_fixedPointFree
+#print axioms allGroundOrbitMarker_fpfRepresentable
+#print axioms q2fpf_allGroundOrbitMarkerClosure
+
+end PermGroupBoolean.Q2fpf

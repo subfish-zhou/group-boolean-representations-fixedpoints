@@ -1,0 +1,21 @@
+import PermGroupBoolean.Q2fpf.FourColorKernel
+
+open PermGroupBoolean.Q2fpf
+
+#check FourColorKernelData
+#check FourColorMergeDeckData
+#check FourColorKernelData.toPurePermutationOwnerData
+#check FourColorKernelData.ambient_mem_map_of_mem_kernel
+#check FourColorKernelData.mem_G_of_mem_kernel
+#check FourColorKernelData.kernel_eq_subgroupOf
+#check FourColorKernelData.kernel_map_subtype_eq
+#check FourColorKernelData.subgroupOf_normal
+#check FourColorKernelData.L_le_normalizer
+
+#print axioms FourColorKernelData.toPurePermutationOwnerData
+#print axioms FourColorKernelData.ambient_mem_map_of_mem_kernel
+#print axioms FourColorKernelData.mem_G_of_mem_kernel
+#print axioms FourColorKernelData.kernel_eq_subgroupOf
+#print axioms FourColorKernelData.kernel_map_subtype_eq
+#print axioms FourColorKernelData.subgroupOf_normal
+#print axioms FourColorKernelData.L_le_normalizer

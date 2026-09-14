@@ -1,0 +1,41 @@
+import PermGroupBoolean.Q2fpf.UniversalRegularGeneratorLaneFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check leftRegularPerm
+#check rightRegularPerm
+#check actualRegularSubgroup
+#check mem_actualRegularSubgroup_iff
+#check commute_right_of_generators_generate
+
+#check RegularGeneratorLaneData
+#check RegularGeneratorLaneData.gens_generate
+#check RegularGeneratorLaneData.inversionSeparated
+#check RegularGeneratorLaneData.generator_commute_of_lane_preservation
+#check RegularGeneratorLaneData.source_collision_target_collision
+#check LegacyRegularGeneratorLaneData
+#check LegacyRegularGeneratorLaneData.sourceLane_injective
+#check LegacyRegularGeneratorLaneData.toRegularGeneratorLaneData
+#check RegularGeneratorLaneData.actualRegularSubgroup
+#check RegularGeneratorLaneData.sourceLane
+#check RegularGeneratorLaneData.targetLane
+#check RegularGeneratorLaneData.IsSpecial
+#check RegularGeneratorLaneData.totalMap
+#check RegularGeneratorLaneData.totalMap_apply_sourceLane
+#check RegularGeneratorLaneData.totalMap_isGMap
+#check RegularGeneratorLaneData.totalMap_symmetry_exact
+#check RegularGeneratorLaneData.totalMap_fixedPointFree
+#check RegularGeneratorLaneData.toFPFRepresentable
+#check RegularGeneratorLaneData.q2fpf_actualRegular
+
+#print axioms LegacyRegularGeneratorLaneData.toRegularGeneratorLaneData
+#print axioms RegularGeneratorLaneData.totalMap_apply_sourceLane
+#print axioms RegularGeneratorLaneData.totalMap_symmetry_exact
+#print axioms RegularGeneratorLaneData.totalMap_fixedPointFree
+#print axioms RegularGeneratorLaneData.toFPFRepresentable
+
+end PermGroupBoolean.Q2fpf

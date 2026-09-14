@@ -1,0 +1,22 @@
+import PermGroupBoolean.Q2fpf.ActiveLabelComplementRelocation
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+#check complementRelocateActiveLabelSource
+#check complementRelocateActiveLabel
+#check activeLabelComplementRelocation
+#check preservesLabel_complementRelocateActiveLabel_iff
+#check complementRelocateActiveLabel_involutive_eq
+#check complementRelocateActiveLabel_involutive
+#check activeLabelComplementRelocationFamily
+#check activeLabelComplementRelocationFamily_preservesLabel_iff
+
+#print axioms complementRelocateActiveLabelSource
+#print axioms complementRelocateActiveLabel
+#print axioms activeLabelComplementRelocation
+#print axioms preservesLabel_complementRelocateActiveLabel_iff
+#print axioms complementRelocateActiveLabel_involutive_eq
+#print axioms complementRelocateActiveLabel_involutive
+#print axioms activeLabelComplementRelocationFamily
+#print axioms activeLabelComplementRelocationFamily_preservesLabel_iff

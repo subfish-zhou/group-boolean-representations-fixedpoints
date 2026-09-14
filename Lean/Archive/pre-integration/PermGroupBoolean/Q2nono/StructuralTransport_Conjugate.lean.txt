@@ -1,0 +1,167 @@
+import PermGroupBoolean.Q2.Q2
+import Mathlib.Algebra.Group.Subgroup.Map
+
+open PermGroupBoolean
+
+/-!
+# Structural transport for no-no representatives
+
+This file proves that `NoNoRepresentable` is invariant under relabeling the
+underlying finite coordinate set.  The same theorem specializes to conjugating
+subgroups of `Sym(Fin n)`.
+
+The relabeled representative of `f : B^n → B^n` along `e : Fin n ≃ Fin m` is
+`x ↦ e_*(f(e^*x))`, where `e^*x i = x (e i)` and `e_*y j = y (e.symm j)`.
+For `e = σ.symm`, this is exactly
+`fun x => (f (x.rightAct σ⁻¹)).rightAct σ`.
+-/
+
+namespace BooleanQ2
+
+open BoolSeq
+
+/-- Pull a Boolean sequence on `Fin m` back along `e : Fin n ≃ Fin m`. -/
+abbrev pullBoolSeq {n m : Nat} (e : Fin n ≃ Fin m) (x : BoolSeq m) : BoolSeq n :=
+  fun i => x (e i)
+
+/-- Push a Boolean sequence on `Fin n` forward along `e : Fin n ≃ Fin m`. -/
+abbrev pushBoolSeq {n m : Nat} (e : Fin n ≃ Fin m) (x : BoolSeq n) : BoolSeq m :=
+  fun j => x (e.symm j)
+
+/-- Relabel a Boolean transition function along an equivalence of coordinates. -/
+def relabelFunction {n m : Nat} (e : Fin n ≃ Fin m) (f : BoolSeq n → BoolSeq n) :
+    BoolSeq m → BoolSeq m :=
+  fun x => pushBoolSeq e (f (pullBoolSeq e x))
+
+@[simp] theorem pull_pushBoolSeq {n m : Nat} (e : Fin n ≃ Fin m) (x : BoolSeq n) :
+    pullBoolSeq e (pushBoolSeq e x) = x := by
+  funext i
+  simp [pullBoolSeq, pushBoolSeq]
+
+@[simp] theorem push_pullBoolSeq {n m : Nat} (e : Fin n ≃ Fin m) (x : BoolSeq m) :
+    pushBoolSeq e (pullBoolSeq e x) = x := by
+  funext j
+  simp [pullBoolSeq, pushBoolSeq]
+
+@[simp] theorem pullBoolSeq_rightAct_permCongr {n m : Nat} (e : Fin n ≃ Fin m)
+    (x : BoolSeq m) (π : Equiv.Perm (Fin n)) :
+    pullBoolSeq e (x.rightAct (e.permCongr π)) = (pullBoolSeq e x).rightAct π := by
+  funext i
+  simp [pullBoolSeq]
+
+@[simp] theorem pushBoolSeq_rightAct_permCongr {n m : Nat} (e : Fin n ≃ Fin m)
+    (x : BoolSeq n) (π : Equiv.Perm (Fin n)) :
+    pushBoolSeq e (x.rightAct π) = (pushBoolSeq e x).rightAct (e.permCongr π) := by
+  funext j
+  simp [pushBoolSeq]
+
+/-- A symmetry of `f` pushes forward to a symmetry of the relabeled function. -/
+theorem permCongr_mem_Sym_relabelFunction {n m : Nat} (e : Fin n ≃ Fin m)
+    {f : BoolSeq n → BoolSeq n} {π : Equiv.Perm (Fin n)}
+    (hπ : π ∈ Sym f) :
+    e.permCongr π ∈ Sym (relabelFunction e f) := by
+  intro x
+  simp [relabelFunction, hπ (pullBoolSeq e x)]
+
+/-- A symmetry of the relabeled function pulls back to a symmetry of `f`. -/
+theorem mem_Sym_of_permCongr_mem_Sym_relabelFunction {n m : Nat} (e : Fin n ≃ Fin m)
+    {f : BoolSeq n → BoolSeq n} {τ : Equiv.Perm (Fin m)}
+    (hτ : τ ∈ Sym (relabelFunction e f)) :
+    e.permCongr.symm τ ∈ Sym f := by
+  intro y
+  have h := congrArg (pullBoolSeq e) (hτ (pushBoolSeq e y))
+  simpa [relabelFunction] using h
+
+/-- The symmetry group of a relabeled function is the image of the old symmetry
+group under permutation congruence. -/
+theorem Sym_relabelFunction_eq_map_permCongrHom {n m : Nat} (e : Fin n ≃ Fin m)
+    (f : BoolSeq n → BoolSeq n) :
+    Sym (relabelFunction e f) =
+      (Sym f).map (Equiv.permCongrHom e : Equiv.Perm (Fin n) →* Equiv.Perm (Fin m)) := by
+  ext τ
+  constructor
+  · intro hτ
+    refine Subgroup.mem_map.mpr ?_
+    refine ⟨e.permCongr.symm τ, mem_Sym_of_permCongr_mem_Sym_relabelFunction e hτ, ?_⟩
+    exact Equiv.apply_symm_apply e.permCongr τ
+  · intro hτ
+    rcases Subgroup.mem_map.mp hτ with ⟨π, hπ, rfl⟩
+    exact permCongr_mem_Sym_relabelFunction e hπ
+
+/-- No-no type is preserved by relabeling coordinates. -/
+theorem NoNoType_relabelFunction {n m : Nat} (e : Fin n ≃ Fin m)
+    {f : BoolSeq n → BoolSeq n} (hf : NoNoType f) :
+    NoNoType (relabelFunction e f) := by
+  rcases hf with ⟨⟨x, hx⟩, hmove⟩
+  constructor
+  · refine ⟨pushBoolSeq e x, ?_⟩
+    simp [relabelFunction, hx]
+  · intro x hx
+    have hx_pull : f (pullBoolSeq e x) = pullBoolSeq e x := by
+      have h := congrArg (pullBoolSeq e) hx
+      simpa [relabelFunction] using h
+    rcases hmove (pullBoolSeq e x) hx_pull with ⟨π, hπ, hπ_ne, hπ_move⟩
+    refine ⟨e.permCongr π, permCongr_mem_Sym_relabelFunction e hπ, ?_, ?_⟩
+    · intro h
+      apply hπ_ne
+      have hOne : e.permCongr (1 : Equiv.Perm (Fin n)) = (1 : Equiv.Perm (Fin m)) := by
+        ext j
+        simp [Equiv.permCongr_def]
+      have h1 : e.permCongr π = e.permCongr (1 : Equiv.Perm (Fin n)) := h.trans hOne.symm
+      exact e.permCongr.injective h1
+    · intro hfix
+      apply hπ_move
+      have h := congrArg (pullBoolSeq e) hfix
+      simpa using h
+
+/-- `NoNoRepresentable` transports along any equivalence of coordinate sets. -/
+theorem NoNoRepresentable_permCongr {n m : Nat} (e : Fin n ≃ Fin m)
+    (G : Subgroup (Equiv.Perm (Fin n))) (hG : NoNoRepresentable G) :
+    NoNoRepresentable
+      (G.map (Equiv.permCongrHom e : Equiv.Perm (Fin n) →* Equiv.Perm (Fin m))) := by
+  rcases hG with ⟨f, hSym, hf⟩
+  refine ⟨relabelFunction e f, ?_, NoNoType_relabelFunction e hf⟩
+  rw [Sym_relabelFunction_eq_map_permCongrHom, hSym]
+
+/-- If `H` is the relabeling image of `G`, then no-no representability of `G`
+transports to `H`. -/
+theorem NoNoRepresentable_of_eq_permCongr_map {n m : Nat}
+    (G : Subgroup (Equiv.Perm (Fin n))) (H : Subgroup (Equiv.Perm (Fin m)))
+    (e : Fin n ≃ Fin m)
+    (hH : H = G.map (Equiv.permCongrHom e : Equiv.Perm (Fin n) →* Equiv.Perm (Fin m)))
+    (hG : NoNoRepresentable G) :
+    NoNoRepresentable H := by
+  rw [hH]
+  exact NoNoRepresentable_permCongr e G hG
+
+/-- On a single coordinate type, `Equiv.permCongrHom` is the usual inner
+automorphism. -/
+theorem permCongrHom_eq_conj {n : Nat} (σ : Equiv.Perm (Fin n)) :
+    (Equiv.permCongrHom σ : Equiv.Perm (Fin n) ≃* Equiv.Perm (Fin n)) =
+      MulAut.conj σ := by
+  ext π i
+  simp [MulAut.conj_apply, Equiv.permCongrHom_coe]
+
+/-- `NoNoRepresentable` is invariant under inner conjugation. -/
+theorem NoNoRepresentable_conjMap {n : Nat}
+    (G : Subgroup (Equiv.Perm (Fin n))) (σ : Equiv.Perm (Fin n))
+    (hG : NoNoRepresentable G) :
+    NoNoRepresentable
+      (G.map ((MulAut.conj σ : MulAut (Equiv.Perm (Fin n))) :
+        Equiv.Perm (Fin n) →* Equiv.Perm (Fin n))) := by
+  simpa [permCongrHom_eq_conj] using NoNoRepresentable_permCongr σ G hG
+
+/-- Conjugate invariance in the right-action orientation used by `BoolSeq.rightAct`.
+
+The transported witness is definitionally
+`fun x => (f (x.rightAct σ⁻¹)).rightAct σ`, so the transported subgroup is the
+image under `g ↦ σ⁻¹ * g * σ`. -/
+theorem NoNoRepresentable_conjugate {n : Nat}
+    (G : Subgroup (Equiv.Perm (Fin n))) (σ : Equiv.Perm (Fin n))
+    (hG : NoNoRepresentable G) :
+    NoNoRepresentable
+      (G.map ((MulAut.conj σ⁻¹ : MulAut (Equiv.Perm (Fin n))) :
+        Equiv.Perm (Fin n) →* Equiv.Perm (Fin n))) :=
+  NoNoRepresentable_conjMap G σ⁻¹ hG
+
+end BooleanQ2

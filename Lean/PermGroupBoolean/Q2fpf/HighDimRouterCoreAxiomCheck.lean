@@ -1,0 +1,13 @@
+import PermGroupBoolean.Q2fpf.HighDimRouterCore
+
+#print axioms PermGroupBoolean.Q2fpf.outsideSignMap_range_eq_top_of_surjective
+#print axioms PermGroupBoolean.Q2fpf.outsideStabQuotientEquivMulV
+#print axioms PermGroupBoolean.Q2fpf.minimalExactNamedFamily_not_le_of_ne
+#print axioms PermGroupBoolean.Q2fpf.minimalExactNamedFamily_incomparable
+#print axioms PermGroupBoolean.Q2fpf.minimalExactNamedFamily_eq_singleton_of_member_eq_bot
+#print axioms PermGroupBoolean.Q2fpf.blockMeet_lt_member_of_nontrivial
+#print axioms PermGroupBoolean.Q2fpf.blockMeet_lt_of_nontrivial_of_le
+#print axioms PermGroupBoolean.Q2fpf.subgroup_normal_of_ker_le_of_commutativeTarget
+#print axioms PermGroupBoolean.Q2fpf.graphStabilizers_conjugate_of_mem_orbit
+#print axioms PermGroupBoolean.Q2fpf.conjugate_graphs_stab_eq_of_abelianQuotient
+#print axioms PermGroupBoolean.Q2fpf.graphOrbitDedup_iInf_eq

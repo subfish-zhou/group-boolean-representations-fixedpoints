@@ -1,0 +1,9 @@
+import PermGroupBoolean.Q2fpf.RegularOrderTwoFPF
+
+#check PermGroupBoolean.Q2fpf.actualRegularSubgroup_eq_top_of_card_two
+#check PermGroupBoolean.Q2fpf.actualRegularSubgroup_card_two_fpfRepresentable
+#check PermGroupBoolean.Q2fpf.actualRegularSubgroup_card_two_q2_wrapper
+
+#print axioms PermGroupBoolean.Q2fpf.actualRegularSubgroup_eq_top_of_card_two
+#print axioms PermGroupBoolean.Q2fpf.actualRegularSubgroup_card_two_fpfRepresentable
+#print axioms PermGroupBoolean.Q2fpf.actualRegularSubgroup_card_two_q2_wrapper

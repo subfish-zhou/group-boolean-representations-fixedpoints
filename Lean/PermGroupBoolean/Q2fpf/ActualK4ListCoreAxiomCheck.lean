@@ -1,0 +1,61 @@
+import PermGroupBoolean.Q2fpf.ActualK4ListCore
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check K4Edge
+#check K4Edge.endpoints
+
+#check ThreeLocalFactorPalette
+#check ThreeLocalFactorPalette.asList
+#check ThreeLocalFactorPalette.asList_nodup
+#check ThreeLocalFactorPalette.carrier
+#check ThreeLocalFactorPalette.carrier_card
+#check ThreeLocalFactorPalette.memberOfSlot
+#check ThreeLocalFactorPalette.slotOfMember
+#check ThreeLocalFactorPalette.memberEquiv
+
+#check ActualK4EdgeJoinData
+#check ActualK4ListCoreData
+#check ActualK4ListCoreData.PaletteMember
+#check ActualK4ListCoreData.PaletteAssignment
+#check ActualK4ListCoreData.memberOfSlot
+#check ActualK4ListCoreData.memberEquiv
+#check ActualK4ListCoreData.assignmentCode
+#check ActualK4ListCoreData.TriggeredEdge
+#check ActualK4ListCoreData.SafeAssignment
+#check ActualK4ListCoreData.cover_code
+#check ActualK4ListCoreData.cover
+#check ActualK4ListCoreData.not_safe
+#check ActualK4ListCoreData.noSafeAssignment
+#check ActualK4ListCoreData.ActualK4Obstruction
+#check ActualK4ListCoreData.ActualK4Obstruction.edgeProvenance
+#check ActualK4ListCoreData.ActualK4Obstruction.owner
+#check ActualK4ListCoreData.ActualK4Obstruction.baseFailedEquation
+#check ActualK4ListCoreData.ActualK4Obstruction.finalFailedEquation
+#check ActualK4ListCoreData.ActualK4Obstruction.leftFactor
+#check ActualK4ListCoreData.ActualK4Obstruction.rightFactor
+#check ActualK4ListCoreData.ActualK4Obstruction.triggeredEdge
+#check ActualK4ListCoreData.ActualK4Obstruction.base_row_orbit_eq
+#check ActualK4ListCoreData.ActualK4Obstruction.base_transportedRow_orbit_eq
+#check ActualK4ListCoreData.ActualK4Obstruction.final_owner_eq_base_owner
+#check ActualK4ListCoreData.ActualK4Obstruction.final_row_eq_base_row
+#check ActualK4ListCoreData.ActualK4Obstruction.slot_target_transport
+#check ActualK4ListCoreData.ActualK4Obstruction.selected_target_transport
+#check ActualK4ListCoreData.ActualK4Obstruction.ConnectedJoinWitness
+#check ActualK4ListCoreData.ActualK4Obstruction.connectedJoinWitness
+#check ActualK4ListCoreData.ActualK4Obstruction.connected_join
+#check ActualK4ListCoreData.actualObstruction
+
+#print axioms ThreeLocalFactorPalette.asList_nodup
+#print axioms ThreeLocalFactorPalette.carrier_card
+#print axioms ActualK4ListCoreData.cover_code
+#print axioms ActualK4ListCoreData.cover
+#print axioms ActualK4ListCoreData.noSafeAssignment
+#print axioms ActualK4ListCoreData.ActualK4Obstruction.selected_target_transport
+#print axioms ActualK4ListCoreData.ActualK4Obstruction.connectedJoinWitness
+#print axioms ActualK4ListCoreData.ActualK4Obstruction.connected_join
+#print axioms ActualK4ListCoreData.actualObstruction
+
+end PermGroupBoolean.Q2fpf

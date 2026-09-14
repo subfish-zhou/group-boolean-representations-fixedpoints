@@ -1,0 +1,48 @@
+import PermGroupBoolean.Q2fpf.L09ASL23OrientedDirectFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check l09_vEquivFin9
+#check l09_relabel
+#check l09_asl23_G
+#check l09_agl23_G
+#check l09_asl23_G_le_agl23_G
+#check l09_mem_agl23_iff_affine
+#check l09_mem_asl23_iff_affineDetEq_one
+#check l09_A0
+#check l09_q0
+#check l09_A0Row
+#check l09_q0Row
+#check l09_sourceFamily
+#check l09_orientedSourceFamily
+#check l09_orientedSourceFamily_subset_sourceFamily
+#check l09_normalizedAmbientStabilizer
+#check l09_orientedTailStabilizer
+#check l09_reflection_mem_normalizedAmbientStabilizer
+#check l09_reflection_not_mem_orientedTailStabilizer
+#check l09_detMinusOne_not_mem_asl23
+#check l09_exists_detMinusOne_exclusion
+#check l09_orientedDirectMap_symmetry_exact
+#check l09_asl23_fpfRepresentable
+
+#print axioms l09_vEquivFin9
+#print axioms l09_asl23_G
+#print axioms l09_agl23_G
+#print axioms l09_asl23_G_le_agl23_G
+#print axioms l09_mem_agl23_iff_affine
+#print axioms l09_mem_asl23_iff_affineDetEq_one
+#print axioms l09_A0Row_rightAct_reflection
+#print axioms l09_q0Row_rightAct_reflection_ne
+#print axioms l09_reflection_mem_relationStabilizer_A0
+#print axioms l09_reflection_not_mem_relationStabilizer_q0
+#print axioms l09_orientedSourceFamily_subset_sourceFamily
+#print axioms l09_reflection_mem_normalizedAmbientStabilizer
+#print axioms l09_reflection_not_mem_orientedTailStabilizer
+#print axioms l09_detMinusOne_not_mem_asl23
+#print axioms l09_exists_detMinusOne_exclusion
+#print axioms l09_orientedDirectMap_symmetry_exact
+#print axioms l09_asl23_fpfRepresentable
+
+end PermGroupBoolean.Q2fpf

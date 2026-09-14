@@ -1,0 +1,85 @@
+import PermGroupBoolean.Q2fpf.L02PGL25EndCl
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check L02PGL25EndCl.fin6EquivP1
+#check L02PGL25EndCl.G
+#check L02PGL25EndCl.sigma
+#check L02PGL25EndCl.mem_G_iff
+#check L02PGL25EndCl.gl2
+#check L02PGL25EndCl.pglActionHomP1_apply
+#check L02PGL25EndCl.fin6EquivP1_pglActionHom_apply
+#check L02PGL25EndCl.fin6EquivP1_liftPerm_apply
+#check L02PGL25EndCl.J_one
+#check L02PGL25EndCl.sigma_succ_succ
+#check L02PGL25EndCl.pglActionHomP1_Tgl
+#check L02PGL25EndCl.pglActionHomP1_Dgl
+#check L02PGL25EndCl.pglActionHomP1_Rgl
+#check L02PGL25EndCl.pglActionHomP1_Jgl
+#check L02PGL25EndCl.pglActionHom_Tgl
+#check L02PGL25EndCl.pglActionHom_Dgl
+#check L02PGL25EndCl.pglActionHom_Rgl
+#check L02PGL25EndCl.pglActionHom_Jgl
+#check L02PGL25EndCl.T_mem_G
+#check L02PGL25EndCl.D_mem_G
+#check L02PGL25EndCl.R_mem_G
+#check L02PGL25EndCl.J_mem_G
+#check L02PGL25EndCl.finsetSeq
+#check L02PGL25EndCl.rank_complement
+#check L02PGL25EndCl.exists_singletonSeq6_of_rank_one
+#check L02PGL25EndCl.exists_pairSeq6_of_rank_two
+#check L02PGL25EndCl.exists_tripleSeq6_of_rank_three
+#check L02PGL25EndCl.exists_point_not_mem_of_card_lt_six
+#check L02PGL25EndCl.exists_two_points_away
+#check L02PGL25EndCl.exists_point_away_pair
+#check L02PGL25EndCl.exists_gl_send_triple_to_std
+#check L02PGL25EndCl.exists_G_map_ordered_distinct_triple
+#check L02PGL25EndCl.exists_G_transport_of_same_rank
+#check L02PGL25EndCl.exists_stabilizer_map_mem
+#check L02PGL25EndCl.exists_stabilizer_map_complement
+#check L02PGL25EndCl.fixed_target_four_cells
+#check L02PGL25EndCl.l02_swap_mem_EndCl
+#check L02PGL25EndCl.l02_pgl25_not_representable
+#check L02PGL25EndCl.l02_swap_not_mem
+
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.fin6EquivP1
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.G
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.mem_G_iff
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHomP1_apply
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.fin6EquivP1_pglActionHom_apply
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.fin6EquivP1_liftPerm_apply
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.J_one
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.sigma_succ_succ
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHomP1_Tgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHomP1_Dgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHomP1_Rgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHomP1_Jgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHom_Tgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHom_Dgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHom_Rgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.pglActionHom_Jgl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.T_mem_G
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.D_mem_G
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.R_mem_G
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.J_mem_G
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.finsetSeq
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.rank_complement
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_singletonSeq6_of_rank_one
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_pairSeq6_of_rank_two
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_tripleSeq6_of_rank_three
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_point_not_mem_of_card_lt_six
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_two_points_away
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_point_away_pair
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_gl_send_triple_to_std
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_G_map_ordered_distinct_triple
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_G_transport_of_same_rank
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_stabilizer_map_mem
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.exists_stabilizer_map_complement
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.fixed_target_four_cells
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.l02_swap_mem_EndCl
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.l02_pgl25_not_representable
+#print axioms PermGroupBoolean.Q2fpf.L02PGL25EndCl.l02_swap_not_mem
+
+end PermGroupBoolean.Q2fpf

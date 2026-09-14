@@ -1,0 +1,51 @@
+import PermGroupBoolean.Q2fpf.SourceOrbitIntertwining
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+#check SameGOrbit
+#check sameGOrbit_refl
+#check sameGOrbit_symm
+#check sameGOrbit_trans
+#check sameGOrbit_rightAct_self
+#check sameGOrbit_rightAct
+
+#check sourceOrbit
+#check mem_sourceOrbit_iff_sameGOrbit
+#check sourceOrbit_rightAct_mem
+
+#check OrbitPartitionDescends
+#check rightConjugateSubgroup
+#check sameGOrbit_rightConjugateSubgroup_iff
+#check orbitPartitionDescends_iff_pointwise_sameGOrbit
+#check orbitPartitionDescends_iff_sourceOrbit_eq
+
+#check orbitPartitionIntertwiner
+#check mem_orbitPartitionIntertwiner_iff
+#check normalizer_le_orbitPartitionIntertwiner
+
+#check sameGOrbit_complement
+#check sameGOrbit_complement_iff
+#check sourceOrbit_complement_image
+#check sourceOrbitComplementEquiv
+#check sourceOrbitComplementEquiv_apply_val
+#check sourceOrbitComplementEquiv_symm_apply_val
+
+#print axioms SameGOrbit
+#print axioms sameGOrbit_refl
+#print axioms sameGOrbit_symm
+#print axioms sameGOrbit_trans
+#print axioms sameGOrbit_rightAct
+#print axioms sourceOrbit
+#print axioms mem_sourceOrbit_iff_sameGOrbit
+#print axioms OrbitPartitionDescends
+#print axioms rightConjugateSubgroup
+#print axioms sameGOrbit_rightConjugateSubgroup_iff
+#print axioms orbitPartitionDescends_iff_pointwise_sameGOrbit
+#print axioms orbitPartitionDescends_iff_sourceOrbit_eq
+#print axioms orbitPartitionIntertwiner
+#print axioms normalizer_le_orbitPartitionIntertwiner
+#print axioms sameGOrbit_complement
+#print axioms sameGOrbit_complement_iff
+#print axioms sourceOrbit_complement_image
+#print axioms sourceOrbitComplementEquiv

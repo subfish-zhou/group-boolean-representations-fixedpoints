@@ -1,0 +1,12 @@
+import PermGroupBoolean.Q2fpf.PrimitiveDVSOutcomeDirectFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check PrimitiveDVSClassificationOutcome.toFPFRepresentableDirect
+#print axioms PrimitiveDVSClassificationOutcome.toFPFRepresentableDirect
+
+end PermGroupBoolean.Q2fpf

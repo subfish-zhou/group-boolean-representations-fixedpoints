@@ -1,0 +1,20 @@
+import PermGroupBoolean.Q2fpf.FiniteCerts.RecoverabilityConjugacy
+import PermGroupBoolean.Q2fpf.QCert
+import PermGroupBoolean.Q2fpf.QCertLiterature
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+#check KnownFiniteRecoverabilityConjugacyCase
+#check recoverable_of_knownFiniteRecoverabilityConjugacyCase
+#check qcertRecoverabilityHypothesis_of_legacy
+#check QCertRecoverabilityHypothesis
+#check QCertRecoverabilityHypothesisLegacy
+#check FPFActiveQCert
+
+#print axioms recoverable_of_knownFiniteRecoverabilityConjugacyCase
+#print axioms qcertRecoverabilityHypothesis_of_legacy
+#print axioms FPFActiveQCert
+
+end PermGroupBoolean.Q2fpf

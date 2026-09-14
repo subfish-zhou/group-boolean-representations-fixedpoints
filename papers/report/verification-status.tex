@@ -1,0 +1,12 @@
+% Durable status: distinguish the accepted source baseline from a new clone run.
+\chapter{工程核验状态与迁移边界}
+\label{ch:verification}
+\begin{description}
+\item[统一 Lean 基线，已实际通过。] 接班源码对应的统一基线已完成默认根和指定检查目标的真实 Lake 构建，退出码为0。默认传递闭包为1181个项目模块，已测目标并集为1187个；这些不是新定理个数。原始接受回执与源码哈希位于仓库 \path{verification/baseline/}。
+\item[选定公开声明。] 45个选定声明已实际完成完整类型和公理锥检查，标准锥为 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} 的子集。该检查不消除定理参数，也不代表库内全部历史有限证明没有 \texttt{native\_decide} 的编译器信任。类型全文见 \path{verification/baseline/FinalPublicAudit.log}。
+\item[完整对称破缺。] 正式默认入口为 \path{BooleanQ2.DanusQ2NonoConditional.q2nono_of_literatureInputs}，显式接收HB与DVS。独立 \path{PublishedLiterature} 实例化的真实公理锥还包含两条文献公理；本轮未重新核阅文献全文。
+\item[一般无不动点。] 一般FPF仍未闭。QCert非有限余项、具体家族的结构前提和文献输入保留；不能由参数化消费者、公理锥或某个具名模型冒称无条件一般结论。非互素阿贝尔仿射相对三色是已有纸面结果，尚未成为该Lean链的去互素版本。
+\item[历史壳隔离。] 旧QCert公理facade、两种命名布局中的NONO孔洞及伪全称包装已保存在 \path{Lean/Archive/} 文本档案；失效primitive全称分类位于明确的 \path{Lean/PermGroupBoolean/Legacy/}。默认环境负向检查通过，禁止这些旧壳重新作为一般定理的证明来源。
+\item[当前快照的独立恢复。] 旧机器基线不是GitHub新clone的执行结果。接班者应运行 \path{python3 Lean/scripts/verify_closeout.py}，并核仓库 \path{verification/} 或同一Release中的迁移回执所绑定的源码身份。冷重建不要求旧服务器目录、旧agent记忆或旧私有项目对象。
+\item[报告制品。] 本报告仅依赖仓库内可编辑来源、数据索引及核心原稿。XeLaTeX与文本提取回执在本地 \path{papers/report/build/BUILD_VERIFICATION.json}，最终PDF可作为Release附件。PDF编译、页数和版面检查不是新的数学审定。
+\end{description}

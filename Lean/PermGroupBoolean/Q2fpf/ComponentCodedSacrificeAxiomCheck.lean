@@ -1,0 +1,14 @@
+import PermGroupBoolean.Q2fpf.ComponentCodedSacrifice
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms ComponentCodedSacrificeData.compiledMap
+#print axioms ComponentCodedSacrificeData.p_ne_zero_of_mem_D
+#print axioms ComponentCodedSacrificeData.compiledMap_ne_zero
+#print axioms ComponentCodedSacrificeData.compiledMap_isGMap
+#print axioms ComponentCodedSacrificeData.toNowhereZeroGMap
+#print axioms HonestCoarseCertificateExactness
+#print axioms ComponentCodedSacrificeData.Sym_compiledMap_eq
+#print axioms ComponentCodedSacrificeData.exists_exactNowhereZeroGMapConditional
+#print axioms ComponentCodedSacrificeData.toFPFRepresentableConditional
+#print axioms fpfRepresentable_of_commonPuncture_componentCodedSacrificeConditional

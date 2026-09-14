@@ -1,0 +1,6 @@
+import PermGroupBoolean.Q2nono.PublishedLiterature
+
+#check @BooleanQ2.PublishedLiterature.q2nono_theorem_final
+#print axioms BooleanQ2.PublishedLiterature.q2nono_theorem_final
+#print axioms BooleanQ2.PublishedLiterature.helfgottBabaiSymmetricChainBound_published
+#print axioms BooleanQ2.PublishedLiterature.dallaVoltaSiemons_published

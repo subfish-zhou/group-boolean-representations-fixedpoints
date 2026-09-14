@@ -1,0 +1,50 @@
+import PermGroupBoolean.Q2fpf.TwoTailZeroHeader
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open LowerShadowStorage
+
+#check coonePointZeroSet
+#check rankTopPin
+#check exists_complement_singletonSeq_of_rank_coone
+
+#check twoTailZeroHeaderMap
+#check twoTailZeroHeaderMap_of_rank_zero_branch
+#check twoTailZeroHeaderMap_of_rank_one_branch
+#check twoTailZeroHeaderMap_of_rank_coone_branch
+#check twoTailZeroHeaderMap_of_rank_top_branch
+#check twoTailZeroHeaderMap_of_other_rank
+
+#check twoTailZeroHeaderMap_of_rank_zero
+#check twoTailZeroHeaderMap_of_rank_one_zero
+#check twoTailZeroHeaderMap_of_rank_one_nonzero
+#check rankCooneZeroHeaderPunctureMap_of_rank_coone_zero
+#check rankCooneZeroHeaderPunctureMap_of_rank_coone_nonzero
+#check rankCooneZeroHeaderPunctureMap_of_rank_top
+#check twoTailZeroHeaderMap_of_rank_coone_zero
+#check twoTailZeroHeaderMap_of_rank_coone_nonzero
+#check twoTailZeroHeaderMap_of_rank_top
+
+#check twoTailZeroHeaderMap_fixedPointFree
+#check twoTailZeroHeaderMap_isGMap
+
+#check mem_pointZeroSet_iff_mem_image_of_mem_Sym_twoTailZeroHeaderMap
+#check mem_coonePointZeroSet_iff_mem_image_of_mem_Sym_twoTailZeroHeaderMap
+#check rankOne_raw_covariant_of_mem_Sym_twoTailZeroHeaderMap
+#check rankCoone_raw_covariant_of_mem_Sym_twoTailZeroHeaderMap
+
+#check TwoTailDeterminesSymmetry
+#check Sym_twoTailZeroHeaderMap_eq
+#check FPFRepresentable_of_twoTailZeroHeader
+
+#print axioms twoTailZeroHeaderMap_fixedPointFree
+#print axioms twoTailZeroHeaderMap_isGMap
+#print axioms rankOne_raw_covariant_of_mem_Sym_twoTailZeroHeaderMap
+#print axioms rankCoone_raw_covariant_of_mem_Sym_twoTailZeroHeaderMap
+#print axioms Sym_twoTailZeroHeaderMap_eq
+#print axioms FPFRepresentable_of_twoTailZeroHeader
+
+end PermGroupBoolean.Q2fpf

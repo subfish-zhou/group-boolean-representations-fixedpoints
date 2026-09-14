@@ -1,0 +1,60 @@
+import PermGroupBoolean.Q2fpf.RegularBooleanMarkerGoursatFPF
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+variable {m n : ℕ}
+variable {A : Subgroup (Perm m)}
+variable {B : Subgroup (Perm n)}
+variable {Q : Type*} [Fintype Q] [DecidableEq Q] [Group Q]
+variable (d : RegularBooleanMarkerGoursatFPFData A B Q)
+
+#check MarkerEndpointFPFDatum
+#check MarkerEndpointFPFDatum.toEndpointSwapFPFDatum
+#check RegularBooleanMarkerGoursatFPFData
+#check RegularBooleanMarkerGoursatFPFData.markerOrbit_injective
+#check RegularBooleanMarkerGoursatFPFData.target
+#check RegularBooleanMarkerGoursatFPFData.rightCosetRow
+#check RegularBooleanMarkerGoursatFPFData.sourceRow
+#check RegularBooleanMarkerGoursatFPFData.outputPhaseRow
+#check RegularBooleanMarkerGoursatFPFData.outputRow
+#check RegularBooleanMarkerGoursatFPFData.seamSource
+#check RegularBooleanMarkerGoursatFPFData.directedSeam
+#check RegularBooleanMarkerGoursatFPFData.compiledMap
+#check RegularBooleanMarkerGoursatFPFData.compiledMap_endpointSwap
+#check RegularBooleanMarkerGoursatFPFData.targetEndpointSwapFPFDatum
+#check RegularBooleanMarkerGoursatFPFData.rootSingleton
+#check RegularBooleanMarkerGoursatFPFData.combinedMarker
+#check RegularBooleanMarkerGoursatFPFData.combinedMarkerOrbit_injective
+#check RegularBooleanMarkerGoursatFPFData.markerEndpointFPFDatum
+
+#check RegularBooleanMarkerGoursatFPFData.target_le_ambient
+#check RegularBooleanMarkerGoursatFPFData.mem_target_iff_phase_eq
+#check RegularBooleanMarkerGoursatFPFData.preserves_directedSeam_iff_phase_eq
+#check RegularBooleanMarkerGoursatFPFData.compiledMap_symm_le_ambient
+#check RegularBooleanMarkerGoursatFPFData.compiledMap_symm_eq
+#check RegularBooleanMarkerGoursatFPFData.compiledMap_fixedPointFree
+#check RegularBooleanMarkerGoursatFPFData.target_fpfRepresentable
+#check RegularBooleanMarkerGoursatFPFData.q2fpf
+
+section
+
+variable [Nontrivial Q]
+
+#check RegularBooleanMarkerGoursatFPFData.nontrivialCompiledMap_sourceRow
+#check RegularBooleanMarkerGoursatFPFData.compiledMap_sourceRow
+#check RegularBooleanMarkerGoursatFPFData.nontrivial_symm_le_ambient
+
+end
+
+#print axioms MarkerEndpointFPFDatum
+#print axioms MarkerEndpointFPFDatum.toEndpointSwapFPFDatum
+#print axioms RegularBooleanMarkerGoursatFPFData.compiledMap_endpointSwap
+#print axioms RegularBooleanMarkerGoursatFPFData.targetEndpointSwapFPFDatum
+#print axioms RegularBooleanMarkerGoursatFPFData.combinedMarkerOrbit_injective
+#print axioms RegularBooleanMarkerGoursatFPFData.markerEndpointFPFDatum
+#print axioms RegularBooleanMarkerGoursatFPFData.compiledMap_symm_eq
+#print axioms RegularBooleanMarkerGoursatFPFData.compiledMap_fixedPointFree
+
+end PermGroupBoolean.Q2fpf

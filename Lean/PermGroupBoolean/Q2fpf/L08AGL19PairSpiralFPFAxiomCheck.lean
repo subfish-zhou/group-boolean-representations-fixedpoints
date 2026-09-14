@@ -1,0 +1,38 @@
+import PermGroupBoolean.Q2fpf.L08AGL19PairSpiralFPF
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+namespace PermGroupBoolean.Q2fpf
+
+#check AGL19PairSpiral.transportAffineSubgroupFin9
+#check AGL19Natural
+#check AGL19PairSpiral.primitiveC
+#check AGL19PairSpiral.primitiveC_pow_eight_eq_one
+#check AGL19PairSpiral.primitiveC_pow_four_eq_neg_one'
+#check AGL19PairSpiral.primitiveC_unit_order_eight
+#check AGL19PairSpiral.primitiveC_ne_zero'
+#check AGL19PairSpiral.primitiveC_ne_one'
+#check AGL19PairSpiral.primitiveC_ne_neg_one'
+#check AGL19PairSpiral.primitiveC_sq_has_nontrivial_linear_part
+#check AGL19PairSpiral.pullbackPerm_midpoint_preserving_of_mem_Sym
+#check pairSpiralMap
+#check pairSpiralMap_fixedPointFree
+#check AGL19PairSpiral.Sym_pairSpiralMap_eq_transportAffineSubgroupFin9
+#check Sym_pairSpiralMap_eq_AGL19Natural
+#check canonicalAGL19_FPFRepresentable
+
+#print axioms AGL19PairSpiral.primitiveC_pow_eight_eq_one
+#print axioms AGL19PairSpiral.primitiveC_pow_four_eq_neg_one'
+#print axioms AGL19PairSpiral.primitiveC_unit_order_eight
+#print axioms AGL19PairSpiral.primitiveC_ne_zero'
+#print axioms AGL19PairSpiral.primitiveC_ne_one'
+#print axioms AGL19PairSpiral.primitiveC_ne_neg_one'
+#print axioms AGL19PairSpiral.primitiveC_sq_has_nontrivial_linear_part
+#print axioms AGL19PairSpiral.pullbackPerm_midpoint_preserving_of_mem_Sym
+#print axioms pairSpiralMap_fixedPointFree
+#print axioms AGL19PairSpiral.Sym_pairSpiralMap_eq_transportAffineSubgroupFin9
+#print axioms Sym_pairSpiralMap_eq_AGL19Natural
+#print axioms canonicalAGL19_FPFRepresentable
+
+end PermGroupBoolean.Q2fpf

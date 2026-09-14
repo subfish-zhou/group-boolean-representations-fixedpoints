@@ -1,0 +1,73 @@
+import PermGroupBoolean.Q2fpf.LiteralConjugacyTransport
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check relabelSubgroup
+#check literalConjugateFunction
+#check literalConjugateFunction_eq_relabelFunction_symm
+#check relabelSubgroup_symm_eq_map_conj_inv
+#check Sym_literalConjugateFunction_eq_map_conj_inv
+
+#check IsGMap.relabel
+#check Representable.relabel
+#check FixedPointFree.relabel
+#check FPFRepresentable.relabel
+#check FPFRepresentable.conjugate
+#check FPFRepresentable.of_eq_conjugate
+#check representable_relabel_iff
+#check fpfRepresentable_relabel_iff
+#check mem_EndCl_relabel_iff
+#check EndCl_relabelSubgroup
+#check notRepresentable_relabel
+
+#check mem_fullyFixed_relabelSubgroup_iff
+#check mem_outsideStab_relabel_iff
+#check outsideStab_relabelSubgroup
+#check ActiveFPFLabel.relabel
+#check ActiveFPFLabel.conjugate
+#check selectedSource_relabelMap
+#check selectedGraph_relabelMap
+#check zeroBackground_relabelMap
+#check residualGraphOf_relabelMap
+#check preservesPairwise_relabelPairSet_iff
+#check graphStabIn_relabelSubgroup
+#check RecoverableActiveBaseSelection.relabel
+#check RecoverableActiveBaseSelection.conjugate
+
+#check SameCarrierConjugacy
+#check SameCarrierConjugacy.representable_canonical
+#check SameCarrierConjugacy.fpf_actual
+#check SameCarrierConjugacy.notRepresentable_actual
+
+#print axioms literalConjugateFunction_eq_relabelFunction_symm
+#print axioms Sym_literalConjugateFunction_eq_map_conj_inv
+#print axioms IsGMap.relabel
+#print axioms Representable.relabel
+#print axioms FixedPointFree.relabel
+#print axioms FPFRepresentable.relabel
+#print axioms FPFRepresentable.conjugate
+#print axioms FPFRepresentable.of_eq_conjugate
+#print axioms mem_EndCl_relabel_iff
+#print axioms EndCl_relabelSubgroup
+#print axioms mem_fullyFixed_relabelSubgroup_iff
+#print axioms mem_outsideStab_relabel_iff
+#print axioms outsideStab_relabelSubgroup
+#print axioms ActiveFPFLabel.relabel
+#print axioms ActiveFPFLabel.conjugate
+#print axioms selectedSource_relabelMap
+#print axioms selectedGraph_relabelMap
+#print axioms zeroBackground_relabelMap
+#print axioms residualGraphOf_relabelMap
+#print axioms preservesPairwise_relabelPairSet_iff
+#print axioms graphStabIn_relabelSubgroup
+#print axioms RecoverableActiveBaseSelection.relabel
+#print axioms RecoverableActiveBaseSelection.conjugate
+#print axioms SameCarrierConjugacy.representable_canonical
+#print axioms SameCarrierConjugacy.fpf_actual
+#print axioms SameCarrierConjugacy.notRepresentable_actual
+
+end PermGroupBoolean.Q2fpf

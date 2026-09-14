@@ -1,0 +1,9 @@
+import PermGroupBoolean.Q2nono.Q2B2.A94_ReserveBudgetData
+
+namespace PermGroupBoolean.Q2nono.Q2B2.ProfileHallAudit
+
+#print axioms ReserveBudgetData.bank_abundance_of_reserve_budget
+#print axioms ReserveBudgetData.toReserveBankAbundanceData
+#print axioms ReserveBudgetData.profileHall_of_reserveBudget
+
+end PermGroupBoolean.Q2nono.Q2B2.ProfileHallAudit

@@ -1,0 +1,30 @@
+import PermGroupBoolean.Q2fpf.EndpointPayloadPuncture
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+#check endpointZeroPuncture
+#check endpointOnePuncture
+#check endpointPayloadPuncture
+#check endpointPayloadPuncture_of_zero
+#check endpointPayloadPuncture_of_one
+#check endpointPayloadPuncture_of_other
+#check endpointPayloadPuncture_fixedPointFree
+#check endpointPayloadPuncture_isGMap
+#check EndpointDeterminesSymmetry
+#check endpointZero_raw_covariant_of_mem_Sym
+#check endpointOne_raw_covariant_of_mem_Sym
+#check endpoint_raw_covariant_of_mem_Sym
+#check Sym_endpointPayloadPuncture_eq
+#check FPFRepresentable_of_endpointPayloadPuncture
+
+#print axioms endpointPayloadPuncture_fixedPointFree
+#print axioms endpointPayloadPuncture_isGMap
+#print axioms endpoint_raw_covariant_of_mem_Sym
+#print axioms Sym_endpointPayloadPuncture_eq
+#print axioms FPFRepresentable_of_endpointPayloadPuncture
+
+end PermGroupBoolean.Q2fpf

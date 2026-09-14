@@ -1,0 +1,3020 @@
+% !TEX program = xelatex
+% Canonical English version; labels/equations are synchronized with the Chinese version.
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx,microtype,graphicx}
+\usepackage{fontspec}
+\usepackage[warnings-off={mathtools-overbracket,mathtools-colon}]{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact Boolean Fixed-Point and Symmetry Realization: An Unconditional Symmetry-Breaking Theorem and a Conditional Four-Pattern Square},
+  pdfauthor={Ziyu Zhou}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\renewcommand{\proofname}{Proof}
+
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fixin}{\operatorname{Fix}_{\mathrm{in}}}
+\newcommand{\Fixout}{\operatorname{Fix}_{\mathrm{out}}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ellsub}{\ell_{\mathrm{sub}}}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Bn}{\{0,1\}^n}
+
+\title[Fixed-Point/Symmetry Realization Square]{Exact Boolean Fixed-Point and Symmetry Realization:\\ An Unconditional Symmetry-Breaking Theorem and a Conditional Four-Pattern Square}
+\author{Ziyu Zhou}
+\date{July 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $S_n$ act on the Boolean cube $\Bn$ by permuting coordinates.  A subgroup
+$G\leq S_n$ is Boolean-representable if it is exactly the equivariance group
+of a Boolean self-map $f:\Bn\to\Bn$.  For an exact representative put
+$F_G=\{x:x^g=x\ (\forall g\in G)\}$ and split its fixed points into
+$\Fixin(f)=\Fix(f)\cap F_G$ and $\Fixout(f)=\Fix(f)\setminus F_G$.
+This yields the fixed-point-free, symmetry-breaking fixed-point, and
+symmetry-preserving fixed-point types; the last has pure and mixed subcases
+according to whether external fixed points occur.  Equivalently, the two
+existence bits record whether the fixed-point $G$-set contains singleton and
+non-singleton orbits; they also record the symmetry types of singleton
+attractors, Boolean-equation solutions, and loops in the associated functional
+digraph.
+
+Our unconditional main result states that, whenever $n\geq1$,
+$1\neq G\leq S_n$, and $G$ is Boolean-representable, there is an exact
+representative $f_{01}$ with $\Fixin(f_{01})=\varnothing$ and
+$\Fixout(f_{01})\neq\varnothing$; moreover, an exact representative $f_{11}$
+has both internal and external fixed points.  Thus every nontrivial
+Boolean-representable group has an exact symmetry-breaking fixed-point
+realization.  This answers Cao--Hsiung Question~2 and strengthens its
+alternative to a definite branch.  The proof treats primitive, transitive
+imprimitive, and intransitive actions separately, using relation groups,
+block-system profiles, and point-orbit profiles to insert fixed points while
+preserving the exact symmetry group.
+
+For fixed-point-free representatives we prove two structural reductions
+implied by representability.  The final passage from those reductions to a
+general recoverable certificate remains an explicit open hypothesis.  Under
+that hypothesis the same group separately realizes all four patterns
+$00,01,10,11$.  Rooted-tail surgery supplies the vertical edges
+$00\to10$ and $01\to11$ while preserving every external fixed point.  The
+Lean development checks the trichotomy and local surgery and records an
+$01/11$ theorem with its two published inputs.  Its theorem name and axiom
+cone do not by themselves certify the paper's finite mathematical inputs.
+The four-pattern theorem explicitly retains the open recoverability
+hypothesis.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction: one exact realization problem in several mathematical languages}
+
+Let $f:\Bn\to\Bn$ be a finite Boolean self-map, and let coordinate
+permutations act simultaneously on its domain and codomain.  Two elementary
+objects then carry coupled information:
+\[
+ \Sym(f)=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma\text{ for every }x\},
+ \qquad
+ \Fix(f)=\{x:f(x)=x\}.
+\]
+The first records the exact relabelling group of the map.  The second is a
+finite $\Sym(f)$-set.  The problem studied here is to prescribe the first
+object exactly while controlling whether the second contains trivial and
+nontrivial group orbits.
+
+This realization problem admits exact reformulations at the unrestricted
+truth-table and state-transition levels in several standard settings.  In
+finite equivariant dynamics, the points of
+$\Fix(f)$ are equilibria, and their stabilizers measure whether an equilibrium
+preserves or breaks the system symmetry.  In a synchronous Boolean network,
+they are singleton attractors; prescribed-attractor design and fixed-point
+bounds form an established line of work
+\cite{KobayashiHiraishi2014,GadouleauRichardRiis2015}.  Writing
+$f=(f_1,\ldots,f_n)$ turns the same set into the solution set of the Boolean
+equations
+\[
+                         f_i(x)=x_i\qquad(1\leq i\leq n).
+\]
+Finally, the functional digraph with the unique edge $x\to f(x)$ turns fixed
+points into loops, while the automorphisms induced by coordinate permutations
+are exactly the elements of $\Sym(f)$.  Functional digraphs have long been
+studied as combinatorial objects \cite{Harary1959}.
+
+These translations lead to one common question.  Given a permutation group
+$G\leq S_n$ that occurs as $\Sym(f)$, which of the following two kinds of
+orbits can occur in $\Fix(f)$: singleton $G$-orbits, and non-singleton
+$G$-orbits?  Equivalently, one may ask for symmetric and symmetry-breaking
+equilibria, invariant and non-invariant solutions of a Boolean equation
+system, or loops in the two coordinate-orbit strata of a functional digraph.
+Section~\ref{sec:consequences} proves these equivalences and states the exact
+consequences of the main theorem in each language.  The qualifications there
+are part of the result: we do not control network locality or circuit size,
+the syntax of a CNF encoding, or the full automorphism group of the functional
+digraph.
+
+The exact-group side belongs to the study of permutation invariance groups of
+finite functions and their Galois connections
+\cite{CloteKranakis1991,HorvathMakayPoschelWaldhauser2015,
+HorvathPoschelReichard2021}.  Our question refines group realization by asking
+what orbit structure may occur on the solution set inside one exact-group
+fiber.  It does not classify which groups are Boolean-representable.
+
+There is also a logical reading.  Regard the $n$ coordinates as atomic
+statements and $x\in\Bn$ as a candidate truth assignment.  The value $f(x)$
+recalculates the statements under that assignment, so $f(x)=x$ means that the
+assignment is consistent.  A coordinate permutation is then a syntactic
+relabeling.  A consistent assignment may preserve every such symmetry or be
+moved by one of them.  We call the latter a \emph{symmetry-breaking fixed
+point}; historical terminology is recorded only in the compatibility remark
+below.
+
+Cao--Hsiung used this logical interpretation to ask
+\cite{CaoHsiung2026} whether a Boolean-representable group could admit
+neither an exact fixed-point-free realization nor an exact
+symmetry-breaking fixed-point realization.  They also proved that the natural
+alternating group $A_n$, for $n\geq4$, is not Boolean-representable.  Their
+question singles out one cell of the common orbit-realization problem above.
+
+Before proving the general theorem, degree two displays all three categories
+and all four patterns.  Let $\tau$ interchange the two coordinates and put
+$G=\langle\tau\rangle=S_2$.  Order the Boolean rows as
+$00,01,10,11$, and define
+\[
+\begin{array}{c|cccc|c|c}
+ &f(00)&f(01)&f(10)&f(11)&\Fixin(f)&\Fixout(f)\\ \hline
+ f_{00}&11&10&01&00&\varnothing&\varnothing\\
+ f_{01}&11&01&10&00&\varnothing&\{01,10\}\\
+ f_{10}&00&10&01&00&\{00\}&\varnothing\\
+ f_{11}&00&01&10&00&\{00\}&\{01,10\}.
+\end{array}                                                       \tag{1.1}
+\]
+Each table commutes with $\tau$, hence has exact coordinate symmetry group
+$S_2$.  For this action $F_G=\{00,11\}$.  The first table has no fixed
+points.  The second fixes precisely $01,10$, which are interchanged by
+$\tau$, and is therefore of symmetry-breaking fixed-point type.  The third
+and fourth fix the fully symmetric row $00$, and hence have
+symmetry-preserving fixed points; the fourth additionally has the two
+symmetry-breaking fixed points.  In semantic language, the four tables have,
+respectively, no consistent assignment, two exchanged asymmetric assignments,
+one fully symmetric assignment, and that symmetric assignment together with
+two asymmetric assignments.  The example also explains why the three
+formal types refine into four patterns after internal and external fixed
+points are recorded separately.
+
+Cao--Hsiung's question mentions only the first two formal types.  Separating
+fixed points according to membership in $F_G$ creates two independent
+existence bits and hence four patterns.  Under the open hypothesis
+$\mathsf{(R)}$, this paper realizes all four patterns for the same group.
+The $01$ and $11$ realizations are unconditional in that they do not use
+$\mathsf{(R)}$; they do use the two published inputs explicitly identified
+below.
+
+\begin{theorem}[Exact realization of symmetry-breaking and mixed fixed points]\label{thm:breaking-main}
+Let $n\geq1$ and $1\neq G\leq S_n$.  If $G$ is Boolean-representable, then
+there are exact representatives $f_{01},f_{11}:\Bn\to\Bn$ satisfying
+\[
+\begin{array}{c|cc}
+ &\Fixin\neq\varnothing&\Fixout\neq\varnothing\\ \hline
+f_{01}&\text{no}&\text{yes}\\
+f_{11}&\text{yes}&\text{yes}.
+\end{array}                                                       \tag{1.2}
+\]
+In particular, every nontrivial Boolean-representable group has an exact
+symmetry-breaking fixed-point realization.
+\end{theorem}
+Here ``unconditional'' means independent of the recoverable-certificate
+hypothesis; the proof nevertheless invokes the two published results stated
+and cited explicitly below.
+
+This rules out the counterexample sought by Cao--Hsiung without assuming
+$\mathsf{(R)}$.  The realization square below includes the fixed-point-free
+direction, but that direction retains the open bridge as a hypothesis.
+
+\begin{theorem}[Conditional exact realization of the four fixed-point/symmetry patterns]\label{thm:main}
+Let $n\geq1$ and $1\neq G\leq S_n$.  If $G$ is Boolean-representable and
+the following universal open hypothesis holds,
+\[
+\begin{gathered}
+ \forall m\geq1\ \forall H\leq S_m,\\[-1mm]
+ \bigl(1\neq H\ \wedge\ K(H)=H\ \wedge\
+       \neg\mathsf{KnownFinite}(H)\bigr)\\[-1mm]
+ \Longrightarrow H\text{ has a recoverable effective base}
+\end{gathered},             \tag{$\mathsf R$}
+\]
+where $\mathsf{KnownFinite}$ is the exact-model predicate defined before
+Question~\ref{prop:external-recovery}, then there separately exist
+\[
+             f_{00},f_{01},f_{10},f_{11}:\Bn\longrightarrow\Bn
+\]
+satisfying $\Sym(f_{ij})=G$ and
+\[
+\begin{array}{c|cc}
+ij&\Fixin(f_{ij})\neq\varnothing&\Fixout(f_{ij})\neq\varnothing\\ \hline
+00&\text{no}&\text{no}\\
+01&\text{no}&\text{yes}\\
+10&\text{yes}&\text{no}\\
+11&\text{yes}&\text{yes}.
+\end{array}                                                       \tag{1.3}
+\]
+The internal and external fixed points are measured relative to the common
+set $F_G$.
+\end{theorem}
+
+The order of the quantifiers is essential: one first fixes a nontrivial
+representable group and then chooses four maps.  Since the four modes are
+mutually exclusive, these representatives are necessarily distinct.  The
+theorem neither assigns all four modes to one map nor asserts that every
+representation of $G$ has a prescribed mode.  Theorem~\ref{thm:breaking-main}
+already establishes the $01$ case, thereby answering Cao--Hsiung's question
+affirmatively.  The conditional realization square additionally constructs
+$00$ and $10$ and compares all four modes for the same group.
+
+The unconditional argument begins with the $01$ case.  From
+representability it obtains an exact table suitable for insertion and treats
+the primitive, transitive imprimitive, and intransitive cases separately.
+Their common principle is that recovering $G$ requires fewer channels than
+there are movable profile fibres available for insertion.  The conditional
+$00$ argument instead selects a recoverable valid label on the complement of
+$F_G$ and combines it with a fixed-point-free rigid tail on $F_G$; the sole
+remaining step is isolated as an explicit recoverability hypothesis.  Finally,
+modifying only $F_G$ by a rooted chain whose forward orbit covers $F_G$
+creates internal fixed points without introducing additional symmetry.
+Local invariance preserves the external fixed-point set, yielding $10$ and
+$11$.  This also explains why the horizontal edges cannot arise from the
+same local surgery: they change the external-existence bit.
+
+\section{Formal three-category classification and four fixed-point association patterns}\label{sec:definitions}
+
+Fix $\Omega=\{1,\ldots,n\}$ and put
+\[
+              \cB_\Omega=\{0,1\}^{\Omega}
+\]
+We regard this both as the set of Boolean rows and as the power set
+$2^\Omega$.  For $x\in\cB_\Omega$ and $\sigma\in\Sym(\Omega)$, use the right
+coordinate action
+\[
+                   (x^\sigma)(i)=x(\sigma i).
+\]
+If $A_x=\{i:x(i)=1\}$, then
+$A_{x^\sigma}=\sigma^{-1}(A_x)$.  Complementation commutes with the
+coordinate action, and no Boolean row equals its complement when $n\geq1$.
+
+\begin{definition}[Exact symmetry groups and Boolean representability]\label{def:sym}
+For $f:\cB_\Omega\to\cB_\Omega$, define
+\[
+ \Sym(f)=\{\sigma\in\Sym(\Omega):
+        f(x^\sigma)=f(x)^\sigma\text{ for every }x\in\cB_\Omega\}.
+\]
+If $\Sym(f)=G$, we call $f$ an \emph{exact Boolean representative} of $G$.
+If such an $f$ exists, then $G$ is \emph{Boolean-representable}.
+\end{definition}
+
+Applying the equivariance equation twice proves closure under multiplication;
+replacing $x$ by $x^{\sigma^{-1}}$ proves closure under inverses.  Thus
+$\Sym(f)$ is indeed a subgroup.  When $G\leq\Sym(f)$, we say that $f$ is
+$G$-equivariant.
+
+Define the fixed-point set and the set of $G$-fixed rows by
+\[
+ \Fix(f)=\{x:f(x)=x\},\qquad
+ F_G=\{x:x^g=x\text{ for every }g\in G\}.
+\]
+The constant rows $\zero$ and $\one$ are fixed by every coordinate
+permutation.  Hence $\zero,\one\in F_G$, and, as $n\geq1$, they are distinct;
+\[
+                             |F_G|\geq 2.                         \tag{2.1}
+\]
+If $f$ is $G$-equivariant, then
+\[
+                        f(F_G)\subseteq F_G.                     \tag{2.2}
+\]
+Indeed, if $x\in F_G$ and $g\in G$, then
+$f(x)^g=f(x^g)=f(x)$.
+
+For any $f$, let its exact symmetry group determine the following notation:
+\[
+\Fixin(f)=\Fix(f)\cap F_{\Sym(f)},\qquad
+\Fixout(f)=\Fix(f)\setminus F_{\Sym(f)}.                          \tag{2.3}
+\]
+An internal fixed point is fixed by every exact symmetry of $f$; an external
+fixed point is moved by at least one such symmetry.
+
+\begin{definition}[Fixed-point symmetry trichotomy]\label{def:trichotomy}
+Every Boolean self-map $f$ belongs to exactly one of the following categories:
+\begin{enumerate}
+\item \emph{Fixed-point-free type}: $\Fix(f)=\varnothing$;
+\item \emph{Symmetry-breaking fixed-point type}:
+\[
+ \Fix(f)\neq\varnothing,\qquad
+ \Fix(f)\cap F_{\Sym(f)}=\varnothing;
+\]
+\item \emph{Symmetry-preserving fixed-point type}:
+\[
+ \Fix(f)\cap F_{\Sym(f)}\neq\varnothing.
+\]
+\end{enumerate}
+If $G$ has an exact representation of a given type, we say that $G$ is
+exactly realizable in that type.
+\end{definition}
+
+\begin{theorem}[Exact trichotomy]\label{thm:trichotomy}
+Every Boolean self-map belongs to exactly one of the three categories in
+Definition~\ref{def:trichotomy}.
+\end{theorem}
+
+\begin{proof}
+If $\Fix(f)=\varnothing$, then $f$ belongs to the first category.  Otherwise, if
+$\Fixin(f)\neq\varnothing$, it belongs to the symmetry-maintaining fixed-point type; if
+$\Fixin(f)=\varnothing$, all existing fixed points fall on $\Fixout(f)$, so it belongs to
+the second category.  The first category is disjoint from the other two by
+the existence of fixed points.  The second excludes internal fixed points,
+whereas the third requires one, so those two categories are also disjoint.
+\end{proof}
+
+The definition of the second type is equivalently: ``there are fixed points,
+and every fixed point breaks a nontrivial symmetry.''
+
+\begin{lemma}[Movement quantifiers and the set-theoretic condition]\label{lem:movement-equiv}
+Assume $\Sym(f)=G$.  Then $f$ is of symmetry-breaking fixed-point type if
+and only if $\Fix(f)\ne\varnothing$ and, for every $x\in\Fix(f)$, there is a
+$g\in G\setminus\{1\}$ such that $x^g\ne x$.
+\end{lemma}
+
+\begin{proof}
+If $x\notin F_G$, then some $g\in G$ satisfies $x^g\ne x$, and such a $g$
+cannot be the identity.  Conversely, if some $g\in G$ moves $x$, then $x$ is
+not fixed by every element of $G$, so $x\notin F_G$.  Applying this
+equivalence to every fixed point, together with $\Fix(f)\ne\varnothing$,
+proves the claim.
+\end{proof}
+
+\begin{definition}[Four fixed-point association patterns]\label{def:four-patterns}
+Writing
+\[
+ i(f)=\mathbf1_{\Fixin(f)\neq\varnothing},\qquad
+ o(f)=\mathbf1_{\Fixout(f)\neq\varnothing}
+\]
+for the internal and external existence indicators, call $i(f)o(f)$ the
+\emph{four-mode pattern} of $f$.  Its relation to the formal trichotomy is
+\[
+\begin{array}{c|c|c|c}
+\text{model}&\Fixin(f)&\Fixout(f)&\text{formal categories}\\ \hline
+00&\varnothing&\varnothing&\text{Fixed-point-free type}\\
+01&\varnothing&\neq\varnothing&\text{Symmetry-breaking fixed-point type}\\
+10&\neq\varnothing&\varnothing&\text{Symmetry-preserving fixed-point type (pure subcase)}\\
+11&\neq\varnothing&\neq\varnothing&\text{Symmetry-preserving fixed-point type (mixed subcase)}.
+\end{array}                                                       \tag{2.4}
+\]
+\end{definition}
+
+Thus ``pure'' and ``mixed'' are not fourth and fifth formal categories; they
+are the two subcases of the symmetry-preserving fixed-point type.  The four
+logical modes are exhaustive for every map.  Under the hypothesis in
+Question~\ref{prop:external-recovery}, Theorem~\ref{thm:main} further shows
+that the same nontrivial Boolean-representable group realizes all four modes.
+
+\begin{center}
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+00&\xleftrightarrow{\ \text{External bit changes: must be reconstructed independently}\ }&01\\[-1mm]
+\substack{\updownarrow\\[-1mm]F_G\text{-local}}&&
+\substack{\updownarrow\\[-1mm]F_G\text{-local}}\\[-1mm]
+10&\xleftrightarrow{\ \text{External bit changes: must be reconstructed independently}\ }&11
+\end{array}                                                       \tag{2.5}
+\]
+\end{center}
+Diagram~(2.5) shows that only the vertical edges preserve the exact symmetry
+group while changing the map solely on $F_G$.  The horizontal and diagonal
+edges change the external-existence bit and cannot be obtained by such a
+local transformation.
+
+\begin{remark}[Historical terminology and Lean correspondence]\label{rem:compatibility}
+The related phenomena discussed by Cook \cite{Cook2011} are called here
+``symmetry-breaking fixed-point systems.''  The Lean interfaces use the
+identifiers \texttt{SymmetryBreakingFixedPointType} and
+\texttt{SymmetryPreservingFixedPointType}; the former is equivalent to
+``symmetry-breaking fixed-point type,'' and the latter to ``having a
+symmetry-preserving fixed point.''  These names agree exactly with the
+trichotomy used here.
+\end{remark}
+
+\begin{proposition}[The trivial-group boundary]\label{prop:trivial}
+Trivial subgroups cannot be represented exactly by symmetry-breaking fixed-point maps.
+\end{proposition}
+
+\begin{proof}
+If $\Sym(f)=1$, it has no nonidentity elements.  The mover required by
+Lemma~\ref{lem:movement-equiv} therefore cannot exist.
+\end{proof}
+
+\begin{corollary}[Cao--Hsiung Question 2]\label{cor:fixedPointNormalization}
+There is no nontrivial Boolean-representable permutation group of positive
+degree that has neither an exact fixed-point-free representative nor an exact
+symmetry-breaking fixed-point representative.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:breaking-main}, every such group has an exact
+realization of pattern $01$, hence an exact symmetry-breaking fixed-point
+realization.  This rules out the proposed counterexample without assuming
+Question~\ref{prop:external-recovery}.
+\end{proof}
+
+\section{A common language for exact symmetry}\label{sec:common}
+
+Every construction must exclude additional symmetries.  For this purpose,
+write the function graph of $f$ as
+\[
+                  \Gamma_f=\{(x,f(x)):x\in\cB_\Omega\}.
+\]
+The group $\Sym(\Omega)$ acts diagonally on $\cB_\Omega^2$ by
+$(x,y)^\sigma=(x^\sigma,y^\sigma)$.  Then
+\[
+        \sigma\in\Sym(f)\quad\Longleftrightarrow\quad
+        \Gamma_f^\sigma=\Gamma_f.                            \tag{3.1}
+\]
+Thus exact representation is equivalent to constructing a function graph
+whose setwise stabilizer is exactly $G$.
+
+\begin{definition}[Symmetry-breaking witness]\label{def:breaker}
+Let $f$ be $G$-equivariant.  For $\sigma\in\Sym(\Omega)\setminus G$, if
+there is an $x\in\cB_\Omega$ such that
+\[
+                  f(x^\sigma)\neq f(x)^\sigma,
+\]
+then $x$ is called a \emph{symmetry-breaking witness} for $\sigma$.
+\end{definition}
+
+Finiteness gives a basic compression principle: if $\Sym(f)=G$, then every
+$\sigma\notin G$ has a symmetry-breaking witness, and finiteness permits
+a finite selection whose corresponding graph fragments still have common
+stabilizer $G$.  The difficulty is that names or colours attached to local
+fragments disappear when they are assembled into an actual function graph.
+The recoverability condition for the $00$ base case checks the uncoloured
+union directly.  For the $01$ base case, profile incidences or moments first
+force every new symmetry into a controlled ambient group, after which
+retained channels recover $G$.
+
+This is the genuine common feature of the two horizontal base cases.  Valid
+labels are not merely labelled profiles, and rigid tails are not dual to
+channel thinning.  The vertical direction uses a different common mechanism:
+replacing the table only on $F_G$, orbital coverage enforces pointwise
+rigidity, while local invariance preserves every external fixed point.
+
+\part{Realizing the local structure of the realization square}
+
+\section{External fixed point invariants and local edges}\label{sec:local-invariant}
+
+We begin with the elementary invariants that limit local surgery.  They are
+set-theoretic rather than counting invariants.
+
+\begin{theorem}[External invariance under $F_G$-local surgery]\label{thm:outside-invariant}
+Assume $\Sym(f)=\Sym(f_0)=G$ and
+\[
+                 f(x)=f_0(x)\qquad(x\notin F_G).                 \tag{L1}
+\]
+Then
+\[
+                         \Fixout(f)=\Fixout(f_0).                 \tag{L2}
+\]
+\end{theorem}
+
+\begin{proof}
+For $x\notin F_G$, (L1) gives
+$f(x)=x\Longleftrightarrow f_0(x)=x$.  Restricting both sides to
+$\Bn\setminus F_G$ yields (L2).
+\end{proof}
+
+Thus changing only $F_G$ leaves the external indicator $o(f)$ unchanged.
+The vertical edges $00\leftrightarrow10$ and $01\leftrightarrow11$ are
+internal switches at a fixed external value.  The horizontal edges
+$00\leftrightarrow01$, $10\leftrightarrow11$, and both diagonals change the
+external bit and must be constructed independently.  In particular, the
+existence proof for $00$ cannot be regarded as a simple $F_G$-local
+modification of a proof for $01$.
+
+\section{A covering rooted chain and one internal fixed point}\label{sec:rooted-tail}
+
+The upward vertical edge is supplied by a rooted tail.  Equation~(2.1)
+ensures that $F_G$ has at least two elements.  Write
+\[
+        F_G=\{a_0,a_1,\ldots,a_{m-1}\},\qquad a_{m-1}=\zero,
+\]
+and define on $F_G$
+\[
+             h(a_0)=a_0,\qquad h(a_i)=a_{i-1}\quad(1\leq i<m).
+                                                                    \tag{R1}
+\]
+The forward orbit beginning at $\zero=a_{m-1}$ passes through all of $F_G$,
+and $a_0$ is the unique fixed point.  When $m=2$, take $a_0=\one$, so (R1)
+is simply
+\[
+                             \zero\longmapsto\one\longmapsto\one.
+                                                                    \tag{R2}
+\]
+The coverage comes from this rooted chain, not from the identity map, whose
+orbit from $\zero$ is only $\{\zero\}$.
+
+\begin{theorem}[Relative rooted-tail insertion]\label{thm:rooted-insertion}
+Assume $n\geq1$ and $\Sym(f_0)=G$.  Then there are $f:\Bn\to\Bn$ and
+$r\in F_G$ such that
+\[
+\begin{gathered}
+ \Sym(f)=G,\qquad f(x)=f_0(x)\quad(x\notin F_G),\\
+ f(r)=r,\qquad
+ \{x\in F_G:f(x)=x\}=\{r\}.                                      \tag{R3}
+\end{gathered}
+\]
+\end{theorem}
+
+\begin{proof}
+Take the map $h$ in (R1) on $F_G$ and retain $f_0$ on its complement,
+obtaining the indicated splice $f$.  Since $G$ fixes $F_G$ pointwise and
+$f_0$ is $G$-equivariant, $G\leq\Sym(f)$.  Equation~(R1) immediately gives
+the fixed-point conclusion in (R3).
+
+The key to exactness is the orbit of the all-zero row.  Let $\tau$ commute
+with $f$.  Every coordinate permutation fixes $\zero$, and hence fixes every
+$f^k(\zero)$.  On $F_G$ these iterates are $h^k(\zero)$ and, by coverage,
+exhaust $F_G$.  Thus $\tau$ fixes $F_G$ pointwise and consequently preserves
+$\Bn\setminus F_G$, where $f=f_0$.  Since $f_0(F_G)\subseteq F_G$, it also
+commutes with $f_0$ on $F_G$.  Hence
+$\tau\in\Sym(f_0)=G$, proving $\Sym(f)\leq G$.
+\end{proof}
+
+\begin{corollary}[Upward realization along both vertical edges]\label{cor:vertical-up}
+For the same exact group $G$, relative rooted-tail insertion transforms any
+$00$ representation into a $10$ representation and any $01$ representation
+into a $11$ representation; both operations change only $F_G$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:rooted-insertion} creates an internal fixed point, and
+Theorem~\ref{thm:outside-invariant} preserves the external fixed-point set.
+Thus the internal bit changes from $0$ to $1$, while the external bit is
+unchanged.
+\end{proof}
+
+The reverse vertical edge uses a fixed-point-free tail to remove all internal
+fixed points; see Proposition~\ref{prop:tail-surgery}.  Theorem~\ref{thm:outside-invariant}
+likewise ensures that $10$ can only descend to $00$ and $11$ only to $01$.
+
+\part{Unconditional base case \texorpdfstring{$01$}{01}: exact symmetry-breaking fixed-point realizations}
+
+\section{Tail surgery, channel reduction and constant insertion}\label{sec:insertion}
+
+The $01$ base case does not use the classification--certificate aggregation
+input required for $00$.  It begins with an internal relative surgery on the
+Boolean cube.
+
+\begin{proposition}[Fixed-point removal on $F_G$]\label{prop:tail-surgery}
+Assume $n\geq1$ and $\Sym(f_0)=G$.  Then there is an exact representative
+$p$ such that
+\[
+ p(x)=f_0(x)\quad(x\notin F_G),\qquad
+ \Fix(p)\cap F_G=\varnothing.                                    \tag{7.1}
+\]
+Thus every Boolean-representable $G$ has either an exact fixed-point-free
+representation or an exact symmetry-breaking fixed-point representation.
+\end{proposition}
+
+\begin{proof}
+Replace $f_0$ on $F_G$ by a fixed-point-free tail whose forward orbit from
+$\zero$ covers $F_G$, and retain $f_0$ on $\Bn\setminus F_G$.  When
+$|F_G|=2$ the tail is $\zero\leftrightarrow\one$; when $|F_G|\geq3$, it has
+a second terminal cycle.  Any symmetry of the new table fixes $\zero$ and
+then, along its forward orbit, fixes $F_G$ pointwise.  On the complement the
+old and new tables agree, so it belongs to $\Sym(f_0)=G$.  The reverse
+inclusion follows from $G$-equivariance.  Thus exact symmetry is unchanged,
+and the tail has no fixed points, proving (7.1).
+
+If $p$ has no fixed point, this gives the first conclusion.  Otherwise,
+(7.1) and Lemma~\ref{lem:movement-equiv} give the second.  This alternative
+is used only to obtain a starting table, not to classify all representations
+of $G$.
+\end{proof}
+
+We next abstract the channels used in the two imprimitive branches.  Let
+$A$ be an ambient group containing $G$, and suppose that
+\[
+                 \cB_\Omega=\coprod_{\alpha\in I}P_\alpha
+\]
+is a finite partition into $A$-invariant fibres.  For an exact table $p$, put
+\[
+ H_\alpha=\{\sigma\in A:
+    p(x^\sigma)=p(x)^\sigma\text{ for every }x\in P_\alpha\}.
+\]
+Then $G\leq H_\alpha$ and $\bigcap_{\alpha\in I}H_\alpha=G$.
+
+\begin{lemma}[Channel streamlining]\label{lem:thinning}
+There is a $J\subseteq I$ such that
+\[
+             G=\bigcap_{\alpha\in J}H_\alpha,\qquad
+             |J|\leq\ellsub(A)-\ellsub(G),
+\]
+where $\ellsub(K)$ denotes the maximum length of a strict subgroup chain in
+$K$.
+\end{lemma}
+
+\begin{proof}
+Choose an inclusion-minimal family of channels with intersection $G$ and
+intersect them successively.  Each added channel strictly decreases the
+current group; otherwise it could be deleted.  This produces a strict
+subgroup chain from $A$ to $G$, so the number of channels is bounded by the
+corresponding difference of chain lengths.
+\end{proof}
+
+\begin{lemma}[Identity insertion]\label{lem:identity-insertion}
+Assume that $p$ is fixed-point-free with $\Sym(p)=G$, and that the nonempty
+fibre $Q=P_\beta$ satisfies:
+\begin{enumerate}
+\item every row of $Q$ is moved by a nonidentity element of $G$;
+\item $\Stab_{\Sym(\Omega)}(Q)\leq A$;
+\item the intersection in $A$ of a selected family of channels not containing
+      $\beta$ is $G$.
+\end{enumerate}
+Define
+\[
+ q(x)=
+ \begin{cases}
+ x,&x\in Q,\\
+ p(x),&x\notin Q.
+ \end{cases}
+\]
+Then $\Sym(q)=G$, $\Fix(q)=Q$, and $q$ is of symmetry-breaking fixed-point
+type.
+\end{lemma}
+
+\begin{proof}
+The $G$-invariance of $Q$ makes $q$ $G$-equivariant.  Since $p$ has no fixed
+points, the fixed-point set of $q$ is exactly $Q$.  If $\sigma\in\Sym(q)$,
+then it preserves $Q$, so condition~(2) gives $\sigma\in A$.  On every
+retained channel $q=p$, and condition~(3) gives $\sigma\in G$.  Thus
+$\Sym(q)=G$, while condition~(1) and Lemma~\ref{lem:movement-equiv} give
+the required type.
+\end{proof}
+
+In the intransitive branch, a missing fibre need not recover the point-orbit
+decomposition by itself, so the preceding lemma cannot assume
+$\Stab(Q)\leq A$.  The following version encodes an anchor in the actual
+function graph.  The forward orbit of $\zero$ recovers the ambient group
+without requiring the fixed-point set $Q$ to do so.
+
+\begin{lemma}[Identity insertion with anchor]\label{lem:anchored-identity-insertion}
+Assume that $p$ is fixed-point-free with $\Sym(p)=G$, and set
+$F=F_G$, $C=\Bn\setminus F$.  Let $G\leq A\leq\Sym(\Omega)$ and suppose
+\[
+                         C=\coprod_{\alpha\in I}P_\alpha
+\]
+is a partition into $A$-invariant fibres.  For each $\alpha$, put
+\[
+ H_\alpha=\{\sigma\in A:
+ p(x^\sigma)=p(x)^\sigma\text{ for every }x\in P_\alpha\}.
+\]
+Suppose that $Q=P_\beta$ is nonempty and that:
+\begin{enumerate}
+\item every row of $Q$ is moved by a nonidentity element of $G$;
+\item there is a $J\subseteq I\setminus\{\beta\}$ such that
+$\bigcap_{\alpha\in J}H_\alpha=G$;
+\item there is a finite anchor set $R\subseteq F$ such that
+\[
+ \{\sigma\in\Sym(\Omega):r^\sigma=r\ (r\in R)\}\leq A.
+\]
+\end{enumerate}
+Then there is an explicit map $q:\Bn\to\Bn$ with
+$\Sym(q)=G$, $\Fix(q)=Q$, and $q$ of symmetry-breaking fixed-point type.
+\end{lemma}
+
+\begin{proof}
+Choose an enumeration without repetition
+\[
+                 z_0=\zero,z_1,\ldots,z_{m-1},
+\]
+that contains every anchor (place $\zero$ first, then the elements of
+$R\setminus\{\zero\}$, and then the remaining elements).  Since $n\geq1$,
+$m=|F|\geq2$.  Define on $F$
+\[
+ h(z_i)=z_{i+1}\quad(0\leq i<m-1),\qquad
+ h(z_{m-1})=z_{m-2}.                                             \tag{7.3}
+\]
+This is a covering chain on $F$ ending in a two-cycle.  It has no fixed
+points, and the forward orbit from $\zero$ visits every $z_i$, in particular
+every anchor.  Now define
+\[
+ q(x)=
+ \begin{cases}
+ h(x),&x\in F,\\
+ x,&x\in Q,\\
+ p(x),&x\in C\setminus Q.
+ \end{cases}                                                     \tag{7.4}
+\]
+The three branches have disjoint domains, so (7.4) defines an actual
+function.  The group $G$ fixes $F$ pointwise, $h(F)\subseteq F$, and $Q$ is
+$A$-invariant, hence $G$-invariant.  Therefore $q$ is $G$-equivariant.
+Neither $h$ nor $p$ has a fixed point, so $\Fix(q)=Q$.
+
+If $\sigma\in\Sym(q)$, then every coordinate permutation fixes
+$z_0=\zero$.  The commutation relation gives
+\[
+ z_i^\sigma=q^i(\zero)^\sigma=q^i(\zero^\sigma)=q^i(\zero)=z_i
+ \qquad(0\leq i<m).
+\]
+Thus $\sigma$ fixes every anchor, so condition~(3) gives $\sigma\in A$.
+For every $\alpha\in J$, we have $P_\alpha\cap(F\cup Q)=\varnothing$, hence
+$q=p$ on $P_\alpha$; commutation with $q$ implies
+$\sigma\in H_\alpha$.  Condition~(2) now gives $\sigma\in G$.  Together with
+$G\leq\Sym(q)$, this proves $\Sym(q)=G$; condition~(1) and
+Lemma~\ref{lem:movement-equiv} show that $q$ has the required type.
+\end{proof}
+
+\begin{lemma}[Uniform subgroup-chain budget]\label{lem:chain}
+For $m\geq2$,
+\[
+                       \ellsub(S_m)\leq2m-3.                  \tag{7.2}
+\]
+If $H\leq A$ and $A$ is a direct product or extension of finite groups, a
+strict subgroup chain decomposes through its projections and kernels, and its
+length is bounded by the sum of the corresponding factor lengths.  In
+particular,
+\[
+\ellsub\!\left(\prod_iS_{m_i}\right)\leq
+\sum_{i:m_i\geq2}(2m_i-3),\qquad
+\ellsub(S_d\wr S_s)\leq s\ellsub(S_d)+\ellsub(S_s).
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound is the symmetric-group chain bound of Babai in the precise
+form recorded by Helfgott \cite{Babai1986,Helfgott2018}.  For a direct product,
+intersect a chain successively with the coordinate kernels; for an extension,
+project it to the quotient and intersect it with the normal kernel.  Every
+strict step remains strict in one resulting chain, proving subadditivity.
+The wreath-product estimate follows by applying this to its base group and
+quotient.  Finally, the minimal family in Lemma~\ref{lem:thinning} gives a
+strict descent from $A$ to $H$, so its size is at most
+$\ellsub(A)-\ellsub(H)$.
+\end{proof}
+
+\section{Primitive actions: relations, ten actions, and the alternating boundary}\label{sec:primitive}
+
+\begin{lemma}[Construction from a moved relation]\label{lem:relation}
+Suppose that $\varnothing\ne\cR\subseteq2^\Omega$, that
+$\Aut(\cR)=G$, and that every member of $\cR$ is moved by a nonidentity
+element of $G$.  Then $G$ has an exact symmetry-breaking fixed-point
+realization.
+\end{lemma}
+
+\begin{proof}
+\[
+ f(x_A)=
+ \begin{cases}
+ x_A,&A\in\cR,\\
+ \overline{x_A},&A\notin\cR.
+ \end{cases}                                                  \tag{8.1}
+\]
+Complementation commutes with coordinate permutations.  Thus
+$\Sym(f)=\Aut(\cR)=G$, and the fixed-point set is exactly the set indexed by
+$\cR$.  The hypothesis supplies a nonidentity mover for every fixed row.
+\end{proof}
+
+\begin{lemma}[The symmetric-group construction]\label{lem:symmetric}
+If $|\Omega|\geq2$, then $S_\Omega$ has an exact symmetry-breaking
+fixed-point realization.
+\end{lemma}
+
+\begin{proof}
+Choose $1\leq k<|\Omega|$ and take
+$\cR=\{A\subseteq\Omega:|A|=k\}$.  Its relation stabilizer is $S_\Omega$,
+and a transposition exchanging a point of $A$ with one outside $A$ moves
+$A$.  Apply Lemma~\ref{lem:relation}.
+\end{proof}
+
+\begin{theorem}[Dalla Volta--Siemons primitive relation-group theorem]\label{thm:dvs}
+If $G$ is primitive and $\Alt(\Omega)\nleq G$, then $G$ is a relation group
+unless, up to conjugacy on the same base set, it is one of the following ten
+actions:
+\[
+\begin{array}{c|l}
+|\Omega|&G\\ \hline
+5&F_{20},\ C_5\\
+6&L_2(5).2\\
+8&\operatorname{AGL}_1(8),\ \mathrm{A}\Gamma\mathrm{L}_1(8)\\
+9&L_2(8),\ L_2(8).3,\ \operatorname{AGL}_1(9),\
+   \operatorname{ASL}_2(3)\\
+10&L_2(9).2 .
+\end{array}                                                   \tag{8.2}
+\]
+\end{theorem}
+
+\begin{proof}
+This is the published classification of Dalla Volta--Siemons
+\cite[Theorem~4.2]{DallaVoltaSiemons2012}.  We use only this stated range;
+the required realizations for the ten exceptions are constructed internally
+below.
+\end{proof}
+If a defining relation contains $\varnothing$ or $\Omega$, delete these
+members: both are fixed by all coordinate permutations, and the remaining
+members are moved proper subsets.  Then (8.1) applies.  The ten exceptional
+certificates are given below; in particular, a Lean theorem does not by
+itself constitute an input-independent finite truth table.
+
+\begin{proposition}[Internal certificates for the ten primitive exceptions]\label{prop:exceptions}
+Let $H$ be one of the ten displayed named actions on $\Omega$, let
+$s\in S_\Omega$, and put $K=s^{-1}Hs$.  For every exact Boolean
+representative of $K$ there exists an exact symmetry-breaking fixed-point
+representative of $K$.  Thus the assertion concerns the named actions and all
+their same-ground conjugates (not arbitrary abstractly isomorphic actions).
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+\paragraph{A common omitted-weight-layer certificate.}
+Let $\cH_k=\{x\in\Bn:|\supp(x)|=k\}$.  Suppose that $p$ is a fixed-point-free
+exact representative with $\Sym(p)=G$, and define the local group of a
+weight layer by
+\[
+ L_k(p)=\{\sigma:p(x^\sigma)=p(x)^\sigma\ (x\in\cH_k)\}.
+\]
+If a set of weights $J$ satisfies $\bigcap_{j\in J}L_j(p)=G$ and
+$k\notin J$, define the insertion map
+\[
+ q_k(x)=\begin{cases}x,&x\in\cH_k,\\p(x),&x\notin\cH_k.
+ \end{cases}                                                   \tag{8.3}
+\]
+For $1\leq k\leq n-1$, $\Fix(q_k)=\cH_k$.  On the one hand, $G$ preserves
+the layer and commutes with $p$, so $G\leq\Sym(q_k)$.  On the other hand, a
+permutation commuting with $q_k$ passes the partial test for $p$ on every
+$j\in J$, and hence
+$\Sym(q_k)\leq\bigcap_{j\in J}L_j(p)=G$.  This proves exactness directly.
+Each of the ten groups below is transitive.  Thus, for
+$x\in\cH_k$, choose $i\in\supp(x)$ and $j\notin\supp(x)$, and then take
+$g\in G$ with $g(j)=i$.  We have $x^g\ne x$ and $g\ne1$, so every fixed row
+of (8.3) is moved by a nonidentity element of $G$.
+
+Put
+\[
+ \Omega_{\rm ar}(m)=\sum_{\ell\ {\rm prime}}v_\ell(m),\qquad
+ r(G)=\Omega_{\rm ar}([S_n:G]).
+\]
+Starting with any exact representation, apply Proposition~\ref{prop:tail-surgery}.
+If it already gives a symmetry-breaking fixed-point representation, there is
+nothing to prove; otherwise it gives the map $p$ above.  A greedy descent
+starts with $K_0=S_n$.  If $K_i>G$, then, since
+$\bigcap_{k=0}^nL_k(p)=\Sym(p)=G$, some $k_i$ makes
+$K_{i+1}=K_i\cap L_{k_i}(p)<K_i$.  For each such strict step,
+\[
+ [S_n:K_{i+1}]=[S_n:K_i][K_i:K_{i+1}],
+ \quad [K_i:K_{i+1}]\ge2,                              \tag{8.3a}
+\]
+so $\Omega_{\rm ar}([S_n:K_{i+1}])\ge
+\Omega_{\rm ar}([S_n:K_i])+1$.  Moreover $G\le K_i$ gives
+$[S_n:K_i]\mid[S_n:G]$.  Hence the process reaches $G$ in at most
+$r(G)$ strict steps, and the selected list $J$ satisfies
+$\bigcap_{j\in J}L_j(p)=G$.  If there are $r(G)+1$ eligible nonconstant
+layers, one is absent from $J$ and can be inserted.  This proves, rather than
+merely names, the index-multiplicity budget used below.
+
+\begingroup\scriptsize
+\setlength{\LTpre}{0.5\baselineskip}
+\setlength{\LTpost}{0.5\baselineskip}
+\begin{longtable}{
+ >{\raggedright\arraybackslash}p{1.8cm}
+ >{\raggedright\arraybackslash}p{3.1cm}
+ >{\raggedright\arraybackslash}p{4.0cm}
+ >{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+action&model on the same base set&explicit map or inserted profile&exactness certificate\\ \midrule
+\endfirsthead
+\toprule
+action&model on the same base set&explicit map or inserted profile&exactness certificate\\ \midrule
+\endhead
+$F_{20}$, $n=5$&
+$\mathbb F _5$ with $z\mapsto az+b$, $a\ne0$&
+(8.3), using the singleton layer $\cH_1$&
+Double transitivity gives $L_1(p)=S_5$, so greedy descent omits
+$\cH_1$ and the retained layers recover $F_{20}$.\\
+$C_5$, $n=5$&
+The regular cyclic group on $\mathbb Z/5$ generated by $r$&
+$0\leftrightarrow1$; weight-one rows are fixed; every other row maps to $x^r$&
+On weight two, equivariance says that $r\sigma$ and $\sigma r$ induce the
+same permutation of all two-subsets, hence $r\sigma=\sigma r$.  Thus the
+stabilizer is contained in $C_{S_5}(r)=\langle r\rangle$; the reverse
+inclusion is immediate.  The fixed rows are exactly the five singleton rows,
+and each is moved by $r$.\\
+$L_2(5).2$, $n=6$&
+$\operatorname{PGL}_2(5)$ on $\mathbb P^1(\mathbb F _5)$, generated by
+translations, nonzero dilations, and $z\mapsto z^{-1}$&
+(8.3), omitting one of the five nonconstant weight layers&
+The orbit of ordered distinct triples gives $120\mid|G|$, so
+$[S_6:G]\mid6$; hence
+$r\leq 2<5$.\\
+$\operatorname{AGL}_1(8)$, $n=8$&
+$\mathbb F _8$ with $z\mapsto az+b$&
+Choose $c\in\mathbb F _8^\times$ with $c^3=c+1$.  Retain a support $S$ if
+$|S|=4$ and $\sum S=0$; if $|S|=2$, translate by $c\sum S$; otherwise
+complement it&
+The complete stabilizer calculation is given immediately below.  It proves
+that the stabilizer is precisely the affine group.  Fixed rows have weight
+two or four and are moved by transitivity;
+$\{0,1,c,c+1\}$ is an explicit fixed support.\\
+$\mathrm A\Gamma\mathrm L_1(8)$, $n=8$&
+Adjoin $z\mapsto z^2$ to the preceding affine group&
+(8.3), omitting one of the seven nonconstant weight layers&
+The orbit of ordered point pairs and the order-three Frobenius map give
+$168\mid|G|$; the relevant index divides $240$, so
+$r\leq6<7$.\\
+$L_2(8)$, $n=9$&
+The fractional linear action on $\mathbb P^1(\mathbb F _8)$&
+(8.3), omitting one of the eight nonconstant weight layers&
+The orbit of ordered distinct triples gives $504\mid|G|$, and the relevant
+index divides $720$; hence
+$r\leq7<8$.\\
+$L_2(8).3$, $n=9$&
+Adjoin $z\mapsto z^2$, fixing $\infty$, to the preceding action&
+(8.3), omitting one of the eight nonconstant weight layers&
+The triple orbit and its order-three Frobenius stabilizer give
+$1512\mid|G|$; the relevant index divides $240$, so $r\leq6<8$.\\
+$\operatorname{AGL}_1(9)$, $n=9$&
+$\mathbb F _9$ with $z\mapsto az+b$&
+(8.3), using the singleton layer $\cH_1$&
+Double transitivity gives $L_1(p)=S_9$, so the descent omits one weight
+layer and the remaining local groups still intersect in $G$.\\
+$\operatorname{ASL}_2(3)$, $n=9$&
+$\mathbb F _3^2$ with $z\mapsto Az+b$, $\det A=1$&
+(8.3), using the singleton layer $\cH_1$&
+The explicit double-transitivity argument for translations and
+determinant-one linear maps gives $L_1(p)=S_9$; greedy descent through the
+remaining layers recovers $G$.\\
+$L_2(9).2$, $n=10$&
+$\operatorname{PGL}_2(9)$ on $\mathbb P^1(\mathbb F _9)$, generated by
+translations, dilations, and inversion&
+(8.3), omitting one of the nine nonconstant weight layers&
+The orbit of ordered distinct triples gives $720\mid|G|$, and the relevant
+index divides $5040$; hence
+$r\leq8<9$.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{The exact $\operatorname{AGL}_1(8)$ stabilizer.}
+Write $M(S)$ for the support map in its table row.  Every affine map preserves
+the three clauses defining $M$, so $\operatorname{AGL}_1(8)\leq\Sym(M)$.
+Conversely, let a point permutation $\phi$ commute with $M$ and put
+$L(x)=\phi(x)+\phi(0)$ (the field has characteristic two).  Commutation means
+$M(\phi S)=\phi M(S)$ for every $S\subseteq\mathbb F _8$.
+
+First, $\phi$ preserves the zero-sum four-subsets.  Indeed, such an $S$ has
+$M(S)=S$; if the four-set $\phi S$ were not zero-sum, its image under $M$
+would be its complement, which cannot equal itself.  Applied to
+$\{0,x,y,x+y\}$, this preservation gives
+\[
+ L(x+y)=L(x)+L(y).                                      \tag{8.3b}
+\]
+If two of the displayed points coincide, the same identity follows directly;
+otherwise they form a zero-sum four-set, and summing its image gives (8.3b).
+Thus $L$ is additive and injective.
+
+Next apply commutation to the two-set $\{0,x\}$.  Equality of the two
+translated image sets gives, for every $x$,
+\[
+ L(cx)=cL(x)\quad\hbox{or}\quad L(cx)=(c+1)L(x).        \tag{8.3c}
+\]
+The choice cannot vary incompatibly with $x$: if the second equality holds
+for one $u$ with $L(u)\ne0$, additivity applied to $u+v$ shows that the first
+equality for any $v$ would force either $L(u)=0$ or $L(v)=0$; in the latter
+case both alternatives agree.  Hence the second equality would hold for all
+$v$.  Iterating it at $1,c,c^2$, and using $c^3=c+1$, gives
+\[
+ L(c^3)=(c+1)^3L(1)=c^2L(1),
+ \qquad L(c^3)=L(c)+L(1)=cL(1).
+\]
+Here $(c+1)^3=c^2$ follows directly from $c^3=c+1$ in characteristic two.
+Since $L(1)\ne0$, this would give $c=c^2$, hence $c=1$, contradicting
+$c^3=c+1$.  Therefore the first equality in (8.3c) holds for every $x$.
+The element $c$ generates $\mathbb F _8^\times$ (its order is a nontrivial
+divisor of the prime $7$), so additivity and (8.3c) imply
+$L(z)=a z$ with $a=L(1)\ne0$.  Consequently
+$\phi(z)=az+b$, $b=\phi(0)$, proving
+$\Sym(M)\leq\operatorname{AGL}_1(8)$ and hence equality.  This also shows
+explicitly why the two-set clause excludes every non-scalar additive map,
+not just the two named Frobenius powers.
+
+For $F_{20}$, $\operatorname{AGL}_1(9)$, and
+$\operatorname{ASL}_2(3)$, omitting $\cH_1$ requires no numerical interval
+bound: the double-transitivity argument gives the full local test $S_n$, so
+it never causes a strict decrease.  The cases $C_5$ and
+$\operatorname{AGL}_1(8)$ give explicit maps independent of the input
+representation; the other eight cases obtain the internal construction
+(8.3) from any exact representation.  Thus the conclusion for all ten
+cases is precisely
+\[
+ G\text{ is Boolean-representable}\Longrightarrow
+ G\text{ has a symmetry-breaking fixed-point realization}.                           \tag{8.4}
+\]
+This establishes the claim without introducing any further hard-coded truth
+table for the remaining eight cases.
+
+Finally, consider conjugacy on the same base set.  For an exact
+representative $f$ and a coordinate permutation $s$, define
+\[
+       f^{[s]}(x)=\bigl(f(x^{s^{-1}})\bigr)^s .                 \tag{8.5}
+\]
+Direct calculation gives $\Sym(f^{[s]})=s^{-1}\Sym(f)s$.  If $f(y)=y$, then
+$y^s$ remains fixed, and a moving witness $g$ is carried to
+$s^{-1}gs$, which remains nonidentity and still moves the corresponding row.
+For the notation in the proposition, start with the given representative
+$f$ of $K=s^{-1}Hs$.  Then $f^{[s^{-1}]}$ has symmetry group $H$.  Apply the
+named $H$ construction above and transport its result by $s$; the resulting
+map has symmetry group $K$.  Exact stabilizers, existence of a fixed row, and
+the universal rowwise moving-witness condition all transfer.  Notice that
+the argument starts and ends at the quantified action $K$; no representative
+of $H$ is assumed at the outset.
+The corresponding formal entries are listed in Appendix~\ref{app:lean-map}.
+\end{proof}
+
+Boundaries containing naturally alternating groups also need to be dealt with.
+
+\begin{proposition}[Alternating boundary]\label{prop:alternating}
+Let $G$ be primitive, nontrivial, and Boolean-representable.  If
+$\Alt(\Omega)\leq G$, then $G$ has an exact symmetry-breaking fixed-point
+realization.
+\end{proposition}
+
+\begin{proof}
+Since $S_n/A_n$ has order two, $A_n\leq G\leq S_n$ implies
+$G=A_n$ or $G=S_n$.  For $n\geq4$, every $A_n$-equivariant Boolean self-map
+is already $S_n$-equivariant.  Indeed, if the Boolean row $x$ has equal
+entries in coordinates $a,b$, then a $3$-cycle or double transposition fixing
+$x$ shows that $f(x)(a)=f(x)(b)$.  For an odd permutation $\sigma$, take
+$s=(a\,b)$.  It fixes both $x$ and $f(x)$, while $s\sigma$ is even; hence
+\[
+ f(x^\sigma)=f(x^{s\sigma})=f(x)^{s\sigma}=f(x)^\sigma.
+\]
+Thus $A_n$ cannot be an exact symmetry group.  This is the internalized
+form of the relevant conclusion of Cao--Hsiung \cite{CaoHsiung2026}.
+
+If $G=S_n$, fix any nonconstant weight layer and complement the map outside
+it, as in (8.1).  For degree three, $A_3=C_3$ is handled by the cyclic-orbit
+construction.  The alternating groups in lower degrees are trivial and have
+already been excluded.
+\end{proof}
+
+\begin{theorem}[Primitive branch]\label{thm:primitive}
+Every nontrivial primitive Boolean-representable permutation group has an
+exact symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+If $\Alt(\Omega)\leq G$, apply Proposition~\ref{prop:alternating}.
+Otherwise apply Theorem~\ref{thm:dvs}: relation groups are handled by
+Lemma~\ref{lem:relation}, and the ten exceptions by
+Proposition~\ref{prop:exceptions}.
+\end{proof}
+
+\section{Transitive imprimitive actions: block-profile recognition and counting}\label{sec:imprimitive}
+
+Let $G$ be transitive but imprimitive.  Choose a minimal nontrivial block
+$B$, and let the block system be
+\[
+ \cC=\{B^g:g\in G\},\qquad d=|B|,\qquad s=|\cC|.
+\]
+Then $|\Omega|=ds$, and the block system stabilizer
+\[
+                  W\cong S_d\wr S_s.
+\]
+For a Boolean row $x$, record the support size in each block.  Rows with the
+same multiset of block ranks form a \emph{block profile}.  These profiles are
+$W$-invariant fibres.  An omitted profile that recovers the block system
+forces its stabilizer into $W$, allowing use of
+\ref{lem:identity-insertion}.
+
+\begin{lemma}[Recognition by pair incidence]\label{lem:pair-recognition}
+For a block profile $P$ and distinct coordinates $p,q$, put
+\[
+              I_P(p,q)=|\{x\in P:x(p)=x(q)=1\}|.
+\]
+If the incidence values for pairs in the same block and pairs in distinct
+blocks differ, then $P$ recovers the equivalence relation ``in the same
+block'', and consequently $\Stab(P)\leq W$.
+\end{lemma}
+
+\begin{proof}
+Define $p\sim q$ when $p=q$ or $I_P(p,q)$ is the same-block value.  The
+assumed inequality makes the equivalence classes precisely the original
+blocks.  Any coordinate permutation stabilizing $P$ preserves all incidence
+values, hence preserves $\sim$ and permutes its classes.  It therefore lies
+in $W$.
+\end{proof}
+
+\subsection{Two-point blocks}
+
+When $d=2$, let $(a,b,c)$ record the numbers of empty, singleton, and full
+blocks, where $a,b,c\geq0$ and $a+b+c=s$.  Boundary profiles are retained,
+as they are essential to the count.  Their cardinality is
+\[
+                 |P(a,b,c)|=\frac{s!}{a!\,b!\,c!}\,2^b.
+\]
+For distinct coordinates $p,q$, choose a row uniformly from the profile.  If
+$p,q$ lie in the same block, the probability that both are selected is
+$c/s$.  If they lie in different blocks, put $k=b+2c$.  Of the $k(k-1)$
+ordered selected pairs, $2c$ arise from full blocks, so the probability that
+the specified ordered pair is selected is
+\[
+             \frac{k(k-1)-2c}{4s(s-1)}.
+\]
+Consequently,
+\[
+ \frac{I_{\rm same}}{|P(a,b,c)|}=\frac cs,
+ \qquad
+ \frac{I_{\rm diff}}{|P(a,b,c)|}
+       =\frac{(b+2c)(b+2c-1)-2c}{4s(s-1)}.                    \tag{9.1}
+\]
+This formula also holds at the boundary.  Substituting $a=s-b-c$ gives the
+equivalent condition
+\[
+ I_{\rm same}=I_{\rm diff}
+       \quad\Longleftrightarrow\quad 4ac=b(b-1).              \tag{9.2}
+\]
+When (9.2) fails, Lemma~\ref{lem:pair-recognition} shows that the two
+incidence values distinguish pairs in the same block from pairs in different
+blocks.  Thus the profile $P(a,b,c)$ recovers the original block equivalence
+relation, and in particular
+\[
+                       \Stab(P(a,b,c))\leq W.                 \tag{9.2a}
+\]
+
+\begin{lemma}[Recognizable profile supply for two-point blocks]\label{lem:d2-supply}
+For $s\geq2$, let $N_s$ be the number of nonnegative triples
+$(a,b,c)$ with $a+b+c=s$ that do not satisfy (9.2).  Then
+\[
+ N_s>3s-5.                                                     \tag{9.2b}
+\]
+More specifically,
+\[
+\begin{array}{c|ccccc}
+ s&2&3&4&5&6\\ \hline
+ N_s&2&6&11&17&24,
+\end{array}                                                    \tag{9.2c}
+\]
+and $N_7=32$,$N_8=39$.
+\end{lemma}
+
+\begin{proof}
+There are $\binom{s+2}{2}$ nonnegative triples.  For fixed $b$, substituting
+$c=s-b-a$ into (9.2) gives
+\[
+                    4a(s-b-a)=b(b-1)                          \tag{9.2d}
+\]
+which is a quadratic equation in $a$ and hence has at most two integer
+solutions (usually interchanged by $a\leftrightarrow c$, so neither may be
+discarded).  Therefore
+\[
+ N_s\geq\binom{s+2}{2}-2(s+1)=\frac{(s+1)(s-2)}2.
+\]
+For $s\geq7$, the right-hand side is strictly greater than $3s-5$, because
+$s^2-7s+8>0$.
+
+For the exact small values $2\leq s\leq7$, no exhaustive truth table is
+needed.  If $b=0$ or $1$, (9.2) is equivalent to $ac=0$, giving exactly four
+degenerate triples
+\[
+ (s,0,0),\ (0,0,s),\ (s-1,1,0),\ (0,1,s-1).                  \tag{9.2e}
+\]
+If $b\geq2$ and (9.2) holds, then $a,c>0$, so
+$2\leq b\leq s-2\leq5$.  Here $b=2,3$ makes $b(b-1)$ indivisible by $4$;
+$b=4$ gives $ac=3$, hence $a+c\geq4$ and $s\geq8$; and $b=5$ gives
+$ac=5$, hence $a+c\geq6$ and $s\geq11$.  All are contradictions.  Thus
+only (9.2e) occurs in this range.  Subtracting four from $\binom{s+2}{2}$
+gives (9.2c) and $N_7=\binom92-4=32$.  When $s=8$,
+$2\leq b\leq6$, and divisibility by $4$ leaves only $b=4,5$.
+For $b=4$, $a+c=4$ and $ac=3$; for $b=5$, $a+c=3$ and $ac=5$, which is
+impossible.  Therefore, besides (9.2e), only
+$(a,b,c)=(1,4,3),(3,4,1)$ are degenerate, and so
+$N_8=\binom{10}2-6=39$.
+\end{proof}
+
+\begin{theorem}[Two-point-block branch]\label{thm:d2}
+If the minimal nontrivial block size is two, then $G$ has an exact
+symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:tail-surgery}, it suffices to consider a
+fixed-point-free exact table $p$.  Partition it into the block profiles
+$P(a,b,c)$ and apply Lemma~\ref{lem:thinning} inside $W=S_2\wr S_s$.
+
+We first verify the required strict budget.  The base group $(S_2)^s$ is an
+$s$-dimensional binary vector space and has subgroup-chain length $s$; the
+quotient is $S_s$.  Projecting a strict chain in the wreath product to the
+quotient and intersecting it with the base group shows that every step is
+strict in at least one factor.  Hence, by Lemma~\ref{lem:chain},
+\[
+                       \ellsub(W)\leq s+(2s-3)=3s-3.
+\]
+On the other hand, $G$ acts transitively on $2s\geq4$ points, so $2s$
+divides $|G|$.  Thus $G$ is neither trivial nor of prime order; a subgroup of
+prime order yields a strict chain $1<H<G$, and $\ellsub(G)\geq2$.  The
+thinned channel family $J$ therefore satisfies
+\[
+                         |J|\leq3s-5.                          \tag{9.2f}
+\]
+By Lemma~\ref{lem:d2-supply}, choose a profile
+$Q=P(a,b,c)\notin J$ for which (9.2) fails.  It is not constant, since the
+two constant profiles occur in (9.2e) and satisfy (9.2).  If a row of $Q$
+were fixed by $G$, its support would be a $G$-invariant subset under the
+transitive action, hence either $\varnothing$ or $\Omega$, a contradiction.
+Thus every row of $Q$ is moved by a nonidentity element of $G$.  Equation
+(9.2a) gives $\Stab(Q)\leq W$, and the retained channels intersect to $G$
+inside $W$.  Lemma~\ref{lem:identity-insertion} now applies: the resulting
+map has fixed set $Q$, exact symmetry group $G$, and every fixed point breaks
+a $G$-symmetry.  This proves the result for all $s\geq2$, without a separate
+finite classification of small degrees.
+\end{proof}
+
+\subsection{Three-point blocks}
+
+When $d=3$, let $(a,b,c)$ record the numbers of full, singleton, and empty
+blocks.  Here $a,b,c\geq0$, $a+b+c=s$, and the boundary case $a=0$ is
+retained.  The profile cardinality is
+\[
+                 |P_3(a,b,c)|=\frac{s!}{a!\,b!\,c!}\,3^b.
+\]
+The total row weight is $k=3a+b$.  The probability that two specified points
+in the same block are both selected is $a/s$.  Of the ordered selected pairs,
+exactly $6a$ arise within a full block, so the corresponding probability for
+specified points in different blocks is
+\[
+ \frac{J_{\rm same}}{|P_3(a,b,c)|}=\frac as,
+ \qquad
+ \frac{J_{\rm diff}}{|P_3(a,b,c)|}
+       =\frac{k(k-1)-6a}{9s(s-1)}.                              \tag{9.3}
+\]
+This double count holds at every boundary value.  Substitution of
+$s=a+b+c$ gives
+\[
+ J_{\rm same}=J_{\rm diff}
+ \quad\Longleftrightarrow\quad
+                 b(b-1)=3a(b+3c).                              \tag{9.3a}
+\]
+When (9.3a) fails, Lemma~\ref{lem:pair-recognition} shows that the two
+point-pair incidence values distinguish pairs in the same block from pairs in
+different blocks; hence
+\[
+                         \Stab(P_3(a,b,c))\leq S_3\wr S_s.      \tag{9.3b}
+\]
+
+\begin{lemma}[Recognizable profile supply for three-point blocks]\label{lem:d3-supply}
+Let $N_s$ be the number of nonnegative triples $(a,b,c)$ that fail (9.3a).
+Then
+\[
+\begin{array}{c|rrrrrrr}
+ s&2&3&4&5&6&7&8\\ \hline
+ N_s&3&7&12&17&25&33&42,
+\end{array}                                                     \tag{9.3c}
+\]
+and $N_s>4s-5$ for $s\geq9$.  More specifically, seven disjoint affine
+strings yield $7s-22$ nondegenerate candidates in the large range.
+\end{lemma}
+
+\begin{proof}
+There are $\binom{s+2}{2}$ profiles.  Fixing $b$ and eliminating $c$ via
+$c=s-a-b$, the degeneracy condition becomes
+\[
+ b(b-1)=3a(3s-3a-2b),                                          \tag{9.3d}
+\]
+This is a nonzero polynomial in $a$ of degree at most two (the coefficient
+of $a^2$ is $-9$).  Thus for every $0\leq b\leq s$, deleting at most two
+integer roots gives
+\[
+ N_s\geq\binom{s+2}{2}-2(s+1)=\frac{(s+1)(s-2)}2.
+\]
+For $s\geq9$, the difference between this lower bound and $4s-5$ is
+$(s-1)(s-8)/2>0$.
+
+For completeness, the seven affine strings are explicit.  For $s\geq9$, set
+\[
+ \mathcal F_j(s)=\{(r,j,s-j-r):1\leq r\leq s-j\},
+                  \qquad j=0,1,\ldots,6.                       \tag{9.3e}
+\]
+Each string has nonempty parameter range and the strings are disjoint because
+their second coordinates differ; together they contain
+$\sum_{j=0}^6(s-j)=7s-21$ triples.  Substitution into (9.3a) shows:
+for $j=0$, only $(s,0,0)$ is deleted; for $j=1$, the left-hand side is zero
+and the right-hand side positive; for $j=2,5$, the left-hand side is not
+divisible by $3$; for $j=3$, the left-hand side is $6$ while the right-hand
+side is at least $9$; for $j=4$, the only possible pair is $(a,c)=(1,0)$,
+forcing $s=5$; and for $j=6$, divisibility of the right-hand side by $9$
+contradicts the left-hand side $30$.  Thus exactly one degenerate triple is
+deleted for $s\geq9$, leaving $7s-22$ candidates.
+
+For the small values, we again avoid truth tables.  If $a=0$, (9.3a)
+requires $b=0$ or $1$; if $b=0$ and $a>0$, it requires $c=0$.  When
+$2\leq s\leq8$ and $a,b>0$, divisibility forces
+$b\equiv0$ or $1\pmod3$, so only $b=1,3,4,6,7$ need be considered:
+$b=1$ is impossible; for $b=3$ the right-hand side is at least $9>6$;
+$b=4$ gives only $(a,c)=(1,0)$; for $b=6$ the right-hand side is not
+divisible by $9$; and $b=7$ gives only $(a,c)=(2,0)$, forcing $s=9$.
+Thus the low-range degenerate profiles are exactly
+\[
+ (0,0,s),\quad(0,1,s-1),\quad(s,0,0),
+ \quad\text{and, only when }s=5,\quad(1,4,0).                      \tag{9.3f}
+\]
+Subtracting three from $\binom{s+2}{2}$ (and four when $s=5$) gives
+(9.3c).
+\end{proof}
+
+\begin{theorem}[Three-point-block branch]\label{thm:d3}
+If the minimal nontrivial block size is three, then $G$ has an exact
+symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:tail-surgery}, it suffices to consider a
+fixed-point-free exact table $p$.  Put $W=S_3\wr S_s$, partition into all
+three-point block profiles, and apply Lemma
+\ref{lem:thinning}.  First verify the budget.  Since $\ellsub(S_3)=2$ and
+subgroup-chain length is subadditive in an extension,
+\[
+ \ellsub(W)\leq\ellsub((S_3)^s)+\ellsub(S_s)
+             \leq 2s+(2s-3)=4s-3.                              \tag{9.3g}
+\]
+The second inequality is the subadditivity supplied by
+Lemma~\ref{lem:chain}.  Transitivity gives $3s\mid|G|$, and $3s$ is composite, so
+a subgroup of prime order gives a strict chain $1<H<G$.  Hence
+$\ellsub(G)\geq2$, and the thinned channel family $J$ satisfies
+\[
+                              |J|\leq4s-5.                     \tag{9.3h}
+\]
+For $s\geq4$, the exact small values or the large-range lower bound in
+Lemma~\ref{lem:d3-supply} strictly exceeds this budget.  For $s=3$, the exact
+value $\ellsub(S_3)=2$ gives $\ellsub(W)\leq6+2=8$, so
+$|J|\leq6<N_3=7$.
+
+It remains to treat $s=2$.  Here $\ellsub(W)\leq4+\ellsub(S_2)=5$, and in
+fact $\ellsub(G)\geq3$.  The block stabilizer $G_B$ acts on the three-point
+block $B$, so it contains a subgroup $C_3$ of order three, and $G_B<G$.  If
+$G_B=C_3$, then $|G|=6=|\Omega|$, so the action is regular; the orbit of an
+order-two subgroup would then be a nontrivial block of size two, contradicting
+minimality.  Thus $C_3<G_B<G$, and the chain
+$1<C_3<G_B<G$ proves the lower bound.  Consequently $|J|\leq2<N_2=3$.
+
+In every case, choose a profile $Q\notin J$ that fails (9.3a).  The two
+constant profiles are excluded by (9.3f) and (9.3a).  More generally, if a
+row of $Q$ were fixed by $G$, its support would be a nontrivial invariant
+subset under a transitive action, which is impossible.  Thus every row is
+moved by a nonidentity element of $G$.  Equation~(9.3b) gives
+$\Stab(Q)\leq W$, while the retained channels intersect to $G$ in $W$.
+Lemma~\ref{lem:identity-insertion} completes the proof.
+\end{proof}
+
+\subsection{Blocks of size at least four: profile families and finite frontiers}
+
+For $d\geq4$, a profile is specified by its rank distribution
+\[
+ m=(m_0,\ldots,m_d),\qquad \sum_{r=0}^d m_r=s
+\]
+and its orbit has cardinality
+\[
+ |P(m)|=\frac{s!}{\prod_r m_r!}
+          \prod_{r=0}^d\binom dr^{m_r}.                       \tag{9.4}
+\]
+Define
+\[
+ M_1=\sum_r m_rr,\qquad M_2=\sum_r m_rr(r-1),\qquad
+ D=M_1^2-M_1-M_2.
+\]
+\begin{lemma}[Moment criterion]\label{lem:moment}
+The quantity $M_2$ counts ordered selected pairs in one block and $D$ counts
+ordered selected pairs in distinct blocks.  Double counting gives
+\[
+ I_{\rm same}=\frac{|P(m)|M_2}{sd(d-1)},\qquad
+ I_{\rm diff}=\frac{|P(m)|D}{s(s-1)d^2}.                     \tag{9.5}
+\]
+Consequently,
+\[
+ \mathcal N_{d,s}(m):\quad
+ M_2s(s-1)d^2\neq Dsd(d-1)                                  \tag{9.6}
+\]
+is equivalent to $I_{\rm same}\ne I_{\rm diff}$.  Thus $P(m)$ itself
+recovers the binary relation ``belong to the same block,'' and in particular
+$\Stab(P(m))\leq W$.  A profile satisfying $\mathcal N_{d,s}$ is called
+\emph{nondegenerate}.
+\end{lemma}
+
+\begin{proof}
+Double-count pairs $(x,(p,q))$ with $x\in P(m)$, $p\ne q$, and
+$x(p)=x(q)=1$.  Each row contributes $M_2$ same-block pairs and $D$
+different-block pairs.  Since $W$ is transitive on the respective sets of
+$sd(d-1)$ and $s(s-1)d^2$ ordered pairs, this proves (9.5).  Cross
+multiplication gives (9.6), and Lemma~\ref{lem:pair-recognition} gives the
+stabilizer conclusion.
+\end{proof}
+
+\paragraph{Definition of the profile family.}
+Let $e\in\{0,d\}$ be an endpoint marker.  For an internal rank $1\leq p<d$
+and a scale $1\leq b\leq s-1$, set
+\[
+ m^{e;p,b}_e=s-b,\qquad m^{e;p,b}_p=b,                        \tag{9.7}
+\]
+All remaining components are zero.  For $1\leq p<q<d$ and
+$1\leq b\leq\lfloor(s-1)/2\rfloor$, set
+\[
+ m^{e;p,q,b}_e=s-2b,\qquad m^{e;p,q,b}_p=m^{e;p,q,b}_q=b.     \tag{9.8}
+\]
+The endpoint marker, internal support, and positive scale are all recoverable
+from the distribution vector.  Hence all of these vectors are distinct, and
+the tagged family
+has exact size
+\[
+ T(d,s)=2\left((d-1)(s-1)+\binom{d-1}{2}
+          \left\lfloor\frac{s-1}{2}\right\rfloor\right).   \tag{9.9}
+\]
+In (9.7)--(9.8), the endpoint multiplicity is strictly positive.  Hence each
+profile is nonempty and every row contains both $0$ and $1$; transitivity
+then shows that every row, rather than merely some row, is moved by a group
+element.
+
+\begin{lemma}[Large ranges and explicit bad scales]\label{lem:large-range}
+For fixed endpoint marker and internal support, at most one permitted scale
+fails (9.6).  The bad scales for one-rank support satisfy
+\[
+\begin{array}{ll}
+e=0:&(p-1)(s-1)d=(b-1)p(d-1),\\
+e=d:&(d-p-1)(s-1)d=(b-1)(d-p)(d-1),
+\end{array}                                                    \tag{9.10}
+\]
+The bad scale of the double-rank support satisfies
+\[
+\begin{array}{ll}
+e=0:&d(s-1)\{p(p-1)+q(q-1)\}+(d-1)(p^2+q^2)
+       =b(d-1)(p+q)^2,\\
+e=d:&d(s-1)\{(d-p)(d-p-1)+(d-q)(d-q-1)\}\\
+&\hspace{20mm}+(d-1)\{(d-p)^2+(d-q)^2\}
+       =b(d-1)(2d-p-q)^2.
+\end{array}                                                    \tag{9.11}
+\]
+After deleting these bad scales, the nondegenerate tagged family has cardinality
+strictly greater than $2ds-3$ throughout
+\[
+ (d=4,s\geq19),\quad(d=5,s\geq9),\quad
+ (d\in\{6,7\},s\geq7),\quad(d\geq8,s\geq5).
+\]
+The sole failure of the rough lower bound, $(d,s)=(4,20)$, is closed by the
+two explicit equations for support $\{1,2\}$.
+\end{lemma}
+
+\begin{proof}
+Substitute the values of $M_1,M_2$ from (9.7) or (9.8) into the equality in
+(9.6), cancel the positive factor $bsd$, and rearrange to obtain
+(9.10)--(9.11).  The coefficients of $b$ on the right-hand sides are,
+respectively,
+$p(d-1)$,$(d-p)(d-1)$,$(d-1)(p+q)^2$ and
+$(d-1)(2d-p-q)^2$.  They are all positive for
+$d\geq4$ and $1\leq p<q<d$; hence a fixed endpoint and support set cannot
+have two bad scales.
+Therefore, the nondegenerate tagged family has at least
+\[
+ L(d,s)=2\left((d-1)(s-2)+\binom{d-1}{2}
+       \left(\left\lfloor\frac{s-1}{2}\right\rfloor-1\right)\right) . \tag{9.12}
+\]
+Expanding the quadratic expression separately according to the parity of $s$
+gives
+\[
+ 2ds-3<L(d,s)                                                   \tag{9.13}
+\]
+for
+\[
+ (d=4,s\geq19),\quad(d=5,s\geq9),\quad
+ (d\in\{6,7\},s\geq7),\quad(d\geq8,s\geq5)                 \tag{9.14}
+\]
+except at the isolated parameter pair $(d,s)=(4,20)$.  At that pair, the
+rough lower bound is only
+$L(4,20)=156<157$, so (9.13) is insufficient.  Using support
+$\{1,2\}$ and substituting $1\leq b\leq9$ in (9.11), the two endpoints
+respectively require $167=27b$ and $647=75b$, neither of which has an
+integer solution.
+Thus the good family has at least two more members than the rough
+lower bound, and still
+$2ds-3=157<|\mathcal T^{\rm good}_{4,20}|$.
+This closes the large-range estimate, including the isolated grid, rather
+than treating ``delete at most one'' as an unchecked asymptotic assertion.
+\end{proof}
+
+\begin{lemma}[Finite-frontier libraries and charging]\label{lem:frontier}
+Outside the large ranges of Lemma~\ref{lem:large-range}, every
+$d\geq4$, $s\geq2$ admits an explicit profile library.  If $N$ is a certified
+lower bound for its size,
+$B$ the number of retained recovery channels, and $C$ the size of the
+charging library for degenerate moment profiles, then $N>B+C$.  The charging
+map is injective; hence one profile is both unused and nondegenerate.
+\end{lemma}
+
+\begin{proof}
+\leavevmode
+\paragraph{Certificate on the finite frontier.}
+Let $B$ denote the number of retained recovery channels.  In general
+$B\leq2ds-3$.  Here are the two sharper two-block budgets, including the
+steps suppressed by that numerical summary.  A minimum recovering family of
+$B$ channels gives a strict suffix of length $B$ in the subgroup lattice of
+$W$ starting at $G$.  If $K$ is the setwise stabilizer in $G$ of one minimal
+block, transitivity and nontriviality of the block give
+\[
+                       1<K<G.                                  \tag{9.14a}
+\]
+(A nonidentity element of $K$ sends two points of the block to one another,
+whereas an element of $G\setminus K$ sends a point of that block outside it.)
+Thus these two genuine bottom steps prepend to the suffix, and
+\[
+             B+2\leq \ell_{\rm sub}(W).                         \tag{9.14b}
+\]
+For $(s,d)=(2,4)$, let $\pi:W\to S_2$ be the action on the two blocks.
+Every strict step in a subgroup chain changes either its image under $\pi$ or
+its intersection with $\ker\pi$ (if neither changed, lifting an element with
+the same image proves the two subgroups equal).  Hence
+\[
+ \ell_{\rm sub}(W)\leq\ell_{\rm sub}(\ker\pi)+\ell_{\rm sub}(S_2).
+\]
+Restriction to the two blocks embeds $\ker\pi$ in $S_4\times S_4$.  A strict
+subgroup step at least doubles order, so $2^5>24=|S_4|$ gives
+$\ell_{\rm sub}(S_4)\leq4$; similarly $\ell_{\rm sub}(S_2)\leq1$.
+The product-chain bound therefore gives
+\[
+ \ell_{\rm sub}(W)\leq4+4+1=9,\qquad B\leq9-2=7.                \tag{9.14c}
+\]
+For $(s,d)=(2,5)$ the published symmetric-chain estimate used in
+Lemma~\ref{lem:chain} gives $\ell_{\rm sub}(W)\leq2ds-3=17$;
+(9.14b), not a divisibility shortcut, gives the required $B\leq15$.
+In the table, $N$ is a certified lower bound for the cardinality of the
+explicit rank-multiset library and $C$ is the size of a profile library to which degenerate moment
+profiles are injected.  The case $C=0$ means that every library member has
+been proved structurally nondegenerate.  The final column gives a strict
+pigeonhole inequality, ensuring a profile that is both unused by the channels
+and nondegenerate.  Interval rows use their worst endpoint.  Repeated ranks
+are allowed, so no multiset is silently counted as a set.  The terminology is
+as follows: a ``$k$-rank library'' consists of multisets of at most $k$
+nondecreasing internal ranks; ``strict rank'' requires those ranks to be
+pairwise distinct; ``repeat rank'' permits equality; ``endpoint augmented''
+adds an anchor of rank $0$ or $d$; and a ``$k$-free-rank endpoint library''
+has a fixed-rank anchor together with $k$ nondecreasing free ranks, with all
+remaining blocks of rank zero.  We now give the actual sets (the names in the
+third column are only cross-references).  For a sorted rank multiset
+$R=[r_1,\ldots,r_s]$, put
+\[
+ m_R(j)=|\{i:r_i=j\}|,\quad
+ A(R)=\sum_i r_i(r_i-1),\quad P(R)=\sum_{i<j}r_ir_j.                 \tag{9.15}
+\]
+Thus $R$ is bad precisely when
+\[
+                    (s-1)dA(R)=2(d-1)P(R).                       \tag{9.16}
+\]
+Every set in the table is a set of such multiplicity functions $m_R$; hence
+coincident ranks are counted with multiplicity.  We use
+\[
+ \mathcal W_k(d)=\{(a_1,\ldots,a_k):0\leq a_1\leq\cdots\leq a_k\leq d\},
+ \qquad |\mathcal W_k(d)|=\binom{d+k}{k}.                          \tag{9.17}
+\]
+The two-block banks at $d=4,5$ are, literally,
+\[
+ \mathcal S_d=\{[p,q]:0\leq p\leq q\leq d,
+  2\leq p+q\leq2d-2,\ d[p(p-1)+q(q-1)]\ne2(d-1)pq\}.             \tag{9.18}
+\]
+For $6\leq d\leq8$ the bank is the disjointly indexed union
+\[
+\begin{aligned}
+ &\{[0,q]:2\leq q\leq d-1\}\sqcup\{[p,d]:1\leq p\leq d-2\}\\
+ &\qquad\sqcup\{[i+1,2i+3+j]:0\leq i<\lfloor(d-1)/2\rfloor,
+                         \ 0\leq j<d-(2i+3)\}
+\end{aligned}
+\]
+\[
+ \sqcup\{[i+1,i+2]:0\leq i<d-2\}
+ \sqcup\{[i+1,i+1]:0\leq i<d-1\}
+ \sqcup\bigl(\{[2,4]\}\text{ if }d=6\bigr).                    \tag{9.19}
+\]
+At $d=9$ it is $\{[p,q]:1\leq p\leq q\leq8\}$, and for $d\geq10$
+it is the disjoint union of all diagonals $[p,p]$, $1\leq p<d$, with
+\[
+ \begin{split}
+ &\{[i+1,2i+3+j]:0\leq i<k,\ 0\leq j<d-2i-3\},\\
+ &\{[i+1,i+2]:0\leq i<d-2\},\qquad
+   \{[i+2,i+4]:0\leq i<d-5\},\quad k=\lfloor(d-1)/2\rfloor .
+ \end{split}                                                       \tag{9.20}
+\]
+The last union has
+$N(d)=k(d-k-2)+3d-8$ members.  These formulae, rather than the former
+library nicknames, determine every two-block input.
+For three blocks, the exceptional degree-five set is
+\[
+ \begin{split}
+ \mathcal E_5={}&\{[p,1,r+1]:0\leq p\leq1,\ 0\leq r<5\}\\
+ &\sqcup\{[p,4,r+4]:0\leq p<5,\ 0\leq r<2\}
+ \sqcup\{[p,2,r+2]:0\leq p<2,\ 0\leq r<4\}.
+ \end{split}                                                       \tag{9.21}
+\]
+The ``good repeats'' are the members of
+\[
+ \mathcal R_d=\{[a,a,a]:1\leq a<d\}\cup
+ \{[a,a,b],[a,b,b]:1\leq a<b<d\}                               \tag{9.22}
+\]
+which do not satisfy (9.16).  The diagonal is never bad, and charging a bad
+left repeat to $a$ and a bad right repeat to $b$ is injective.  Consequently
+$|\mathcal R_d^{\rm good}|\geq(d-1)^2-2(d-1)=(d-1)(d-3)$.
+
+\begin{center}
+\scriptsize
+\hfuzz=35pt
+\resizebox{0.90\linewidth}{!}{%
+\begin{tabular}{c c >{\raggedright\arraybackslash}p{3.5cm} r r >{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+$s$ & $d$ & explicit library & certified $N$ & $C$ & budget certificate\\
+\midrule
+2&4&$\mathcal S_4$ in (9.18)&11&0&$11>7$\\
+2&5&$\mathcal S_5$ in (9.18)&17&0&$17>15$\\
+2&6,7,8&the union (9.19)&$22,27,34$&0&$N>4d-3$\\
+2&9&$\{[p,q]:1\leq p\leq q\leq8\}$&36&0&$36>33$\\
+2&$d\geq10$&the union (9.20)&$k(d-k-2)+3d-8$&0&$N>4d-3$\\
+\addlinespace
+3&4&$0\leq p\leq q\leq r\leq4$, $0<q<4$&25&0&$25>21$\\
+3&5&three rectangles in (9.21)&28&0&$28>27$\\
+3&6&good repeats $\sqcup\{1\leq p<q<r<6\}$&$25+10$&0&$35>33$\\
+3&7&same, with repeat lower bound&$24+20$&0&$44>39$\\
+3&8&same, with repeat lower bound&$35+35$&0&$70>45$\\
+3&9&good repeats $\sqcup\{[1,2,3],[1,2,4],[1,3,4],[2,3,4]\}$&$48+4$&0&$52>51$\\
+3&$d\geq10$&good repeats in (9.22)&$\geq(d-1)(d-3)$&0&$>6d-3$\\
+\addlinespace
+4&4,5&$\{[1,a,b,c]:(a,b,c)\in\mathcal W_3(d)\}$&$35,56$&5&$N>(8d-3)+5$\\
+4&6&$\{[p,q,r,t]:1\leq p\leq q\leq r\leq t<6\}$&70&0&$70>45$\\
+4&$d\geq7$&$1\leq p\leq q\leq r\leq4$, $r\leq t<d$&$20d-65$&20&$N>(8d-3)+20$\\
+5&4&$\{[1,a,b,c,e]:(a,b,c,e)\in\mathcal W_4(4)\}$&70&1&$70>37+1$\\
+5&5,6,7&$\{[1,a,b,c,e]:(a,b,c,e)\in\mathcal W_4(d)\}$&$126,210,330$&$56,84,120$&$N>(10d-3)+C$\\
+6&4,5,6,7&$\{[1,a_1,\ldots,a_5]:a\in\mathcal W_5(d)\}$&$126,252,462,792$&$70,126,210,330$&$N>(12d-3)+C$\\
+7&4,5,6,7&$\{[1,1,a_1,\ldots,a_5]:a\in\mathcal W_5(d)\}$&$126,252,462,792$&$70,126,210,330$&$N>(14d-3)+C$\\
+8&4,5&$\{[1,1,a_1,\ldots,a_6]:a\in\mathcal W_6(d)\}$&$210,462$&$126,252$&$N>(16d-3)+C$\\
+$9\leq s\leq18$&4&$[0^{s-9},1,a_1,\ldots,a_8]$, $a\in\mathcal W_8(4)$&495&330&$495>141+330$\\
+\bottomrule
+\end{tabular}
+}%
+
+\medskip
+\hfill Table 9.15
+\end{center}
+
+Table~(9.15), (9.14), and the separate certificate for $(4,20)$ cover all
+$s\geq2$, $d\geq4$; a few boundary cells are covered both by a large family
+and by a finite library.  We now complete the structural proof of the
+degenerate-profile charging argument.  The single argument below is used
+\emph{only} for the endpoint rows $s=5,6,7,8$ and $9\leq s\leq18$.
+There $t\in\{1,2\}$ blocks carry rank-one anchors, and the free ranks
+satisfy
+\[
+                 0\leq a_1\leq\cdots\leq a_k\leq d,
+                 \qquad k\leq s-t;
+\]
+the remaining blocks, if any, have rank zero.  Each of these endpoint rows
+satisfies $(s-1)d>2t(d-1)$.  Fix a prefix $a_1,\ldots,a_{k-1}$.  If two final
+ranks $e_1<e_2$ both satisfy the degeneracy equation, then subtracting the two
+equations and dividing by $e_2-e_1>0$ gives
+\[
+ (s-1)d(e_1+e_2-1)
+   =2(d-1)\left(t+\sum_{i<k}a_i\right).                         \tag{9.15a}
+\]
+If $e_1>0$, then the left-hand side is at least $2(s-1)de_1$, while
+nondecreasing ranks give the upper bound
+$2(d-1)(t+(s-t-1)e_1)$. Half of the difference between the two is
+\[
+ e_1(td+s-t-1)-t(d-1)\geq s-1>0,
+\]
+which gives a contradiction.  If $e_1=0$, then all preceding ranks are zero.
+For $e_2=1$, (9.15a) has zero left-hand side and positive right-hand side;
+for $e_2\geq2$, the left-hand side is at least
+$(s-1)d>2t(d-1)$, again a contradiction.  Thus each bad profile is uniquely
+determined by its prefix, and the bad terms inject into the prefix library.
+This covers the single-anchor families for $s=5,6$, the double-anchor
+families for $s=7,8$, and the one-anchor/eight-free-rank family for
+$9\leq s\leq18$.  Stars and bars gives their displayed charge sizes:
+$\binom{d+k-1}{k-1}$ after deleting the final free rank.  It does not cover
+any earlier row of the table.
+
+Those earlier rows are proved separately as follows.  For two ranks put
+\[
+ F_d(p,q)=d\{p(p-1)+q(q-1)\}-2(d-1)pq
+          =d(q-p)^2+2pq-d(p+q).                                 \tag{9.23}
+\]
+Thus $[p,q]$ is bad exactly when $F_d(p,q)=0$.  The summands of (9.19)--(9.20)
+now have literal sign certificates:
+\[
+\begin{array}{c|c}
+{[p,p]}&F_d=2p(p-d)<0\\
+{[p,p+1]}&F_d=2p(p+1-d)<0\\
+{[p,2p+1]}&F_d=p\{dp-d+4p+2\}>0\\
+{[p,p+2]}&F_d=2\{p^2+(2-d)p+d\}.
+\end{array}                                                     \tag{9.24}
+\]
+Moreover $F_d(p,q+1)-F_d(p,q)=2d(q-p)+2p>0$.  Hence every far term
+$q\geq2p+1$ is positive.  In the gap-two line of (9.20),
+$2\leq p\leq d-4$ and $d\geq10$; the convex quadratic in (9.24) is negative
+at both endpoints (in each case $8-d$), hence throughout that interval.
+The endpoint terms give $F_d(0,q)=dq(q-1)>0$; complementing both ranks gives
+the same proof for $[p,d]$.  Finally the extra $[2,4]$ at $d=6$ has value
+$4$.  This proves every (9.19)--(9.20) $C=0$ assertion by substitution, not
+by a library name.  The counts are also transparent: (9.19) has respectively
+\[
+ 2(d-2)+\sum_{p=1}^{\lfloor(d-1)/2\rfloor}(d-2p-1)+(d-2)+(d-1)
+   +{\bf1}_{d=6}=22,27,34,
+\]
+and (9.20) has $k(d-k-2)+(d-2)+(d-5)+(d-1)=k(d-k-2)+3d-8$.
+
+For the two tiny banks (9.18), evaluating (9.23) by the lower rank gives
+\[
+\resizebox{\linewidth}{!}{$\begin{array}{c|rrrrr}
+d=4&p=0:8,24,48&p=1:-6,-4,6,24&p=2:-8,-4,8&p=3:-6\\
+d=5&p=0:10,30,60,100&p=1:-8,-6,6,28,60&
+ p=2:-12,-8,6,30&p=3:-12,-6,10&p=4:-8
+\end{array}$}                                                   \tag{9.25}
+\]
+(the entries run through the permitted $q$ in increasing order).  There are
+$11$ and $17$ displayed nonzero entries, proving both cardinalities and
+nondegeneracy.  For $d=9$, the eight triangular rows $p=1,\ldots,8$ are
+\[
+\begin{split}
+&(-16,-14,6,44,100,174,266,376),\quad
+(-28,-24,-2,38,96,172,266),\\
+&(-36,-30,-6,36,96,174),\ (-40,-32,-6,38,100),\\
+&(-40,-30,-2,44),\ (-36,-24,6),\ (-28,-14),\ (-16),
+\end{split}                                                     \tag{9.26}
+\]
+so all $36$ pairs are nondegenerate.  Equations (9.25)--(9.26) are readable
+arithmetic certificates rather than an appeal to kernel reduction.
+
+For three ranks, badness says $dA=(d-1)P$.  Since $\gcd(d,d-1)=1$, write
+$P=dk$ and $A=(d-1)k$; with $T=p+q+r$ and
+$T(T-1)=A+2P$ this gives the necessary condition
+\[
+                    T(T-1)=(3d-1)k.                             \tag{9.27}
+\]
+For $d=4$, the bank has $2\leq T\leq10$, while $11\mid T(T-1)$ would force
+$T\equiv0,1\pmod {11}$, so all its members are good; its cardinality is
+$\sum_{q=1}^3(q+1)(5-q)=8+9+8=25$.  For strict triples
+at $d=6,8$, the moduli $17,23$ are prime and the possible totals lie strictly
+between $1$ and the modulus.  At $d=7$, the only residues in the possible
+range with $20\mid T(T-1)$ are $T=5,16$, whereas a strict interior triple has
+$6\leq T\leq15$.  The four $d=9$ supplements have totals $6,7,8,9$, none of
+which makes $26\mid T(T-1)$.  This also proves all $25$ repeated-rank members
+at $d=6$ good (their totals are $3,\ldots,15$).
+
+The $d=5$ rectangles require more than (9.27), since totals $7,8$ survive it.
+Direct substitution into the left minus right side of $5A=4P$ gives, in the
+order displayed in (9.21),
+\[
+\resizebox{\linewidth}{!}{$\begin{array}{c|rrrrr}
+{[p,1,r+1]}&p=0:-4,2,18,44,80&p=1:-12,-10,2,24,56\\
+\hline
+{[p,4,r+4]}&p=0:56,80&p=1:24,44&p=2:2,18&p=3:-10,2&p=4:-12,-4\\
+\hline
+{[p,2,r+2]}&p=0:4,16,38,70&p=1:-12,-4,14,42.
+\end{array}$}                                                   \tag{9.28}
+\]
+All twenty-eight entries are nonzero, including the two total ranges missed
+by the divisibility argument.  This is the promised structural exclusion of
+all three rectangles.
+
+For completeness, the repeated-rank charge in (9.22) is genuinely injective.
+If both $[a,a,b]$ and $[a,a,c]$ are bad, subtraction factors as
+\[
+ (c-b)\{d(b+c-1)-2a(d-1)\}=0.
+\]
+For distinct $b,c>a$ the brace is positive because
+$b+c-1\geq2a+2$.  Thus a fixed $a$ has at most one bad upper partner.
+Similarly two bad terms $[a,b,b]$ and $[c,b,b]$ give
+\[
+ (c-a)\{d(a+c-1)-2b(d-1)\}=0;
+\]
+for distinct $a,c<b<d$, $a+c-1\leq2b-4$ makes the brace negative.  Thus a
+fixed $b$ has at most one bad lower partner, proving the two injections and
+the bound in (9.22).
+
+For $s=4,d=6$, write $S=\sum r_i$, $Q=\sum r_i^2$.  Badness gives
+$23Q=S(5S+18)$.  Since $4\leq S\leq20$, primality of $23$ first gives
+$23\mid5S+18$, hence $S\equiv1\pmod {23}$, a contradiction.  For
+$s=4,d\geq7$, fix $1\leq p\leq q\leq r\leq4$ and suppose $r\leq t_1<t_2$
+are both bad.  Subtracting their two equations and cancelling $t_2-t_1$ gives
+\[
+             3d(t_1+t_2-1)=2(d-1)(p+q+r).                       \tag{9.29}
+\]
+But $p+q+r\leq3r\leq3t_1$, so the right side is strictly less than
+$6dt_1$, while $t_2\geq t_1+1$ makes the left side at least $6dt_1$.
+This contradiction handles the two possible roots of the quadratic and
+proves at most one allowed last rank per one of the $\binom{4+3-1}{3}=20$
+prefixes.
+
+It remains to make the three smallest bad lists reproducible.  For
+$R=[1,a,b,c]$, (9.16) is the explicit quadratic
+\[
+ 3d\{a(a-1)+b(b-1)+c(c-1)\}
+ =2(d-1)\{a+b+c+ab+ac+bc\}.                                   \tag{9.29a}
+\]
+Substitute each $0\leq a\leq b\leq c\leq d$ in this quadratic.
+The complete root table (an entry $b:c$ lists all roots and ``--'' means none)
+is
+\[
+\begin{array}{c|l|l}
+a&d=4&d=5\\\hline
+0&0:0,1:{-},2:2,3:{-},4:{-}&0:0,1:{-},2:{-},3:{-},4:{-},5:{-}\\
+1&1:3,2:{-},3:{-},4:{-}&1:{-},2:{-},3:{-},4:{-},5:{-}\\
+2&2:{-},3:{-},4:{-}&2:{-},3:{-},4:{-},5:{-}\\
+3&3:3,4:{-}&3:{-},4:{-},5:{-}\\
+4&4:{-}&4:{-},5:{-}\\
+5& &5:{-}
+\end{array}                                                     \tag{9.30}
+\]
+Thus the bad triples are exactly $(0,0,0),(0,2,2),(1,1,3),(3,3,3)$ at
+$d=4$ and $(0,0,0)$ at $d=5$, giving the common five-label charge.
+For $s=5,d=4$, put $S=1+a+b+c+e$ and $Q=1+a^2+b^2+c^2+e^2$.
+Equation (9.16) becomes $19Q=S(3S+16)$.  Here $1\leq S\leq17$; modulo $19$
+its right side vanishes only for $S\equiv0,1$, hence $S=1$ and
+$a=b=c=e=0$.  This proves $C=1$.  All remaining cardinalities follow from
+(9.17), the twenty prefixes above, and the displayed sums.  Thus every
+finite-frontier assertion now has a paper-checkable algebraic or combinatorial
+certificate; the Lean correspondence below is verification, not a replacement
+for these arguments.
+
+For reproducibility, from the repository root run
+\begin{verbatim}
+lake build PermGroupBoolean.SymmetryBreakingFixedPoint.\
+  DanusTransitive.AxiomCheck
+\end{verbatim}
+\begingroup\small\sloppy
+The exact definition/theorem correspondence is: (9.18),
+\path{DGe4S2D4StructureBank/card_DGe4S2D4StructureBank} and the analogous $D5$
+names; (9.19),
+\path{DGe4EndpointAugmentedLowIndex/card_DGe4EndpointAugmentedLowIndex_d6,d7,d8};
+(9.20), \path{DGe4TwoInteriorMultisetBankIndex},
+\path{card_DGe4TwoInteriorMultisetBankIndex} and
+\path{four_mul_d_sub_three_lt_multisetBank_card}; (9.21),
+\path{DGe4EndpointBankFive/card_DGe4EndpointBankFive}; (9.22),
+\path{DGe4RepeatedRankGood/card_DGe4RepeatedRankGood_ge}; the four-rank rows,
+\path{DGe4EndpointTripleIndex}, \path{DGe4FourMultisetSixIndex}, and
+\path{DGe4FourMultisetIndex}; and the remaining endpoint rows,
+\path{DGe4EndpointQuadIndex}, \path{DGe4EndpointQuintIndex},
+\path{DGe4EndpointSextIndex}, and \path{DGe4EndpointOctIndex}.  In each source file the
+theorems named \path{*_injective}, \path{*_nonempty}, \path{*_every_row_moved},
+\path{*_stabilizer_le}, and \path{exists_good_*_not_mem} respectively verify distinct
+profiles, realization, motion, nondegenerate recognition, and $N>B+C$.
+\par\endgroup
+
+The formal summary entry is recorded in Appendix~\ref{app:lean-map}; project
+module names are not used as mathematical arguments.
+\end{proof}
+
+\begin{theorem}[Large-block branch]\label{thm:dge4}
+If the minimal nontrivial block size is at least four, then $G$ has an exact
+symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:tail-surgery} and thin the recovery channels to
+the preceding $B$ channels.  If the parameters satisfy (9.14), then (9.13)
+(including its isolated supplementary case) selects an omitted nondegenerate
+profile from the displayed families.  Otherwise, the inequality $N>B+C$ in
+Table~(9.15) selects an omitted profile outside the charge set.  In either
+case the profile is nonempty, every row is moved, and (9.6) gives
+$\Stab(P(m))\leq W$.  Lemma~\ref{lem:identity-insertion} inserts the identity
+on this fibre, preserving exact symmetry and producing fixed points.
+\end{proof}
+
+\begin{theorem}[Imprimitive branch]\label{thm:imprimitive}
+Every nontrivial transitive imprimitive Boolean-representable group has an
+exact symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+The size of a minimal nontrivial block satisfies $d\geq2$.  Apply
+Theorems~\ref{thm:d2}, \ref{thm:d3}, and \ref{thm:dge4} in the respective
+cases $d=2$, $d=3$, and $d\geq4$.
+\end{proof}
+
+\section{Intransitive actions: orbit profiles and strict budgeting}\label{sec:intransitive}
+
+Let the point-orbit decomposition of $G$ be
+\[
+             \Omega=\Delta_1\sqcup\cdots\sqcup\Delta_a,
+             \qquad d_i=|\Delta_i|.
+\]
+For $x$, its orbit profile is
+\[
+              \pi(x)=(|\supp(x)\cap\Delta_i|)_i.
+\]
+The Young subgroup $Y=\prod_i\Sym(\Delta_i)$ preserves these profiles.  Put
+\[
+ E=\sum_i(d_i-1),\qquad
+ r=|\{i:d_i\geq 2\}|.
+\]
+By Lemma~\ref{lem:chain}, recovering $G$ inside $Y$ requires at most
+\[
+               B=\sum_{i:d_i\geq 2}(2d_i-3)=2E-r<2E.          \tag{10.1}
+\]
+Nontriviality guarantees $r\geq1$.
+
+The channels must be chosen on $C=\Bn\setminus F_G$.  Indeed, orbit
+transitivity gives
+\[
+ F_G=\{\mathbf1_{\bigcup_{i\in S}\Delta_i}:S\subseteq\{1,\ldots,a\}\};
+                                                                    \tag{10.2}
+\]
+Thus $F_G$ consists exactly of the boundary profiles, whose component ranks
+are all $0$ or $d_i$, and $Y$ fixes $F_G$ pointwise.  The remaining internal
+profiles form a $Y$-invariant partition of $C$.  If $p$ is $G$-equivariant,
+then $p(F_G)\subseteq F_G$; hence every $\sigma\in Y$ automatically satisfies
+the equivariance equation for $p$ on $F_G$.  For an internal profile
+$P_\alpha$, define
+\[
+ H_\alpha=\{\sigma\in Y:p(x^\sigma)=p(x)^\sigma
+                  \ \text{for every }x\in P_\alpha\},
+\]
+Then
+\[
+                         \bigcap_\alpha H_\alpha=\Sym(p)\cap Y=G. \tag{10.3}
+\]
+This also shows that boundary profiles provide no hidden recovery channels
+for $G$ and cannot be counted against the budget.
+
+\begin{lemma}[$2E$ sections are moved row by row]\label{lem:2E}
+There are at least $2E$ distinct internal orbit profiles, and every row in
+each of them is moved by a nonidentity element of $G$.
+\end{lemma}
+
+\begin{proof}
+For each $d_i\geq2$, choose $1\leq k\leq d_i-1$ and
+$\varepsilon\in\{0,1\}$.  Give component $i$ rank $k$ and every other
+component rank $0$ when $\varepsilon=0$, or rank $d_j$ when
+$\varepsilon=1$.  The sole internal component recovers $(i,k)$, while the
+boundary components distinguish $\varepsilon$.  These profiles are
+therefore distinct, and their number is
+\[
+                   \sum_{i:d_i\geq 2}2(d_i-1)=2E.
+\]
+The support of every such row on $\Delta_i$ is a nonempty proper subset.  If
+it were fixed by every element of $G$, it would be invariant under the
+transitive action of $G$ on $\Delta_i$, a contradiction.  Thus every row in
+these profiles is moved.
+\end{proof}
+
+To recover the orbit decomposition from a new symmetry, take the cumulative
+anchors
+\[
+             u_j=\mathbf1_{\Delta_1\cup\cdots\cup\Delta_j}
+             \qquad(1\leq j<a).
+\]
+These anchors belong to $F_G$.  If $\sigma$ fixes every $u_j$, then it
+preserves every initial union $\Delta_1\cup\cdots\cup\Delta_j$.  Taking
+successive differences and the complement of the last union shows that it
+preserves each $\Delta_i$, and hence
+\[
+ \bigcap_{j=1}^{a-1}\Stab_{\Sym(\Omega)}(u_j)\leq Y.             \tag{10.4}
+\]
+Equation~(10.4) is only a statement about the anchor stabilizer.  To force a
+new symmetry of the function to fix the anchors, (7.3)--(7.4) places them in
+the forward orbit of $\zero$.
+
+\begin{theorem}[Intransitive branch]\label{thm:intransitive}
+Every nontrivial intransitive Boolean-representable group has an exact
+symmetry-breaking fixed-point realization.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:tail-surgery}, it suffices to consider a
+fixed-point-free exact table.  Partition the internal profiles into channels.
+By (10.3) and Lemma~\ref{lem:thinning}, choose at most $B$ recovery channels
+inside $Y$ whose stabilizers intersect in $G$.  Equation~(10.1) gives
+$B<2E$, while Lemma~\ref{lem:2E} gives $2E$ distinct internal profiles moved
+rowwise.  Hence an unselected profile $Q$ exists.
+
+Apply Lemma~\ref{lem:anchored-identity-insertion} with
+$A=Y$ and $R=\{u_1,\ldots,u_{a-1}\}$.  Lemma~\ref{lem:2E} verifies
+condition~(1), the selected recovery channels verify condition~(2), and
+(10.4) verifies condition~(3).  The resulting map uses the covering chain
+(7.3) on $F_G$, placing every $u_j$ in that chain; it is the identity on
+$Q$ and agrees with $p$ on the remaining outer rows.  Hence a new symmetry
+fixes the cumulative anchors successively through the iterates of $\zero$,
+first entering $Y$ and then entering $G$ through the retained channels.  Its
+fixed-point set is exactly $Q$, whose rows are all moved by nonidentity
+elements of $G$; the map therefore has the required type.
+\end{proof}
+
+\begin{corollary}[The two residual profile calculations]\label{cor:residuals}
+The two residual point-orbit shapes from the earlier profile analysis also
+strictly exceed the channel budget:
+\begin{enumerate}
+\item one moving orbit of size $d\geq6$ and $t\geq1$ fixed points gives
+$|P_{\rm mov}|=(d-1)2^t>2d-3$;
+\item one moving orbit of size $d\geq10$ and one two-point orbit gives
+$|P_{\rm mov}|=3d-1>2d-2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the first case choose an interior rank on the moving orbit and arbitrary
+bits on the $t$ singleton orbits. Thus
+$|P_{\rm mov}|=(d-1)2^t\geq2d-2$, while the sole nonsingleton orbit contributes
+$2d-3$ to the chain budget. In the second case the two-point orbit may have
+rank $0$, $1$, or $2$. The $d-1$ interior ranks of the large orbit therefore
+give three profiles each; adding the two profiles with a boundary rank on the
+large orbit and rank one on the two-point orbit gives
+$3(d-1)+2=3d-1$. The budget is
+$(2d-3)+(2\cdot2-3)=2d-2$, and $3d-1>2d-2$.
+\end{proof}
+
+\part{Conditional base case \texorpdfstring{$00$}{00}: exact fixed-point-free realizations}
+
+\section{Recovering the maximal effective symmetry group from exact representations}\label{sec:kgroup}
+
+This section shows that every exact representation supplies sufficient local
+symmetry-breaking data.  Fix $G\leq\Sym(\Omega)$ and put
+\[
+       F=F_G,\qquad C=\cB_\Omega\setminus F,\qquad
+       U=\Stab^{\mathrm{pt}}(F).
+\]
+Here $U$ is the pointwise stabilizer of $F$ in the coordinate-permutation
+group.  By definition, $G\leq U$, and $U$ preserves $C$.
+
+\begin{definition}[Valid fixed-point-free label]\label{def:active-label}
+Let $O\subseteq C$ be a $G$-orbit.  A map
+$\alpha:O\to\cB_\Omega$ is called a valid fixed-point-free label if
+\[
+ \alpha(x^g)=\alpha(x)^g,\qquad
+ \alpha(x)\neq x
+ \quad(x\in O,\ g\in G),
+\]
+and $\alpha(O)\not\subseteq F$.
+\end{definition}
+
+Since $O$ is transitive, the last condition implies
+$\alpha(O)\cap F=\varnothing$.  Indeed, if $\alpha(a)\in F$, equivariance
+would force every $\alpha(a^g)$ to equal $\alpha(a)$, contradicting the
+condition $\alpha(O)\not\subseteq F$.
+
+Let $K(G)$ be the subgroup of $U$ that preserves the graph of every valid
+fixed-point-free label,
+\[
+                 \Gamma(\alpha)=\{(x,\alpha(x)):x\in O\}
+\]
+There is always $G\leq K(G)\leq U$.
+
+\begin{proposition}[The maximal effective group is exactly $G$]\label{prop:k-eq-g}
+If $G$ is Boolean-representable, then $K(G)=G$.
+\end{proposition}
+
+\begin{proof}
+Choose an exact representation $f_0$ with $\Sym(f_0)=G$.  It suffices to
+show that every $\sigma\in K(G)$ commutes with $f_0$.  If $y\in F$, then
+$y^\sigma=y$, and (2.2) gives $f_0(y)\in F$; therefore
+\[
+                  f_0(y^\sigma)=f_0(y)=f_0(y)^\sigma.        \tag{4.1}
+\]
+
+Now suppose $y\in C$ and let $O=G\cdot y$.  First use the complement label
+$\beta(x)=\overline{x}$ on $O$.  Complementation commutes with the coordinate
+action and $\overline{x}\ne x$; moreover, $\overline{x}\in F$ would imply
+$x\in F$.  Thus $\beta$ is a valid fixed-point-free label.  Since $\sigma$
+preserves its graph, in particular
+\[
+                            y^\sigma\in O.                   \tag{4.2}
+\]
+
+There are three possible locations for $f_0(y)$.
+
+If $f_0(y)\in F$, then $f_0$ is constant on $O$: indeed,
+$f_0(y^g)=f_0(y)^g=f_0(y)$.  Combining (4.2) with the fact that $\sigma$
+fixes $F$ pointwise gives
+\[
+                  f_0(y^\sigma)=f_0(y)=f_0(y)^\sigma.
+\]
+
+If $f_0(y)=y$, equivariance makes $f_0$ the identity on $O$, so
+\[
+                  f_0(y^\sigma)=y^\sigma=f_0(y)^\sigma.
+\]
+
+Finally, suppose that $f_0(y)\notin F$ and $f_0(y)\ne y$.  Then
+$\alpha=f_0|_O$ is a valid label.  If it had a fixed point at $y^g$, then
+$f_0(y)^g=y^g$ and right multiplication by $g^{-1}$ would contradict
+$f_0(y)\ne y$.  Thus $\alpha$ is fixed-point-free.  Since $\sigma$ preserves
+$\Gamma(\alpha)$,
+\[
+                  f_0(y^\sigma)=f_0(y)^\sigma.
+\]
+Together with (4.1), this proves $\sigma\in\Sym(f_0)=G$.  Hence
+$K(G)\leq G$; the reverse inclusion is immediate.
+\end{proof}
+
+\section{Recoverable effective bases and rigid tails}\label{sec:recoverable}
+
+Proposition~\ref{prop:k-eq-g} uses all valid labels.  An actual function,
+however, has only an uncoloured graph, so it requires a stronger finite
+selection condition.
+
+\begin{definition}[Recoverable effective base]\label{def:recoverable}
+A finite family of valid fixed-point-free labels
+\[
+                 \alpha_i:O_i\to\cB_\Omega\qquad(i\in I)
+\]
+is called a \emph{recoverable effective base} for $G$ if the source orbits
+$O_i$ are pairwise disjoint and the residual graph
+\[
+ \Gamma_C=
+   \bigcup_{i\in I}\Gamma(\alpha_i)
+   \ \cup\
+   \{(x,\zero):x\in C\setminus\bigcup_{i\in I}O_i\}
+\]
+satisfies
+\[
+                         \Stab_U(\Gamma_C)=G.                \tag{5.1}
+\]
+\end{definition}
+
+Condition~(5.1) tests the actual union graph, not a coloured graph retaining
+the label names.  This distinction is essential: in a natural two-label
+attempt for the eight-point translation group, the intersection of the named
+stabilizers has order $8$, whereas the stabilizer of the uncoloured union
+graph has order $16$.
+
+We next construct a rigid fixed-point-free tail on $F$.  Since $n\geq1$,
+$\zero\ne\one$, so $|F|\geq2$.  When $F=\{\zero,\one\}$, interchange its two
+elements.  When $|F|=m\geq3$, choose an enumeration
+\[
+                  F=\{a_1,\ldots,a_m\},\qquad a_m=\zero,
+\]
+and define
+\[
+ h(a_1)=a_2,\quad h(a_2)=a_1,\quad
+ h(a_j)=a_{j-1}\quad(3\leq j\leq m).                         \tag{5.2}
+\]
+Its function graph has a two-cycle with a chain entering it.  The map has no
+fixed point, and the forward orbit from $\zero$ visits every element of $F$.
+Any coordinate permutation commuting with an extension of this map fixes
+$\zero$ and then each $h^k(\zero)$ in (5.2), hence fixes $F$ pointwise.
+
+\begin{theorem}[Recoverable effective bases yield fixed-point-free representations]\label{thm:base-to-free}
+If $G$ has a recoverable effective base, then $G$ has an exact fixed-point-free
+representation.
+\end{theorem}
+
+\begin{proof}
+Let the recoverable effective base and rigid tail $h$ be given, and define
+\[
+ f(x)=
+ \begin{cases}
+   h(x),&x\in F,\\
+   \alpha_i(x),&x\in O_i,\\
+   \zero,&x\in C\setminus\bigcup_iO_i.
+ \end{cases}                                                  \tag{5.3}
+\]
+The source orbits are pairwise disjoint, so this definition is unambiguous.
+The first branch has no fixed points by construction, the second by the
+definition of a valid label, and the third sends points of $C$ into $F$.
+Thus $\Fix(f)=\varnothing$.
+
+Every $g\in G$ preserves $F$, each $O_i$, and the remaining set; $h$ takes
+values in $F$, the labels are $G$-equivariant, and $\zero$ is fixed by every
+coordinate permutation.  Therefore $G\leq\Sym(f)$.
+
+Conversely, if $\sigma\in\Sym(f)$, the rigid tail forces $\sigma\in U$.
+On $C$, it preserves the residual graph $\Gamma_C$ of (5.3); condition~(5.1)
+then gives $\sigma\in G$.  Hence $\Sym(f)=G$.
+\end{proof}
+
+\section{Classification--certificate input and finite models}\label{sec:free-classification}
+
+The preceding sections reduce the fixed-point-free construction to a finite
+selection problem: given $K(G)=G$, construct a recoverable effective base.  We
+do not subsume this remaining step in a purported classification theorem;
+instead, we isolate it as the following precise open hypothesis.
+
+For $H\leq S_m$, define $\mathsf{KnownFinite}(H)$ to mean exactly the Lean
+predicate \texttt{KnownFinite}\allowbreak\texttt{Recoverability}\allowbreak\texttt{Case H}: under the fixed
+identification of the base with $\operatorname{Fin}(m)$, $H$ is literally one
+of the fourteen named subgroups
+\[
+C_2^3,C_2^4,C_3^2,C_4,C_5,C_6,C_7,D_4,D_5,D_6,Q_8,S_3,S_4,V_4
+\]
+implemented by the models in Table~\ref{tab:lean-finite}.  This predicate is
+not closed under same-base conjugacy and does not mean abstract isomorphism.
+
+\begin{question}[Classification--certificate aggregation bridge $\mathsf{(R)}$]\label{prop:external-recovery}
+Does the following single universal proposition hold?
+\[
+\begin{gathered}
+ \forall m\geq1\ \forall H\leq S_m,\\[-1mm]
+ \bigl(1\neq H\ \wedge\ K(H)=H\ \wedge\
+       \neg\mathsf{KnownFinite}(H)\bigr)\\[-1mm]
+ \Longrightarrow H\text{ has a recoverable effective base}
+\end{gathered}.             \tag{$\mathsf R$}
+\]
+\end{question}
+
+Question~\ref{prop:external-recovery} is the paper's smallest independent
+open assertion, not a paraphrase of a cited theorem.  The following four
+layers describe possible classification routes and known evidence, but do not
+prove the aggregation bridge.  The first layer uses relation groups.  A
+relation produces valid labels only when both sources and complement targets
+lie in $C=2^\Omega\setminus F_G$.  In the transitive case,
+$F_G=\{\varnothing,\Omega\}$: if
+$D\subseteq2^\Omega\setminus\{\varnothing,\Omega\}$ and $\Aut(D)=G$, decompose
+$D$ into $G$-orbits and use $A\mapsto\Omega\setminus A$ on each orbit.  The
+source projection then recovers $D$, and hence $G$.  Relevant primitive
+relation-group classifications are due to
+Dalla Volta--Siemons \cite{DallaVoltaSiemons2012} and
+Grech--Kisielewicz \cite{GrechKisielewicz2019}.
+
+The second layer uses an ordered source--target pair $(A,B)$.  The conditions
+\[
+ A^g=A^{g'}\Longrightarrow B^g=B^{g'},\qquad
+ A^g\neq B^g,\qquad B\notin F_G
+\]
+ensure that $A^g\mapsto B^g$ is well defined and fixed-point-free.  The third
+condition also implies that the source orbit lies in $C$, so the label is
+valid.  If the ordered-orbit graph
+\[
+                 \{(A^g,B^g):g\in G\}
+\]
+has stabilizer exactly $G$, it is a recoverable effective base with one label.
+Taking unions of several pairs handles cases in which one ordered pair is not
+rigid enough.
+
+The third layer concerns regular actions.  Babai's directed regular
+representation theorem \cite{Babai1980} realizes the right regular action of
+a finite group as the automorphism group of a directed Cayley graph, except
+for
+\[
+              Q_8,\ C_2^2,\ C_2^3,\ C_2^4,\ C_3^2
+\]
+the five listed exceptions.  With arcs $h\to sh$, the nonexceptional case
+takes $A=\{e\}$ and $B=\{e\}\cup S$.  One must verify
+$S\ne\varnothing$ and $B\ne H$; then $A\ne B$, $B\notin F_G$, and the
+directed regular representation supplies a recoverable orbit map.  The
+complete order-two case needs a different directed two-cycle construction,
+since the displayed formula would give $B=H$.  The five DRR exceptions
+transfer to finite certificates.
+For classification sources on finite quasiprimitive, semiprimitive, and
+related actions, see \cite{DevillersMorganHarper2019,Seress1997}; for the
+Mathieu--Steiner tail, see \cite{Witt1938}.
+
+The fourth layer assembles local certificates on disjoint coordinate blocks.
+Fixed coding distinguishes components, and additional ordered edges record
+diagonal couplings between isomorphic factors.  The local stabilizers first
+reduce the global stabilizer to a direct product; the coupling edges then
+reduce it to the prescribed subdirect product.
+
+These sources and finite models explain the known coverage behind
+Question~\ref{prop:external-recovery}, but do not establish its universal
+statement.  The tabulated entries are literal named actions on their stated
+base sets.  A same-base conjugate is a different subgroup and an abstractly
+isomorphic copy is a different permutation action; neither satisfies
+$\mathsf{KnownFinite}$ merely by transport.  Both therefore remain in the
+universally quantified open remainder whenever the other antecedents of
+$\mathsf{(R)}$ hold.  No transfer theorem is being asserted here.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Formalized named exact model & conclusion\\
+\midrule
+$C_2^3$(Eight-point translation) & Two-pair joint graph is recoverable\\
+$C_2^4$(Sixteen-point translation) & Ordered orbital graph recoverable\\
+$C_3^2$(Nine-point translation) & Ordered orbital graph recoverable\\
+$C_4,C_5,C_6,C_7$ & Recoverable\\
+$D_4,D_5,D_6$ & Recoverable\\
+$Q_8,S_3,S_4,V_4$ & Recoverable\\
+\bottomrule
+\end{tabular}
+\caption{Fourteen named recoverability cases established by formal certificates.}
+\label{tab:lean-finite}
+\end{table}
+
+The degree-nine action of $PSL(2,8)$ is not covered by the certificates in
+Table~\ref{tab:lean-finite}; we do not count it as a closed source--target
+pair.  The sixteen-point affine exception also remains within the scope of
+the open hypothesis in Question~\ref{prop:external-recovery}.
+
+\begin{theorem}[Conditional exact fixed-point-free realization]\label{thm:free}
+Let $n\geq1$, $1\neq G\leq S_n$, and suppose that $G$ is
+Boolean-representable.  If the full universal proposition $\mathsf{(R)}$
+displayed in Question~\ref{prop:external-recovery} holds for every
+$m\geq1$ and every $H\leq S_m$, then $G$ has an exact
+fixed-point-free realization.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:k-eq-g}, $K(G)=G$.  If $G$ is one of the named
+models in Table~\ref{tab:lean-finite}, its internal certificate directly
+provides a recoverable effective base; otherwise,
+Question~\ref{prop:external-recovery} applies.  Theorem~\ref{thm:base-to-free}
+then gives an exact fixed-point-free representation.
+\end{proof}
+
+\section{Proof of the main theorem and conclusion}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:breaking-main}]
+If $G$ is intransitive, apply Theorem~\ref{thm:intransitive}.  Otherwise its
+action is primitive or transitive imprimitive, so
+Theorem~\ref{thm:primitive} or Theorem~\ref{thm:imprimitive}, respectively,
+supplies an exact $01$ realization $f_{01}$.  Apply
+Theorem~\ref{thm:rooted-insertion} to $f_{01}$.  The new map has internal
+fixed points, while Theorem~\ref{thm:outside-invariant} preserves the
+nonempty external fixed-point set.  It is therefore an exact $11$
+realization $f_{11}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume $\mathsf{(R)}$.  Theorem~\ref{thm:free} supplies $f_{00}$, and
+Theorem~\ref{thm:breaking-main} supplies $f_{01}$ and $f_{11}$.  Applying
+Theorem~\ref{thm:rooted-insertion} to $f_{00}$ gives $f_{10}$.
+Theorem~\ref{thm:outside-invariant} preserves the empty external fixed-point
+set, so this map has pattern $10$.  The four exact symmetry groups are all
+$G$, and the four patterns are mutually exclusive.
+\end{proof}
+
+Unconditionally, every nontrivial Boolean-representable group has exact
+realizations of patterns $01$ and $11$.  Under the recoverability hypothesis,
+it also has realizations of $00$ and $10$.  Patterns $10$ and $11$ remain
+pure and mixed subcases of the same formal type.
+
+For clarity, the primitive argument combines the relation construction
+(Lemma~\ref{lem:relation}), its symmetric specialization
+(Lemma~\ref{lem:symmetric}), the Dalla Volta--Siemons input, and the
+exceptional certificates.  The imprimitive argument uses pair-incidence
+recognition, the uniform
+chain bound (Lemma~\ref{lem:chain}), the moment test
+(Lemma~\ref{lem:moment}), the large-range estimate
+(Lemma~\ref{lem:large-range}), and finite-frontier charging
+(Lemma~\ref{lem:frontier}).  The same chain bound also controls the
+intransitive budget.  These ingredients give the complementary large and
+finite regimes and supply the final channel count.
+
+The nontriviality assumption is sharp: Proposition~\ref{prop:trivial} rules
+out a symmetry-breaking fixed-point realization for the trivial group.
+Theorem~\ref{thm:breaking-main} and the invariant of
+Theorem~\ref{thm:outside-invariant} delimit the unconditional construction.
+
+\section{Consequences in equivariant dynamics, Boolean equations, and functional digraphs}
+\label{sec:consequences}
+
+We now return to the formulations stated in the introduction.  The point of
+this section is not to attach analogies to the theorem, but to prove that the
+same realization problem is being expressed in four standard languages.
+
+\begin{proposition}[Translation principle]\label{prop:translation-principle}
+Let $f:\Bn\to\Bn$ be $G$-equivariant.  Write $f=(f_1,\ldots,f_n)$ and let
+$\mathcal E_f$ denote the truth-table equation system $f_i(x)=x_i$.
+Define its diagonal variable--equation relabelling group by
+\[
+ \Gamma_{\rm eq}(f)
+ :=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma\text{ for every }x\in\Bn\}.
+\]
+Thus ``equation symmetry'' below means equality of the relabelled truth-table
+system, not merely preservation of its solution set or the automorphism group
+of a chosen CNF encoding.  An attractor means a terminal strongly connected
+component of the synchronous state-transition graph; in this finite
+deterministic setting it is equivalently a periodic orbit.  Then:
+\begin{enumerate}
+\item $\Fix(f)$ is a finite $G$-set, and a fixed point has a singleton
+$G$-orbit if and only if it belongs to $F_G$;
+\item $\Fix(f)$ is the solution set of $\mathcal E_f$, and
+$\Gamma_{\rm eq}(f)=\Sym(f)$;
+\item regarding $f$ as the synchronous update map of a Boolean network,
+$\Fix(f)$ is exactly its set of singleton attractors;
+\item in the functional digraph $D_f$ with edges $x\to f(x)$, the loop
+vertices are exactly $\Fix(f)$, and a coordinate permutation induces an
+automorphism of $D_f$ if and only if it commutes with $f$.
+\end{enumerate}
+Consequently, if $\Sym(f)=G$, then the simultaneous variable--equation
+relabelling group of the equation system and the coordinate-induced
+automorphism group of $D_f$ are both exactly $G$.
+\end{proposition}
+
+\begin{proof}
+If $f(x)=x$ and $g\in G$, equivariance gives
+$f(x^g)=f(x)^g=x^g$, so $\Fix(f)$ is $G$-invariant.  The orbit of $x$ is a
+singleton precisely when $x^g=x$ for every $g\in G$, which is the definition
+of $x\in F_G$.  The equivalence
+\[
+ x\in\Fix(f)\quad\Longleftrightarrow\quad
+ f_i(x)=x_i\text{ for every }i
+\]
+proves the equation statement, while the displayed definition of
+$\Gamma_{\rm eq}(f)$ is the defining condition for $\Sym(f)$.  A fixed state
+of a deterministic synchronous
+update map is a terminal strongly connected component with one vertex, and
+conversely every singleton attractor is fixed.  Finally, a coordinate
+permutation $\sigma$ preserves every edge $x\to f(x)$ exactly when
+\[
+ x^\sigma\longrightarrow f(x)^\sigma
+ \quad\text{is the edge leaving }x^\sigma,
+\]
+that is, exactly when $f(x^\sigma)=f(x)^\sigma$ for every $x$.  This is the
+condition $\sigma\in\Sym(f)$.
+\end{proof}
+
+\begin{corollary}[Unconditional realizations in the four languages]
+\label{cor:multidomain-unconditional}
+Let $n\geq1$ and let $1\neq G\leq S_n$ be Boolean-representable.  Then the
+following two orbit patterns are separately realizable with exact coordinate
+group $G$:
+\begin{enumerate}
+\item a nonempty fixed-point $G$-set with no singleton orbit;
+\item a fixed-point $G$-set containing both a singleton and a non-singleton
+orbit.
+\end{enumerate}
+Equivalently, there are synchronous Boolean networks with exact coordinate
+symmetry group $G$ whose singleton attractors have these two respective
+orbit patterns.  There are Boolean equation systems $f_i(x)=x_i$ with exact
+simultaneous variable--equation relabelling group $G$ whose solution sets have
+the same patterns.  There are also functional digraphs on $\Bn$ with exact
+coordinate-induced automorphism group $G$ whose loop vertices have the same
+patterns.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:breaking-main}.  Its $01$ representative has a nonempty
+external fixed-point set and no internal fixed point.  By
+Proposition~\ref{prop:translation-principle}, this is exactly a nonempty
+fixed-point $G$-set without singleton orbits.  Its $11$ representative has
+both an internal and an external fixed point, hence both a singleton and a
+non-singleton orbit.  The network, equation, and functional-digraph statements
+follow from the remaining parts of the same proposition, with exactness
+preserved in each translation.
+\end{proof}
+
+\begin{corollary}[Conditional four-pattern consequence]
+\label{cor:multidomain-conditional}
+Let $n\geq1$ and let $1\neq G\leq S_n$ be Boolean-representable.  Under the
+hypothesis $\mathsf{(R)}$ of Theorem~\ref{thm:main}, each of the four
+possibilities
+\[
+ (\text{singleton orbit absent/present},
+  \text{non-singleton orbit absent/present})
+ \in\{0,1\}^2
+\]
+is separately realized as the fixed-point $G$-set of a Boolean self-map whose
+exact coordinate symmetry group is $G$.  The same four possibilities are
+therefore realized by the singleton attractors of synchronous Boolean
+networks, the solution orbits of Boolean equation systems, and the loop-vertex
+orbits of functional digraphs, in the exact coordinate senses of
+Proposition~\ref{prop:translation-principle}.
+\end{corollary}
+
+\begin{proof}
+The four representatives in Theorem~\ref{thm:main} realize the patterns
+$00,01,10,11$ for internal and external fixed points.  By the first part of
+Proposition~\ref{prop:translation-principle}, these are precisely the four
+occupancy patterns for singleton and non-singleton $G$-orbits.  Its remaining
+parts transfer the same statement to the other three languages.
+\end{proof}
+
+\begin{remark}[Scope of the consequences]\label{rem:application-boundaries}
+The network consequence does not prescribe an interaction graph, bounded
+indegree, monotonicity, threshold form, or circuit complexity.  The equation
+consequence permits arbitrary truth-table coordinate functions and gives no
+polynomial-size or bounded-width CNF/CSP encoding.  The functional-digraph
+consequence controls only automorphisms induced by coordinate permutations:
+if $\widehat{S_n}$ denotes their action on $\Bn$, it proves
+\[
+ \operatorname{Aut}(D_f)\cap\widehat{S_n}=\widehat G,
+\]
+not $\operatorname{Aut}(D_f)=\widehat G$.  These are exact structural
+reformulations of the theorem, not claims about the stronger constrained
+problems studied in the neighboring literatures.
+\end{remark}
+
+\appendix
+
+\section{Lean formalization and paper correspondence}\label{app:lean-map}
+
+The following table records the correspondence between mathematical statements
+and the current formalization.  The Lean identifier
+\texttt{SymmetryBreaking}\allowbreak\texttt{FixedPointType} corresponds to
+the paper's symmetry-breaking fixed-point type, while
+\texttt{SymmetryPreserving}\allowbreak\texttt{FixedPointType} corresponds to
+the existence of a symmetry-preserving fixed point.  Both agree with the
+formal trichotomy.
+
+\begingroup\tiny\sloppy\setlength{\tabcolsep}{3pt}
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{6.3cm}
+  >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+Paper location&Lean statement or document&Mathematical content\\ \midrule
+\endfirsthead
+\toprule
+Paper location&Lean statement or document&Mathematical content\\ \midrule
+\endhead
+definition \ref{def:sym}&
+\nolinkurl{PermGroupBoolean.Core}: \nolinkurl{Sym},
+\nolinkurl{Representable}&
+Right coordinate action, exact equivariant groups and group-level existential quantifiers.\\
+definition \ref{def:trichotomy},theorem \ref{thm:trichotomy}&
+\nolinkurl{FixedPointNormalization/FixedPointSymmetrySquare.lean}:
+\nolinkurl{fixedPointSymmetry_exact_trichotomy}&
+Exhaustiveness and pairwise mutual exclusivity of three formal categories.\\
+definition \ref{def:four-patterns}&
+\nolinkurl{insideFixedPoints},
+\nolinkurl{outsideFixedPoints},
+\nolinkurl{fixedPointSymmetry_four_patterns}&
+Internal and external fixed point sets and four correlation modes.\\
+lemma \ref{lem:movement-equiv}&
+\nolinkurl{SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed};
+\nolinkurl{symmetryBreakingFixedPointType_iff_allFixedPointsBreakSymmetry}&
+Equivalence of formal predicates and symmetry-breaking fixed-point semantic characterizations.\\
+theorem \ref{thm:outside-invariant}&
+\nolinkurl{outsideFixedPoints_eq_of_eq_on_compl_fullyFixed}&
+If two exact representations agree off $F_G$, their external fixed-point
+sets are equal.\\
+theorem \ref{thm:rooted-insertion}&
+\nolinkurl{TailFSurgery.exists_relative_rooted_tail_normal_form}&
+Changes only $F_G$, preserves exact symmetry, and produces one internal
+fixed point.\\
+theorem \ref{thm:breaking-main}&
+\nolinkurl{fixedPointSymmetry_breaking_and_mixed_realizations}&
+Unconditionally realizes patterns $01$ and $11$ for the same nontrivial
+representable group, using the two stated published inputs and not
+\nolinkurl{qcertRecoverability_axiom}.\\
+theorem \ref{thm:main}&
+\nolinkurl{fixedPointSymmetry_four_realizations_conditional}&
+With \nolinkurl{QCertRecoverabilityHypothesis} as an explicit parameter and
+the two published inputs, separately constructs $00,01,10,11$ for the same
+nontrivial representable group.  No unconditional result is claimed.\\
+proposition \ref{prop:k-eq-g}&
+\nolinkurl{PermGroupBoolean.FixedPointFree.kActExact_of_representable}&
+Proves from any exact representation that the group preserving every valid
+label is exactly $G$.\\
+theorem \ref{thm:base-to-free}&
+\nolinkurl{fixedPointFreeRepresentable_of_recoverableActiveBaseSelection}&
+Piecewise construction of residual maps, zero background and rigid tails.\\
+proposition \ref{prop:external-recovery}&
+\nolinkurl{QCertRecoverabilityHypothesis};
+\nolinkurl{Externals.QCert.qcertRecoverability_axiom}&
+Recoverability input after excluding the named finite exact models.\\
+Table~\ref{tab:lean-finite}&
+\nolinkurl{FixedPointFree/FiniteCerts/Recoverability.lean}&
+Fourteen exact models all return internal theorems
+\nolinkurl{RecoverableActiveBaseSelection}.\\
+theorem \ref{thm:free}&
+\nolinkurl{PermGroupBoolean.FixedPointFree.fixedPointFree_of_external_qcert_axiom};
+\nolinkurl{fixedPointFree_conditional}&
+The former supplies the parameter through the project axiom
+\nolinkurl{qcertRecoverability_axiom}; the latter is the explicit conditional
+entry.  The fixed-point-free conclusion is not currently unconditional.\\
+proposition \ref{prop:tail-surgery}&
+\nolinkurl{FixedPointNormalization/TailFSurgeryNormalForm.lean}:
+\nolinkurl{exists_relative_tail_surgery_normal_form}&
+Changes only $F_G$, preserves exact symmetry, and removes all internal fixed
+points.\\
+Channel thinning, equation~(7.2)&
+\nolinkurl{HelfgottBabaiSymmetricChainBound}&
+The length of the strict subgroup chain does not exceed $2d-3$.\\
+primitive branch&
+\nolinkurl{DallaVoltaSiemonsInput};
+\nolinkurl{PrimitiveCompilerOfLiteratureInputs}&
+Relation-group classification is an external input; the ten exceptions and the alternating boundary are internal theorems.\\
+theorem \ref{thm:d2}--\ref{thm:dge4}&
+\nolinkurl{imprimitive_d2_symmetryBreakingFixedPoint_all_blocks_HB};
+\nolinkurl{imprimitive_d3_symmetryBreakingFixedPoint_of_representable};
+\nolinkurl{imprimitive_dGe4_symmetryBreakingFixedPoint_of_representable}&
+Exhaustive branches for $d=2,3,\geq4$ and their finite frontiers.\\
+theorem \ref{thm:intransitive}&
+\nolinkurl{intransitive_symmetryBreakingFixedPoint_of_HB}&
+$2E$ profile supply, strict budgeting, cumulative anchors, and insertion.\\
+Symmetry-breaking fixed-point base case&
+\nolinkurl{PublishedLiterature.symmetryBreakingFixedPoint_theorem_final}&
+Positive degree, nontriviality, and Boolean representability imply a
+symmetry-breaking fixed-point realization.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Formal correspondence, dependency boundaries, and reproducibility}\label{app:axioms}
+
+The formalization uses Lean 4.28.0.  The audit module
+\texttt{FixedPointNormalization/}\newline
+\texttt{FixedPointSymmetry}\allowbreak\texttt{Square}\allowbreak\texttt{AxiomCheck.lean}
+records \texttt{\#print axioms} audits for four principal entries.
+
+\paragraph{Three categories, local invariants and rooted tails.}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.fixedPointSymmetry_exact_trichotomy
+BooleanFixedPointSymmetry.outsideFixedPoints_eq_of_eq_on_compl_fullyFixed
+BooleanFixedPointSymmetry.TailFSurgery.exists_relative_rooted_tail_normal_form
+  [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+\endgroup
+All three use only standard kernel and library principles.  This statement is
+limited to these three internal theorems; it does not deny the literature
+boundary outside the two horizontal base cases.
+
+\paragraph{$00$ Horizontal base point.}
+\begingroup\tiny
+\begin{verbatim}
+PermGroupBoolean.FixedPointFree.fixedPointFree_of_external_qcert_axiom
+  [propext, Classical.choice, Quot.sound,
+   PermGroupBoolean.Externals.QCert.qcertRecoverability_axiom]
+\end{verbatim}
+\endgroup
+The first three are standard kernel or library principles.  The final term
+states that if a positive-degree nontrivial $G$ has effective group $K(G)=G$
+and is not one of the fourteen named exact models, then $G$ has a recoverable
+effective base.  The explicit-parameter version
+\nolinkurl{fixedPointFree_conditional} uses only the first three terms; it
+does not treat the parameter as a proved mathematical theorem.
+
+\paragraph{$01$ Horizontal base point.}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.PublishedLiterature.
+  symmetryBreakingFixedPoint_theorem_final
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published]
+\end{verbatim}
+\endgroup
+No additional project axiom for alternating-group unrepresentability, the ten
+primitive exceptions, block-profile counts, finite frontiers, or the
+intransitive assembly appears in this dependency set.  This axiom-cone fact
+does not verify that the corresponding paper definitions and proofs are
+complete or coincide with the Lean objects.  The theorem nevertheless uses
+the two external published inputs displayed above and cannot be described as
+an axiom-free theorem with no external-document boundary.
+
+\paragraph{Kernel certificate for the degree-eight affine row.}
+The exact input is the support predicate in
+\texttt{DanusTransitive/PrimitiveAffine8.lean}: over $\mathbb F _8$, choose
+$c\ne0$ with $c^3=c+1$ and define $M(S)=S$ for zero-sum four-sets,
+$M(S)=S+c\sum S$ for two-sets, and $M(S)=S^c$ otherwise.  The checked
+predicate is simultaneously
+\[
+ \Sym(M)=\operatorname{AGL}_1(8),\qquad
+ (\exists x,\ M(x)=x),\qquad
+ \forall x\in\Fix(M)\ \exists 1\ne g\in\Sym(M):x^g\ne x.
+\]
+The exact source correspondence (the last terminal is only the
+implication-form wrapper) is:
+\begingroup\tiny
+\begin{verbatim}
+PrimitiveAffine8.lean:
+  sym_affine8Marker
+  affine8Marker_has_fixed_point
+  symmetryBreakingFixedPointType_affine8Marker
+  DVSAGL18_structural_symmetryBreakingFixedPoint
+  DVSAGL18_actual_exception_terminal
+PrimitiveCompilerConcrete.lean:
+  SameGroundConjugacy.compile
+\end{verbatim}
+\endgroup
+A kernel replay of precisely these public terminal claims is:
+\begin{verbatim}
+lake build PermGroupBoolean.SymmetryBreakingFixedPoint.\
+  DanusTransitive.PrimitiveCompilerConcrete
+lake env lean scripts/primitive_ten_axiom_check.lean
+\end{verbatim}
+It reports only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}; this machine check corroborates, rather than replaces,
+the stabilizer argument above.
+
+\paragraph{Unconditional $01/11$ theorem.}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.
+  fixedPointSymmetry_breaking_and_mixed_realizations
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published]
+\end{verbatim}
+\endgroup
+The $01$ base case and rooted-tail insertion combine to form the paper's
+unconditional result.  Its dependency cone does not include the QCert axiom.
+
+\paragraph{Four-mode realization theorem.}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.
+  fixedPointSymmetry_four_realizations_conditional
+  (hQCert : QCertRecoverabilityHypothesis)
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published]
+\end{verbatim}
+\endgroup
+The four-mode theorem is conditional.  Its dependency boundary consists of
+three inputs: the project-open recoverability assertion in explicit
+parametric form, the Babai--Helfgott subgroup-chain bound, and the
+Dalla Volta--Siemons primitive relation-group classification.  Rooted tails
+and local invariants introduce no new external assumptions.  The first input
+is a theorem parameter and therefore does not appear in \texttt{\#print axioms};
+it is not proved, cannot be labelled a published input, and does not follow
+automatically from the latter two theorems and the fourteen finite models.
+The compatibility entry
+\nolinkurl{fixedPointSymmetry_four_realizations_of_external_qcert_axiom}
+supplies that parameter through the project axiom.  The older name
+\nolinkurl{fixedPointSymmetry_four_realizations} is a deprecated alias; both
+axiom cones explicitly contain \nolinkurl{qcertRecoverability_axiom}.
+
+\paragraph{Proof-method boundaries.}
+Table~\ref{tab:lean-finite} lists only named finite models; $PSL(2,8)$ and
+the sixteen-point affine case remain under the open hypothesis.  The finite
+constructions for the ten primitive cases do not replace the
+Dalla Volta--Siemons classification input.  The large-block argument rests
+on moment nondegeneracy and charging bad profiles; low-range calculations
+check only explicit integer identities.  The directed axiom file and
+independent kernel replay separately record dependency cones and compilation
+artifacts.
+
+\paragraph{Reproduce the command.}
+\begingroup\tiny
+\begin{verbatim}
+LEAN_NUM_THREADS=8 lake build \
+  PermGroupBoolean.FixedPointNormalization.\
+  FixedPointSymmetrySquareAxiomCheck
+LEAN_PATH="$(lake env printenv LEAN_PATH)" \
+  leanchecker --verbose \
+  PermGroupBoolean.FixedPointNormalization.\
+  FixedPointSymmetrySquare
+for i in 1 2 3; do
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=paper \
+    paper/fixed-point-symmetry-realization-square.tex
+done
+\end{verbatim}
+\endgroup
+
+\section{Published source ledger}\label{app:sources}
+
+\begingroup\small\sloppy
+\begin{longtable}{
+>{\raggedright\arraybackslash}p{3.0cm}
+>{\raggedright\arraybackslash}p{5.4cm}
+>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule
+Source&Verified bibliographic information&Role in this article\\ \midrule
+\endfirsthead
+\toprule
+Source&Verified bibliographic information&Role in this article\\ \midrule
+\endhead
+Cao--Hsiung&
+Hangjie Cao and Ming Hsiung,
+\emph{Journal of Philosophical Logic} \textbf{55}(3),
+637--661 (2026), DOI
+\href{https://doi.org/10.1007/s10992-026-09846-6}
+{10.1007/s10992-026-09846-6}.&
+Source of the problem and of the mathematical argument for the
+unrepresentability of $A_n$; the latter has been internalized in Lean and
+contributes no external axiom.\\
+Clote--Kranakis&
+Peter Clote and Evangelos Kranakis,
+\emph{SIAM Journal on Computing} \textbf{20}(3),
+553--590 (1991), DOI
+\href{https://doi.org/10.1137/0220036}{10.1137/0220036}.&
+Historical background of invariant groups of Boolean functions, not formal input.\\
+Boolean-network fixed points&
+Koichi Kobayashi and Kunihiko Hiraishi,
+\emph{European Control Conference} (2014), DOI
+\href{https://doi.org/10.1109/ECC.2014.6862342}
+{10.1109/ECC.2014.6862342};
+Maximilien Gadouleau, Adrien Richard, and S\o ren Riis,
+\emph{SIAM Journal on Discrete Mathematics} \textbf{29}(4),
+2312--2335 (2015), DOI
+\href{https://doi.org/10.1137/140988358}{10.1137/140988358}.&
+Background for prescribed singleton attractors and fixed-point bounds;
+neither source is a formal input.\\
+Finite-function invariance&
+Eszter K. Horv\'ath, G\'eza Makay, Reinhard P\"oschel, and Tam\'as Waldhauser,
+\emph{Open Mathematics} \textbf{13}(1) (2015), DOI
+\href{https://doi.org/10.1515/math-2015-0010}
+{10.1515/math-2015-0010};
+Eszter K. Horv\'ath, Reinhard P\"oschel, and Sven Reichard,
+\emph{Contributions to Algebra and Geometry} \textbf{62}(2),
+495--512 (2021), DOI
+\href{https://doi.org/10.1007/s13366-020-00525-4}
+{10.1007/s13366-020-00525-4}.&
+Background for finite-function invariance groups and related Galois
+connections; neither source is a formal input.\\
+Harary&
+Frank Harary,
+\emph{Mathematische Annalen} \textbf{138}(3),
+203--210 (1959), DOI
+\href{https://doi.org/10.1007/BF01342903}{10.1007/BF01342903}.&
+Classical functional-digraph background; not a formal input.\\
+Cook&
+Roy T. Cook,
+\emph{Australasian Journal of Philosophy} \textbf{89}(3),
+467--482 (2011), DOI
+\href{https://doi.org/10.1080/00048402.2010.500671}
+{10.1080/00048402.2010.500671}.&
+Philosophical origin of the symmetry-breaking fixed-point semantics; not a
+formal input.\\
+Dalla Volta--Siemons&
+Francesca Dalla Volta and Johannes Siemons,
+\emph{Journal of Algebraic Combinatorics} \textbf{35}(4),
+547--564 (2012), DOI
+\href{https://doi.org/10.1007/s10801-011-0313-5}
+{10.1007/s10801-011-0313-5}, arXiv:1010.3536.&
+External primitive relation-group classification for the $01$ branch; also a
+source for the evidence supporting the $00$ aggregation hypothesis.\\
+Babai--Helfgott&
+László Babai,
+\emph{Communications in Algebra} \textbf{14}(9),
+1729--1736 (1986), DOI
+\href{https://doi.org/10.1080/00927878608823393}
+{10.1080/00927878608823393};
+Harald A. Helfgott, arXiv:1804.03049v4, Lemma 4.5.&
+External strict subgroup-chain bound used by the $01$ branch.\\
+Babai&
+László Babai,
+\emph{Periodica Mathematica Hungarica} \textbf{11}(4),
+257--270 (1980), DOI
+\href{https://doi.org/10.1007/BF02107568}{10.1007/BF02107568}.&
+Source for directed regular representations used in the evidence for the
+$00$ aggregation hypothesis.\\
+Grech--Kisielewicz&
+Mariusz Grech and Andrzej Kisielewicz,
+\emph{arXiv:1907.06549v3} (2019),
+\href{https://arxiv.org/abs/1907.06549}
+{arXiv:1907.06549}.&
+Source on simple primitive relation groups relevant to the $00$ aggregation
+hypothesis.\\
+Devillers--Morgan--Harper&
+Alice Devillers, Luke Morgan, and Scott Harper,
+\emph{Archiv der Mathematik} \textbf{113}(2),
+127--139 (2019), DOI
+\href{https://doi.org/10.1007/s00013-019-01324-7}
+{10.1007/s00013-019-01324-7}.&
+Source on quasiprimitive and semiprimitive actions relevant to the $00$
+aggregation hypothesis.\\
+Seress&
+Ákos Seress,
+\emph{Bulletin of the London Mathematical Society} \textbf{29}(6),
+697--704 (1997), DOI
+\href{https://doi.org/10.1112/S0024609397003536}
+{10.1112/S0024609397003536}.&
+Source on exceptional primitive groups without regular subset orbits,
+relevant to the $00$ aggregation hypothesis.\\
+Witt&
+Ernst Witt,
+\emph{Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg}
+\textbf{12}, 256--264 (1938), DOI
+\href{https://doi.org/10.1007/BF02948947}{10.1007/BF02948947}.&
+Source for the Mathieu--Steiner tail relevant to the $00$ aggregation
+hypothesis.\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Babai1980}
+L. Babai,
+\emph{Finite digraphs with given regular automorphism groups},
+Periodica Mathematica Hungarica \textbf{11} (1980), no.~4, 257--270.
+\href{https://doi.org/10.1007/BF02107568}{doi:10.1007/BF02107568}.
+
+\bibitem{Babai1986}
+L. Babai,
+\emph{On the length of subgroup chains in the symmetric group},
+Communications in Algebra \textbf{14} (1986), no.~9, 1729--1736.
+\href{https://doi.org/10.1080/00927878608823393}
+{doi:10.1080/00927878608823393}.
+
+\bibitem{CaoHsiung2026}
+H. Cao and M. Hsiung,
+\emph{Symmetry Groups of Boolean Self-referential Systems},
+Journal of Philosophical Logic \textbf{55} (2026), no.~3, 637--661.
+\href{https://doi.org/10.1007/s10992-026-09846-6}
+{doi:10.1007/s10992-026-09846-6}.
+
+\bibitem{CloteKranakis1991}
+P. Clote and E. Kranakis,
+\emph{Boolean functions, invariance groups, and parallel complexity},
+SIAM Journal on Computing \textbf{20} (1991), no.~3, 553--590.
+\href{https://doi.org/10.1137/0220036}{doi:10.1137/0220036}.
+
+\bibitem{GadouleauRichardRiis2015}
+M. Gadouleau, A. Richard, and S. Riis,
+\emph{Fixed points of Boolean networks, guessing graphs, and coding theory},
+SIAM Journal on Discrete Mathematics \textbf{29} (2015), no.~4, 2312--2335.
+\href{https://doi.org/10.1137/140988358}{doi:10.1137/140988358}.
+
+\bibitem{Harary1959}
+F. Harary,
+\emph{The number of functional digraphs},
+Mathematische Annalen \textbf{138} (1959), no.~3, 203--210.
+\href{https://doi.org/10.1007/BF01342903}{doi:10.1007/BF01342903}.
+
+\bibitem{HorvathMakayPoschelWaldhauser2015}
+E. K. Horv\'ath, G. Makay, R. P\"oschel, and T. Waldhauser,
+\emph{Invariance groups of finite functions and orbit equivalence of
+permutation groups},
+Open Mathematics \textbf{13} (2015), no.~1.
+\href{https://doi.org/10.1515/math-2015-0010}
+{doi:10.1515/math-2015-0010}.
+
+\bibitem{HorvathPoschelReichard2021}
+E. K. Horv\'ath, R. P\"oschel, and S. Reichard,
+\emph{Invariance groups of functions and related Galois connections},
+Contributions to Algebra and Geometry \textbf{62} (2021), no.~2, 495--512.
+\href{https://doi.org/10.1007/s13366-020-00525-4}
+{doi:10.1007/s13366-020-00525-4}.
+
+\bibitem{KobayashiHiraishi2014}
+K. Kobayashi and K. Hiraishi,
+\emph{Design of Boolean networks based on prescribed singleton attractors},
+in: 2014 European Control Conference, IEEE, 2014.
+\href{https://doi.org/10.1109/ECC.2014.6862342}
+{doi:10.1109/ECC.2014.6862342}.
+
+\bibitem{Cook2011}
+R. T. Cook,
+\emph{The no-no paradox is a paradox},
+Australasian Journal of Philosophy \textbf{89} (2011), no.~3, 467--482.
+\href{https://doi.org/10.1080/00048402.2010.500671}
+{doi:10.1080/00048402.2010.500671}.
+
+\bibitem{DallaVoltaSiemons2012}
+F. Dalla Volta and J. Siemons,
+\emph{Orbit equivalence and permutation groups defined by unordered relations},
+Journal of Algebraic Combinatorics \textbf{35} (2012), no.~4, 547--564.
+\href{https://doi.org/10.1007/s10801-011-0313-5}
+{doi:10.1007/s10801-011-0313-5}.
+
+\bibitem{DevillersMorganHarper2019}
+A. Devillers, L. Morgan, and S. Harper,
+\emph{The distinguishing number of quasiprimitive and semiprimitive groups},
+Archiv der Mathematik \textbf{113} (2019), no.~2, 127--139.
+\href{https://doi.org/10.1007/s00013-019-01324-7}
+{doi:10.1007/s00013-019-01324-7}.
+
+\bibitem{GrechKisielewicz2019}
+M. Grech and A. Kisielewicz,
+\emph{Subgroups of simple primitive permutation groups defined by unordered relations},
+arXiv:1907.06549v3 (2019).
+\href{https://arxiv.org/abs/1907.06549}{arXiv:1907.06549}.
+
+\bibitem{Helfgott2018}
+H. A. Helfgott,
+\emph{Growth in linear algebraic groups and permutation groups:
+towards a unified perspective},
+\href{https://arxiv.org/abs/1804.03049}{arXiv:1804.03049v4} (2018).
+
+\bibitem{Seress1997}
+Á. Seress,
+\emph{Primitive groups with no regular orbits on the set of subsets},
+Bulletin of the London Mathematical Society \textbf{29} (1997), no.~6, 697--704.
+\href{https://doi.org/10.1112/S0024609397003536}
+{doi:10.1112/S0024609397003536}.
+
+\bibitem{Witt1938}
+E. Witt,
+\emph{Die 5-fach transitiven Gruppen von Mathieu},
+Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg
+\textbf{12} (1938), 256--264.
+\href{https://doi.org/10.1007/BF02948947}{doi:10.1007/BF02948947}.
+
+\end{thebibliography}
+
+\end{document}

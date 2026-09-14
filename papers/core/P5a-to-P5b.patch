@@ -1,0 +1,289 @@
+--- canonical-zh
+
++++ multidomain-zh
+
+@@ -70,7 +70,9 @@
+
+ $\Fixin(f)=\Fix(f)\cap F_G$ 与
+ $\Fixout(f)=\Fix(f)\setminus F_G$。这给出无固定点型、
+ 对称破缺固定点型和对称保持固定点型三类；最后一类再按外部固定点是否
+-存在分为纯、混合两个子情形。
++存在分为纯、混合两个子情形。等价地，这两个存在位记录固定点 $G$-集中是否
++含单点与非单点轨道，也记录单点吸引子、布尔方程解和相应函数有向图中自环的
++对称类型。
+ 
+ 本文的无条件主结果是：当 $n\geq1$、$1\neq G\leq S_n$ 且 $G$
+ 布尔可表示时，存在精确代表 $f_{01}$ 使
+@@ -91,31 +93,54 @@
+
+ 
+ \tableofcontents
+ 
+-\section{引言：自指语义、对称破缺定理与条件方阵}
+-
+-有限布尔自映射首先可以被读成一个自指语句系统。设系统含有 $n$ 条
+-原子语句；一个向量 $x\in\Bn$ 是候选真值赋值，而
+-\[
+-                       f:\Bn\longrightarrow\Bn
+-\]
+-给出在该赋值下各语句重新计算后的真值。系统接受 $x$，恰好是
+-$f(x)=x$。因此，固定点不是附加结构，而是“相容真值赋值”的精确代数表达。
+-无固定点映射对应说谎者型现象：没有任何赋值能够同时满足系统。
+-
+-另一方面，坐标置换会同时重标号语句和真值坐标。若
+-\[
+-                f(x^\sigma)=f(x)^\sigma\qquad(x\in\Bn),
+-\]
+-则 $\sigma$ 是系统的句法对称。一个固定点可能保持全部句法对称，也可能
+-被某个系统对称移动。本文始终用“对称破缺固定点”描述后一现象，并把
+-历史称呼只留在定义后的兼容说明中。
+-
+-布尔函数的不变群由 Clote--Kranakis 系统研究
+-\cite{CloteKranakis1991}。Cao--Hsiung 随后把精确置换对称与布尔自指
+-系统联系起来，并提出如下问题 \cite{CaoHsiung2026}：
+-是否存在一个布尔可表示置换群，它既不能由无固定点映射精确表示，
+-也不能由对称破缺固定点映射精确表示？他们还证明，自然交错群
+-$A_n$ 在 $n\geq4$ 时不是布尔可表示群。
++\section{引言：多种数学语言中的同一个精确实现问题}
++
++设 $f:\Bn\to\Bn$ 是有限布尔自映射，坐标置换同时作用于定义域与值域。
++两个最基本的对象彼此制约：
++\[
++ \Sym(f)=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma\text{ 对所有 }x\text{ 成立}\},
++ \qquad
++ \Fix(f)=\{x:f(x)=x\}.
++\]
++前者是映射的精确重标号群，后者是一个有限 $\Sym(f)$-集。本文研究的问题是：
++精确指定前者以后，能否控制后者中是否出现平凡群轨道与非平凡群轨道？
++
++这个实现问题在不限制真值表与状态转移图的层面，有几种精确的标准表述。
++在有限等变动力系统中，
++$\Fix(f)$ 的点是平衡态，其稳定子刻画该平衡态保持还是破坏系统对称。在同步
++布尔网络中，它们是单点吸引子；指定吸引子设计与固定点数量界已有独立
++研究传统 \cite{KobayashiHiraishi2014,GadouleauRichardRiis2015}。若写成
++$f=(f_1,\ldots,f_n)$，同一个集合又是布尔方程组
++\[
++                         f_i(x)=x_i\qquad(1\leq i\leq n)
++\]
++的解集。最后，在每个顶点只有一条出边 $x\to f(x)$ 的函数有向图中，固定点
++就是自环，而由坐标置换诱导的图自同构恰好对应 $\Sym(f)$ 的元素。函数有向图
++本身是一个经典组合对象 \cite{Harary1959}。
++
++这些翻译归结出一个共同问题。给定可以写成 $\Sym(f)$ 的置换群
++$G\leq S_n$，$\Fix(f)$ 中能出现哪些平凡 $G$-轨道和非平凡 $G$-轨道？
++等价地，可以问对称平衡态与对称破缺平衡态、布尔方程组的群不变解与非不变解，
++或函数有向图中两种坐标轨道层上的自环。第 \ref{sec:consequences} 节证明这些
++等价并逐条写出主定理在各语言中的精确推论。那里保留的限制也是结论的一部分：
++本文不控制网络局部性或线路大小，不控制合取范式编码的语法，也不控制函数
++有向图的完整自同构群。
++
++精确群这一侧属于有限函数的置换不变群及其伽罗瓦联系研究
++\cite{CloteKranakis1991,HorvathMakayPoschelWaldhauser2015,
++HorvathPoschelReichard2021}。本文在群实现问题之上再问：固定同一个精确群以后，
++解集可以具有怎样的粗轨道结构。这个问题并不分类哪些群布尔可表示。
++
++它还有逻辑解释。把 $n$ 个坐标视作原子语句，把 $x\in\Bn$ 视作候选真值赋值，
++$f(x)$ 是在该赋值下重新计算得到的真值。于是 $f(x)=x$ 表示赋值相容，坐标
++置换表示句法重标号。一个相容赋值可能保持全部句法对称，也可能被某个系统
++对称移动。本文称后一种点为\emph{对称破缺固定点}；历史称呼只保留在定义后的
++兼容说明中。
++
++Cao--Hsiung 正是从这一逻辑解释出发提出问题 \cite{CaoHsiung2026}：是否存在
++一个布尔可表示置换群，它既不能由无固定点映射精确表示，也不能由对称破缺
++固定点映射精确表示？他们还证明，自然交错群 $A_n$ 在 $n\geq4$ 时不是布尔
++可表示群。这个问题挑出了上述共同轨道实现问题中的一个格子。
+ 
+ 在进入一般定理前，次数二已经把三分类以及后文的四模式完整展示出来。
+ 令 $\tau$ 交换两个坐标，取 $G=\langle\tau\rangle=S_2$。按
+@@ -2109,6 +2134,113 @@
+
+ 
+ 非平凡性假设是尖锐的：命题 \ref{prop:trivial} 表明平凡群没有
+ 对称破缺固定点精确代表。
++
++\section{有限等变动力、布尔方程与函数有向图中的推论}
++\label{sec:consequences}
++
++现在回收引言中给出的几种表述。本节不是给主定理附会相似概念，而是证明
++四种标准语言表达的是同一个实现问题。
++
++\begin{proposition}[翻译原理]\label{prop:translation-principle}
++设 $f:\Bn\to\Bn$ 为 $G$-等变映射。写 $f=(f_1,\ldots,f_n)$，并以
++$\mathcal E_f$ 表示真值表方程组 $f_i(x)=x_i$。定义其变量与方程指标的对角
++重标号群为
++\[
++ \Gamma_{\rm eq}(f)
++ :=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma
++                 \text{ 对所有 }x\in\Bn\text{ 成立}\}.
++\]
++因此，下文的“方程组对称”指重标后的真值表方程组逐字相等，不是只保持解集的
++语义对称，也不是某个合取范式编码的自同构群。本节约定吸引子指同步状态转移图
++的终端强连通分量；在有限确定性情形，这等价于周期轨道。于是：
++\begin{enumerate}
++\item $\Fix(f)$ 是有限 $G$-集，而且一个固定点的 $G$-轨道为单点，当且仅当
++它属于 $F_G$；
++\item $\Fix(f)$ 是 $\mathcal E_f$ 的解集，而且
++$\Gamma_{\rm eq}(f)=\Sym(f)$；
++\item 把 $f$ 视为同步布尔网络的更新映射时，$\Fix(f)$ 恰好是其单点吸引子集合；
++\item 在边为 $x\to f(x)$ 的函数有向图 $D_f$ 中，带自环顶点恰好是
++$\Fix(f)$，而一个坐标置换诱导 $D_f$ 的自同构，当且仅当它与 $f$ 交换。
++\end{enumerate}
++因此，若 $\Sym(f)=G$，则方程组同时重标变量与方程的群，以及 $D_f$ 中由
++坐标置换诱导的自同构群，都恰好等于 $G$。
++\end{proposition}
++
++\begin{proof}
++若 $f(x)=x$ 且 $g\in G$，等变性给出
++$f(x^g)=f(x)^g=x^g$，所以 $\Fix(f)$ 在 $G$ 下不变。点 $x$ 的轨道为单点，
++恰好是 $x^g=x$ 对所有 $g\in G$ 成立，这正是 $x\in F_G$。等价式
++\[
++ x\in\Fix(f)\quad\Longleftrightarrow\quad
++ f_i(x)=x_i\text{ 对每个 }i\text{ 成立}
++\]
++给出方程组表述，而 $\Gamma_{\rm eq}(f)$ 的显示定义就是 $\Sym(f)$ 的定义条件。
++确定性同步更新映射的固定状态构成单顶点终端强连通分量；
++反之，每个单点吸引子都是固定点。最后，坐标置换 $\sigma$ 保持每条边
++$x\to f(x)$，当且仅当
++\[
++ x^\sigma\longrightarrow f(x)^\sigma
++ \quad\text{是从 }x^\sigma\text{ 出发的边},
++\]
++也就是 $f(x^\sigma)=f(x)^\sigma$ 对所有 $x$ 成立。这正是
++$\sigma\in\Sym(f)$。
++\end{proof}
++
++\begin{corollary}[四种语言中的无条件实现]
++\label{cor:multidomain-unconditional}
++设 $n\geq1$，且 $1\neq G\leq S_n$ 布尔可表示。则下列两种轨道模式分别可由
++精确坐标群为 $G$ 的映射实现：
++\begin{enumerate}
++\item 非空但不含单点轨道的固定点 $G$-集；
++\item 同时含单点轨道与非单点轨道的固定点 $G$-集。
++\end{enumerate}
++等价地，存在精确坐标对称群为 $G$ 的同步布尔网络，其单点吸引子分别具有
++上述两种轨道模式；存在同时重标变量与方程的精确群为 $G$ 的布尔方程组
++$f_i(x)=x_i$，其解集分别具有同样模式；还存在顶点集为 $\Bn$ 的函数有向图，
++其精确坐标诱导自同构群为 $G$，且带自环顶点分别具有同样模式。
++\end{corollary}
++
++\begin{proof}
++应用定理 \ref{thm:breaking-main}。其 $01$ 代表的外部固定点集合非空而内部
++固定点集合为空。由命题 \ref{prop:translation-principle}，这恰好是非空但
++没有单点轨道的固定点 $G$-集。其 $11$ 代表同时有内部与外部固定点，因而同时
++有单点轨道与非单点轨道。网络、方程组与函数有向图的陈述由同一命题的其余
++部分得到，而且每次翻译都保持坐标群的精确性。
++\end{proof}
++
++\begin{corollary}[条件四模式推论]
++\label{cor:multidomain-conditional}
++设 $n\geq1$，且 $1\neq G\leq S_n$ 布尔可表示。在定理
++\ref{thm:main} 的假设 $\mathsf{(R)}$ 下，四种可能
++\[
++ (\text{单点轨道不存在/存在},
++  \text{非单点轨道不存在/存在})
++ \in\{0,1\}^2
++\]
++分别由某个布尔自映射的固定点 $G$-集实现，而该映射的精确坐标对称群为
++$G$。因此，同步布尔网络的单点
++吸引子、布尔方程组的解轨道，以及函数有向图的带自环顶点轨道，也分别实现
++这四种可能；这里的精确坐标含义均按命题 \ref{prop:translation-principle}。
++\end{corollary}
++
++\begin{proof}
++定理 \ref{thm:main} 的四个代表分别实现内部与外部固定点的
++$00,01,10,11$ 模式。由命题 \ref{prop:translation-principle} 第一项，
++这正是单点与非单点 $G$-轨道的四种占用模式；其余三项把同一陈述转入另外
++三种语言。
++\end{proof}
++
++\begin{remark}[推论的范围]\label{rem:application-boundaries}
++网络推论没有指定交互图、有界入度、单调性、阈值形式或线路复杂度。方程组
++推论允许任意真值表坐标函数，没有给出多项式规模或有界宽度的合取范式或
++约束满足编码。函数有向图推论只控制由坐标置换诱导的自同构：若
++$\widehat{S_n}$ 表示坐标置换在 $\Bn$ 上的作用，则本文证明
++\[
++ \operatorname{Aut}(D_f)\cap\widehat{S_n}=\widehat G,
++\]
++而不是 $\operatorname{Aut}(D_f)=\widehat G$。这些都是主定理的精确结构重述，
++不是对相邻文献中更强受约束问题的回答。
++\end{remark}
+ 
+ \appendix
+ 
+@@ -2376,6 +2508,33 @@
+
+ 553--590 (1991), DOI
+ \href{https://doi.org/10.1137/0220036}{10.1137/0220036}.&
+ 布尔函数不变群的历史背景，不是形式化输入。\\
++布尔网络固定点&
++Koichi Kobayashi and Kunihiko Hiraishi,
++\emph{European Control Conference} (2014), DOI
++\href{https://doi.org/10.1109/ECC.2014.6862342}
++{10.1109/ECC.2014.6862342};
++Maximilien Gadouleau, Adrien Richard, and S\o ren Riis,
++\emph{SIAM Journal on Discrete Mathematics} \textbf{29}(4),
++2312--2335 (2015), DOI
++\href{https://doi.org/10.1137/140988358}{10.1137/140988358}.&
++指定单点吸引子与固定点数量界的背景；两者都不是形式化输入。\\
++有限函数不变群&
++Eszter K. Horv\'ath, G\'eza Makay, Reinhard P\"oschel, and Tam\'as Waldhauser,
++\emph{Open Mathematics} \textbf{13}(1) (2015), DOI
++\href{https://doi.org/10.1515/math-2015-0010}
++{10.1515/math-2015-0010};
++Eszter K. Horv\'ath, Reinhard P\"oschel, and Sven Reichard,
++\emph{Contributions to Algebra and Geometry} \textbf{62}(2),
++495--512 (2021), DOI
++\href{https://doi.org/10.1007/s13366-020-00525-4}
++{10.1007/s13366-020-00525-4}.&
++有限函数不变群及相关伽罗瓦联系的背景；两者都不是形式化输入。\\
++Harary&
++Frank Harary,
++\emph{Mathematische Annalen} \textbf{138}(3),
++203--210 (1959), DOI
++\href{https://doi.org/10.1007/BF01342903}{10.1007/BF01342903}.&
++函数有向图的经典背景，不是形式化输入。\\
+ Cook&
+ Roy T. Cook,
+ \emph{Australasian Journal of Philosophy} \textbf{89}(3),
+@@ -2462,6 +2621,40 @@
+
+ SIAM Journal on Computing \textbf{20} (1991), no.~3, 553--590.
+ \href{https://doi.org/10.1137/0220036}{doi:10.1137/0220036}.
+ 
++\bibitem{GadouleauRichardRiis2015}
++M. Gadouleau, A. Richard, and S. Riis,
++\emph{Fixed points of Boolean networks, guessing graphs, and coding theory},
++SIAM Journal on Discrete Mathematics \textbf{29} (2015), no.~4, 2312--2335.
++\href{https://doi.org/10.1137/140988358}{doi:10.1137/140988358}.
++
++\bibitem{Harary1959}
++F. Harary,
++\emph{The number of functional digraphs},
++Mathematische Annalen \textbf{138} (1959), no.~3, 203--210.
++\href{https://doi.org/10.1007/BF01342903}{doi:10.1007/BF01342903}.
++
++\bibitem{HorvathMakayPoschelWaldhauser2015}
++E. K. Horv\'ath, G. Makay, R. P\"oschel, and T. Waldhauser,
++\emph{Invariance groups of finite functions and orbit equivalence of
++permutation groups},
++Open Mathematics \textbf{13} (2015), no.~1.
++\href{https://doi.org/10.1515/math-2015-0010}
++{doi:10.1515/math-2015-0010}.
++
++\bibitem{HorvathPoschelReichard2021}
++E. K. Horv\'ath, R. P\"oschel, and S. Reichard,
++\emph{Invariance groups of functions and related Galois connections},
++Contributions to Algebra and Geometry \textbf{62} (2021), no.~2, 495--512.
++\href{https://doi.org/10.1007/s13366-020-00525-4}
++{doi:10.1007/s13366-020-00525-4}.
++
++\bibitem{KobayashiHiraishi2014}
++K. Kobayashi and K. Hiraishi,
++\emph{Design of Boolean networks based on prescribed singleton attractors},
++in: 2014 European Control Conference, IEEE, 2014.
++\href{https://doi.org/10.1109/ECC.2014.6862342}
++{doi:10.1109/ECC.2014.6862342}.
++
+ \bibitem{Cook2011}
+ R. T. Cook,
+ \emph{The no-no paradox is a paradox},

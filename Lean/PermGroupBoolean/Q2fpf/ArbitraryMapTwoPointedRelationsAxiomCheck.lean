@@ -1,0 +1,44 @@
+import PermGroupBoolean.Q2fpf.ArbitraryMapTwoPointedRelations
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+open TwoLanePointedRelationCompiler
+open ArbitraryMapTwoPointedRelations
+
+variable {n : ℕ}
+variable (f : BoolSeq n → BoolSeq n)
+variable (G : Subgroup (Equiv.Perm (Fin n)))
+variable (A : BoolSeq n) (i : Fin n)
+variable (R_out R_in : StrictPointedRelation n)
+variable (w : EndpointNormalizedRepresentingWitness (n := n) G)
+
+#check outsideRelationOfMap
+#check insideRelationOfMap
+#check mem_outsideRelationOfMap_iff
+#check mem_insideRelationOfMap_iff
+#check compiledMap_outside_inside_apply_eq_of_ne_zero_of_ne_one
+#check compiledMap_outside_inside_eq_of_ne_zero_of_ne_one
+#check compiledMap_outside_inside_apply_eq_of_endpointNormalized
+#check compiledMap_outside_inside_eq_of_endpointNormalized
+#check stabilizerMeet_outside_inside_eq_Sym_of_endpointNormalized
+#check hasTwoLaneDiscrepancy_iff_exists_compiledMap_row_discrepancy
+#check hasTwoLaneDiscrepancy_outside_inside_iff_exists_row_discrepancy
+#check fixedPointFree_iff_forall_nonendpoint_row_discrepancy
+#check fixedPointFree_iff_forall_nonendpoint_twoLaneDiscrepancy
+#check extractedRelationPair_exact_of_symm_eq_of_endpointNormalized
+#check exists_exactRelationPair_of_symm_eq_of_endpointNormalized
+#check EndpointNormalizedRepresentingWitness
+#check EndpointNormalizedRepresentingWitness.representable
+#check EndpointNormalizedRepresentingWitness.exactRelationPair
+#check EndpointNormalizedRepresentingWitness.exists_exactRelationPair
+
+#print axioms compiledMap_outside_inside_eq_of_ne_zero_of_ne_one
+#print axioms compiledMap_outside_inside_eq_of_endpointNormalized
+#print axioms stabilizerMeet_outside_inside_eq_Sym_of_endpointNormalized
+#print axioms fixedPointFree_iff_forall_nonendpoint_row_discrepancy
+#print axioms EndpointNormalizedRepresentingWitness.exactRelationPair
+
+end PermGroupBoolean.Q2fpf

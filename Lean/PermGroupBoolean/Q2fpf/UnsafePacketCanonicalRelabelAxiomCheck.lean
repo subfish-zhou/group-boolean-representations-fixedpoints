@@ -1,0 +1,43 @@
+import PermGroupBoolean.Q2fpf.UnsafePacketCanonicalRelabel
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {n : ℕ}
+variable (Z : Set (BoolSeq n))
+variable (G : Subgroup (Equiv.Perm (Fin n)))
+variable (t : BoolSeq n → BoolSeq n)
+
+#check packetLiteralGraph
+#check graphStabIn_top_packetLiteralGraph_eq_relationStabilizer
+#check graphStabIn_top_identityPacketGraph_eq_relationStabilizer
+#check graphStabIn_top_complementPacketGraph_eq_relationStabilizer
+#check graphStabIn_top_zeroPacketGraph_eq_relationStabilizer
+#check graphStabIn_top_onePacketGraph_eq_relationStabilizer
+
+#check packetSafeComplementRelabel
+#check packetSafeComplementRelabel_fixedPointFree
+#check relationStabilizer_le_Sym_packetSafeComplementRelabel
+#check Sym_packetSafeComplementRelabel_eq_relationStabilizer
+#check FPFRepresentable_of_relationStabilizer_eq_packetSafeComplementRelabel
+
+#check zeroSafePacketRelabel
+#check zeroSafePacketRelabel_groundNatural_of_relationStabilizer_eq_top
+#check zeroSafePacketRelabel_fixedPointFree
+#check oneSafePacketRelabel
+#check oneSafePacketRelabel_groundNatural_of_relationStabilizer_eq_top
+#check oneSafePacketRelabel_fixedPointFree
+
+#check Sym_zeroSafePacketRelabel_eq_relationStabilizer
+#check Sym_oneSafePacketRelabel_eq_relationStabilizer
+
+#print axioms graphStabIn_top_packetLiteralGraph_eq_relationStabilizer
+#print axioms Sym_packetSafeComplementRelabel_eq_relationStabilizer
+#print axioms FPFRepresentable_of_relationStabilizer_eq_packetSafeComplementRelabel
+#print axioms zeroSafePacketRelabel_fixedPointFree
+#print axioms oneSafePacketRelabel_fixedPointFree
+
+end PermGroupBoolean.Q2fpf

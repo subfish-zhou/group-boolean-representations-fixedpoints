@@ -1,0 +1,22 @@
+[
+  {
+    "path": "papers/core/P5a-to-P5b.patch",
+    "sha256": "e2e7008d7d0e628e741baecc25462854944155a4a661df8da07ae51fb4510349",
+    "role": "original canonical-to-extended diff; historical provenance"
+  },
+  {
+    "path": "papers/core/P5b.tex",
+    "sha256": "8b84adbd8c25f875ca379965ba471394260309c82d8048fdff50f07f8f973fa0",
+    "role": "full author manuscript"
+  },
+  {
+    "path": "papers/core/P1.tex",
+    "sha256": "682ec81bc2b99a50d246765a84c39a1ee149a6790b0067c4c444ddc5e4789976",
+    "role": "full author manuscript"
+  },
+  {
+    "path": "papers/core/P5b-en.tex",
+    "sha256": "c06c84dd79c5ed4064c0352c8f0ba927894cef3d0a31b1606015ea948c026164",
+    "role": "full author manuscript"
+  }
+]

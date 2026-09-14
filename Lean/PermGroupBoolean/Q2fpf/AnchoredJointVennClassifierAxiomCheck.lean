@@ -1,0 +1,12 @@
+import PermGroupBoolean.Q2fpf.AnchoredJointVennClassifier
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms anchoredJointGroundOrbitCellFinset_pairRightAct_map
+#print axioms anchoredJointVennClassifier_pairRightAct_invariant
+#print axioms anchoredJointVennClassifier_candidate_pairRightAct_invariant
+#print axioms anchoredJointGroundOrbitCellFinset_fourXorOffsets
+#print axioms anchoredJointVennClassifier_candidateBiXorOffset
+#print axioms anchoredJointClassifiedLabelBankOfConstantProfiles
+#print axioms anchoredJointLiteralUnionSeparation
+#print axioms recoverable_of_anchoredJointProfiles

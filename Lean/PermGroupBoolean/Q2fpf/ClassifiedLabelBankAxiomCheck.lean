@@ -1,0 +1,6 @@
+import PermGroupBoolean.Q2fpf.ClassifiedLabelBank
+
+#print axioms PermGroupBoolean.Q2fpf.graphStabIn_selectedGraph_eq_listNamedMeet
+#print axioms PermGroupBoolean.Q2fpf.ClassifiedLabelBank.literalUnionSeparation
+#print axioms PermGroupBoolean.Q2fpf.ClassifiedLabelBank.selectedGraph_stabilizer_eq_listNamedMeet
+#print axioms PermGroupBoolean.Q2fpf.ClassifiedLabelBank.recoverable

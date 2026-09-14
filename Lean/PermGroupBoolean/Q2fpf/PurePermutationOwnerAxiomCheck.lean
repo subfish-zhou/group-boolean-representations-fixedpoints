@@ -1,0 +1,18 @@
+import PermGroupBoolean.Q2fpf.PurePermutationOwner
+
+open PermGroupBoolean.Q2fpf
+
+#check PurePermutationOwnerData
+#check PurePermutationOwnerData.ambient_mem_map_of_mem_kernel
+#check PurePermutationOwnerData.mem_G_of_mem_kernel
+#check PurePermutationOwnerData.kernel_eq_subgroupOf
+#check PurePermutationOwnerData.kernel_map_subtype_eq
+#check PurePermutationOwnerData.subgroupOf_normal
+#check PurePermutationOwnerData.owner_le_normalizer
+
+#print axioms PurePermutationOwnerData.ambient_mem_map_of_mem_kernel
+#print axioms PurePermutationOwnerData.mem_G_of_mem_kernel
+#print axioms PurePermutationOwnerData.kernel_eq_subgroupOf
+#print axioms PurePermutationOwnerData.kernel_map_subtype_eq
+#print axioms PurePermutationOwnerData.subgroupOf_normal
+#print axioms PurePermutationOwnerData.owner_le_normalizer

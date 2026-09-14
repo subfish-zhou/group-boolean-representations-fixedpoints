@@ -1,0 +1,18 @@
+import PermGroupBoolean.Q2fpf.ProtectedRelationSealOverlay
+
+open PermGroupBoolean
+open PermGroupBoolean.Q2fpf
+
+#check ProtectedRelationSealOverlayData
+#check finalMap
+#check relationSeal
+#check relationSeal_natural
+#check ProtectedRelationSealOverlayData.relation_seal_readout
+#check ProtectedRelationSealOverlayData.sym_le_relationStabilizer
+#check ProtectedRelationSealOverlayData.sym_le_activeLabelStab
+#check ProtectedRelationSealOverlayData.exact_symmetry
+#check ProtectedRelationSealOverlayData.fpf_representable
+#print axioms ProtectedRelationSealOverlayData.relation_seal_readout
+#print axioms ProtectedRelationSealOverlayData.sym_le_activeLabelStab
+#print axioms ProtectedRelationSealOverlayData.exact_symmetry
+#print axioms ProtectedRelationSealOverlayData.fpf_representable

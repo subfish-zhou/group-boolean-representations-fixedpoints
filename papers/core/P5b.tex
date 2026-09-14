@@ -1,0 +1,2707 @@
+% !TEX program = xelatex
+\documentclass[11pt,fontset=none]{ctexart}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx,microtype,graphicx}
+\usepackage{fontspec}
+\setCJKmainfont[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  SlantedFont={Noto Serif CJK SC},
+  BoldItalicFont={Noto Serif CJK SC Bold}
+]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.90]
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={布尔固定点—对称性精确实现：无条件对称破缺定理与条件四模式方阵},
+  pdfauthor={Ziyu Zhou}
+}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{question}[theorem]{问题}
+\renewcommand{\proofname}{证明}
+
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fixin}{\operatorname{Fix}_{\mathrm{in}}}
+\newcommand{\Fixout}{\operatorname{Fix}_{\mathrm{out}}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ellsub}{\ell_{\mathrm{sub}}}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Bn}{\{0,1\}^n}
+
+\title{布尔固定点—对称性精确实现：\\无条件对称破缺定理与条件四模式方阵}
+\author{Ziyu Zhou}
+\date{2026 年 7 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+令 $S_n$ 以坐标置换作用于布尔立方 $\Bn$。若一个子群
+$G\leq S_n$ 恰为某个布尔自映射 $f:\Bn\to\Bn$ 的等变群，
+则称 $G$ 布尔可表示。对精确代表 $f$，令
+$F_G=\{x:x^g=x\ (\forall g\in G)\}$，并把固定点分成
+$\Fixin(f)=\Fix(f)\cap F_G$ 与
+$\Fixout(f)=\Fix(f)\setminus F_G$。这给出无固定点型、
+对称破缺固定点型和对称保持固定点型三类；最后一类再按外部固定点是否
+存在分为纯、混合两个子情形。等价地，这两个存在位记录固定点 $G$-集中是否
+含单点与非单点轨道，也记录单点吸引子、布尔方程解和相应函数有向图中自环的
+对称类型。
+
+本文的无条件主结果是：当 $n\geq1$、$1\neq G\leq S_n$ 且 $G$
+布尔可表示时，存在精确代表 $f_{01}$ 使
+$\Fixin(f_{01})=\varnothing$、$\Fixout(f_{01})\neq\varnothing$；进一步
+存在精确代表 $f_{11}$ 同时具有内部和外部固定点。因此每个非平凡布尔
+可表示群都能由对称破缺固定点型映射精确实现，这肯定回答了
+Cao--Hsiung Question~2，并给出一个更强的确定分支而非二择。
+证明按作用是否本原、传递非本原或非传递分为三类，分别结合关系群理论、
+块系剖面和点轨道剖面，构造保持精确对称群的固定点插入。
+
+对于无固定点代表，我们证明了可表示性所蕴含的两个结构性归约；从这些归约
+到一般可复原证书的最后一步仍是一个独立开放假设。在这一假设下，同一群可
+分别实现 $00,01,10,11$ 四种模式。有根尾手术给出 $00\to10$ 与
+$01\to11$ 两条竖边，并保持全部外部固定点。Lean 开发核验了三分类与局部手术，并记录带两项已发表输入的 $01/11$ 定理；
+定理名称和公理依赖锥本身并不能核证论文中的有限数学输入。条件四模式定理则
+显式保留上述开放假设。
+\end{abstract}
+
+\tableofcontents
+
+\section{引言：多种数学语言中的同一个精确实现问题}
+
+设 $f:\Bn\to\Bn$ 是有限布尔自映射，坐标置换同时作用于定义域与值域。
+两个最基本的对象彼此制约：
+\[
+ \Sym(f)=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma\text{ 对所有 }x\text{ 成立}\},
+ \qquad
+ \Fix(f)=\{x:f(x)=x\}.
+\]
+前者是映射的精确重标号群，后者是一个有限 $\Sym(f)$-集。本文研究的问题是：
+精确指定前者以后，能否控制后者中是否出现平凡群轨道与非平凡群轨道？
+
+这个实现问题在不限制真值表与状态转移图的层面，有几种精确的标准表述。
+在有限等变动力系统中，
+$\Fix(f)$ 的点是平衡态，其稳定子刻画该平衡态保持还是破坏系统对称。在同步
+布尔网络中，它们是单点吸引子；指定吸引子设计与固定点数量界已有独立
+研究传统 \cite{KobayashiHiraishi2014,GadouleauRichardRiis2015}。若写成
+$f=(f_1,\ldots,f_n)$，同一个集合又是布尔方程组
+\[
+                         f_i(x)=x_i\qquad(1\leq i\leq n)
+\]
+的解集。最后，在每个顶点只有一条出边 $x\to f(x)$ 的函数有向图中，固定点
+就是自环，而由坐标置换诱导的图自同构恰好对应 $\Sym(f)$ 的元素。函数有向图
+本身是一个经典组合对象 \cite{Harary1959}。
+
+这些翻译归结出一个共同问题。给定可以写成 $\Sym(f)$ 的置换群
+$G\leq S_n$，$\Fix(f)$ 中能出现哪些平凡 $G$-轨道和非平凡 $G$-轨道？
+等价地，可以问对称平衡态与对称破缺平衡态、布尔方程组的群不变解与非不变解，
+或函数有向图中两种坐标轨道层上的自环。第 \ref{sec:consequences} 节证明这些
+等价并逐条写出主定理在各语言中的精确推论。那里保留的限制也是结论的一部分：
+本文不控制网络局部性或线路大小，不控制合取范式编码的语法，也不控制函数
+有向图的完整自同构群。
+
+精确群这一侧属于有限函数的置换不变群及其伽罗瓦联系研究
+\cite{CloteKranakis1991,HorvathMakayPoschelWaldhauser2015,
+HorvathPoschelReichard2021}。本文在群实现问题之上再问：固定同一个精确群以后，
+解集可以具有怎样的粗轨道结构。这个问题并不分类哪些群布尔可表示。
+
+它还有逻辑解释。把 $n$ 个坐标视作原子语句，把 $x\in\Bn$ 视作候选真值赋值，
+$f(x)$ 是在该赋值下重新计算得到的真值。于是 $f(x)=x$ 表示赋值相容，坐标
+置换表示句法重标号。一个相容赋值可能保持全部句法对称，也可能被某个系统
+对称移动。本文称后一种点为\emph{对称破缺固定点}；历史称呼只保留在定义后的
+兼容说明中。
+
+Cao--Hsiung 正是从这一逻辑解释出发提出问题 \cite{CaoHsiung2026}：是否存在
+一个布尔可表示置换群，它既不能由无固定点映射精确表示，也不能由对称破缺
+固定点映射精确表示？他们还证明，自然交错群 $A_n$ 在 $n\geq4$ 时不是布尔
+可表示群。这个问题挑出了上述共同轨道实现问题中的一个格子。
+
+在进入一般定理前，次数二已经把三分类以及后文的四模式完整展示出来。
+令 $\tau$ 交换两个坐标，取 $G=\langle\tau\rangle=S_2$。按
+$00,01,10,11$ 的顺序排列布尔行，并用同样的二进制记号表示像，定义
+\[
+\begin{array}{c|cccc|c|c}
+ &f(00)&f(01)&f(10)&f(11)&\Fixin(f)&\Fixout(f)\\ \hline
+ f_{00}&11&10&01&00&\varnothing&\varnothing\\
+ f_{01}&11&01&10&00&\varnothing&\{01,10\}\\
+ f_{10}&00&10&01&00&\{00\}&\varnothing\\
+ f_{11}&00&01&10&00&\{00\}&\{01,10\}.
+\end{array}                                                       \tag{1.1}
+\]
+四张表都与 $\tau$ 交换，故其精确坐标对称群都是 $S_2$；这里没有更大的
+坐标置换群可出现。对这个作用，$F_G=\{00,11\}$。因此第一行没有固定点，
+属于无固定点型；第二行恰固定 $01,10$，两个固定点都被 $\tau$ 互换，属于
+对称破缺固定点型；第三、四行都固定完全对称的行 $00$，属于对称保持
+固定点型，而第四行还同时具有两个对称破缺固定点。换成自指语句的语言，
+这四张两变量真值规则表分别具有零个相容赋值、两个互相交换的非对称相容
+赋值、唯一的完全对称相容赋值，以及一个完全对称赋值连同两个非对称赋值。
+这个数值例子也说明：正式分类只有三类，但对称保持固定点在记录内、外固定点是否
+同时出现后会分成两个模式。
+
+Cao--Hsiung 的问题只点名正式三分类中的前两类。若把固定点按是否落在
+$F_G$ 内分开，就出现两个独立的存在位，从而得到四种关联模式。在
+$\mathsf{(R)}$ 成立的条件下，本文同时给出前两类的代表并实现全部
+四个模式；其中 $01,11$ 两格不依赖该开放假设（仍使用正文明确列出的
+两项已发表输入）。
+
+\begin{theorem}[对称破缺与混合固定点精确实现]\label{thm:breaking-main}
+设 $n\geq1$，且 $1\neq G\leq S_n$。若 $G$ 布尔可表示，则分别存在
+精确代表 $f_{01},f_{11}:\Bn\to\Bn$，满足
+\[
+\begin{array}{c|cc}
+ &\Fixin\neq\varnothing&\Fixout\neq\varnothing\\ \hline
+f_{01}&\text{否}&\text{是}\\
+f_{11}&\text{是}&\text{是}.
+\end{array}                                                       \tag{1.2}
+\]
+特别地，每个非平凡布尔可表示群都有对称破缺固定点型精确代表。
+\end{theorem}
+这里“无条件”指不依赖本文开放的可复原证书假设；证明仍以通常方式调用
+正文明确陈述并引用的两个已发表定理。
+
+这直接否定了 Cao--Hsiung 问题所问的反例；它不是依赖
+$\mathsf{(R)}$ 的条件结论。下面的方阵把无固定点方向也纳入，但必须
+保留该开放桥作为假设。
+
+\begin{theorem}[条件固定点—对称性四模式精确实现]\label{thm:main}
+设 $n\geq1$，且 $1\neq G\leq S_n$。若 $G$ 布尔可表示，并且下列全称
+开放假设成立：
+\[
+\begin{gathered}
+ \forall m\geq1\ \forall H\leq S_m,\\[-1mm]
+ \bigl(1\neq H\ \wedge\ K(H)=H\ \wedge\
+       \neg\mathsf{KnownFinite}(H)\bigr)\\[-1mm]
+ \Longrightarrow H\text{ 有可复原有效基}
+\end{gathered},                              \tag{$\mathsf R$}
+\]
+其中 $\mathsf{KnownFinite}$ 是问题 \ref{prop:external-recovery} 前精确定义的
+具名同底集模型谓词，则分别存在
+\[
+             f_{00},f_{01},f_{10},f_{11}:\Bn\longrightarrow\Bn
+\]
+满足 $\Sym(f_{ij})=G$，且
+\[
+\begin{array}{c|cc}
+ij&\Fixin(f_{ij})\neq\varnothing&\Fixout(f_{ij})\neq\varnothing\\ \hline
+00&\text{否}&\text{否}\\
+01&\text{否}&\text{是}\\
+10&\text{是}&\text{否}\\
+11&\text{是}&\text{是}.
+\end{array}                                                       \tag{1.3}
+\]
+这里的内、外固定点均相对于共同的 $F_G$ 而言。
+\end{theorem}
+
+量词顺序是结论的一部分：先固定同一个非平凡可表示群，再分别选择四个
+映射。四种模式两两互斥，故四个代表必然不同；定理绝不是让一个映射同时
+满足四行，也不是说每个表示 $G$ 的映射都具有某个预先指定的模式，更不是
+布尔可表示群的分类。定理 \ref{thm:breaking-main} 已经以确定的 $01$
+代表肯定回答 Cao--Hsiung 问题；条件方阵的新增内容是再实现 $00$ 与
+$10$，并把四个模式放在同一群上同时比较。
+
+证明先处理无条件的 $01$ 分量：从可表示性得到可插入精确表，再按作用为
+本原、传递非本原或非传递分成三支；其共同逻辑是恢复 $G$ 所需通道少于
+可供插入的被移动剖面。随后分析条件增强的 $00$ 分量：从 $F_G$ 的补集
+选择可复原有效标签，并在 $F_G$ 上放置刚性无固定点尾；一般分类到这种
+证书的最后一步正是公开保留的可复原证书假设。最后，对两个基点分别只
+改动 $F_G$：一条从全零行出发并覆盖 $F_G$ 的有根链既制造唯一的内部
+固定点，又阻止额外对称。局部不变量保证外部固定点集合原封不动，于是
+得到 $10$ 与 $11$。这也解释为何水平边不能由同一局部手术替代：外部
+存在位根本不会被 $F_G$ 内的改动改变。
+
+\section{正式三分类与四种固定点关联模式}\label{sec:definitions}
+
+固定 $\Omega=\{1,\ldots,n\}$，并把
+\[
+              \cB_\Omega=\{0,1\}^{\Omega}
+\]
+同时看作布尔行集合和幂集 $2^\Omega$。对
+$x\in\cB_\Omega$ 与 $\sigma\in\Sym(\Omega)$，采用右坐标作用
+\[
+                   (x^\sigma)(i)=x(\sigma i).
+\]
+若 $A_x=\{i:x(i)=1\}$，则
+$A_{x^\sigma}=\sigma^{-1}(A_x)$。取补与坐标作用交换，而且在
+$n\geq1$ 时没有布尔行等于自身的补。
+
+\begin{definition}[精确对称群与布尔可表示性]\label{def:sym}
+对 $f:\cB_\Omega\to\cB_\Omega$，令
+\[
+ \Sym(f)=\{\sigma\in\Sym(\Omega):
+        f(x^\sigma)=f(x)^\sigma\text{ 对每个 }x\in\cB_\Omega\text{ 成立}\}.
+\]
+若 $\Sym(f)=G$，则称 $f$ 是 $G$ 的\emph{精确布尔代表}。
+若某个这样的 $f$ 存在，则称 $G$ \emph{布尔可表示}。
+\end{definition}
+
+连续两次使用等变等式给出乘法封闭性；把 $x$ 换成
+$x^{\sigma^{-1}}$ 给出逆元封闭性。因此 $\Sym(f)$ 确实是一个子群。
+若只知道 $G\leq\Sym(f)$，则称 $f$ 为 $G$-等变映射。
+
+定义固定点集和 $G$-固定行集合
+\[
+ \Fix(f)=\{x:f(x)=x\},\qquad
+ F_G=\{x:x^g=x\text{ 对所有 }g\in G\text{ 成立}\}.
+\]
+常值行 $\zero$ 与 $\one$ 在任意坐标置换下不变，故总有
+$\zero,\one\in F_G$；当 $n\geq1$ 时二者不同，所以
+\[
+                             |F_G|\geq 2.                         \tag{2.1}
+\]
+若 $f$ 为 $G$-等变映射，则
+\[
+                        f(F_G)\subseteq F_G.                     \tag{2.2}
+\]
+事实上，对 $x\in F_G$ 与 $g\in G$，
+$f(x)^g=f(x^g)=f(x)$。
+
+对任意 $f$，以下记号中的群取其精确对称群：
+\[
+\Fixin(f)=\Fix(f)\cap F_{\Sym(f)},\qquad
+\Fixout(f)=\Fix(f)\setminus F_{\Sym(f)}.                          \tag{2.3}
+\]
+内部固定点保持 $f$ 的每一个精确对称；外部固定点则至少破坏一个精确对称。
+
+\begin{definition}[固定点—对称性三分类]\label{def:trichotomy}
+布尔自映射 $f$ 属于以下恰好一类：
+\begin{enumerate}
+\item \emph{无固定点型}：$\Fix(f)=\varnothing$；
+\item \emph{对称破缺固定点型}：
+\[
+ \Fix(f)\neq\varnothing,\qquad
+ \Fix(f)\cap F_{\Sym(f)}=\varnothing;
+\]
+\item \emph{对称保持固定点型}：
+\[
+ \Fix(f)\cap F_{\Sym(f)}\neq\varnothing.
+\]
+\end{enumerate}
+若相应类型的精确代表存在，就称 $G$ 具有相应的精确可实现性。
+\end{definition}
+
+\begin{theorem}[精确三分类]\label{thm:trichotomy}
+每个布尔自映射恰好属于定义 \ref{def:trichotomy} 的三个正式类别之一。
+\end{theorem}
+
+\begin{proof}
+若 $\Fix(f)=\varnothing$，则属于第一类。否则，若
+$\Fixin(f)\neq\varnothing$，则属于对称保持固定点型；若
+$\Fixin(f)=\varnothing$，所有已存在固定点都落在 $\Fixout(f)$，故属于
+第二类。第一类与另两类因固定点是否存在而互斥；第二类排除内部固定点，
+对称保持固定点型要求内部固定点存在，所以后两类也互斥。
+\end{proof}
+
+第二类的集合式定义与“存在固定点，且每个固定点都破坏某个非平凡对称”
+完全等价。
+
+\begin{lemma}[运动量词与集合条件]\label{lem:movement-equiv}
+设 $\Sym(f)=G$。则 $f$ 为对称破缺固定点型，当且仅当
+$f$ 有固定点，并且对每个 $x\in\Fix(f)$，都存在
+$g\in G\setminus\{1\}$ 使 $x^g\neq x$。
+\end{lemma}
+
+\begin{proof}
+若 $x\notin F_G$，则存在 $g\in G$ 使 $x^g\neq x$；这样的 $g$ 不可能
+是恒等元。反之，若 $g\in G$ 移动 $x$，则 $x$ 不被 $G$ 的每个元素
+固定，所以 $x\notin F_G$。对所有固定点应用这一等价，并保留
+$\Fix(f)\neq\varnothing$，即得结论。
+\end{proof}
+
+\begin{definition}[四种固定点关联模式]\label{def:four-patterns}
+以
+\[
+ i(f)=\mathbf1_{\Fixin(f)\neq\varnothing},\qquad
+ o(f)=\mathbf1_{\Fixout(f)\neq\varnothing}
+\]
+为内部、外部存在位，把 $f$ 的精细模式记作 $i(f)o(f)$。四种模式与
+正式三分类的关系为
+\[
+\begin{array}{c|c|c|c}
+\text{模式}&\Fixin(f)&\Fixout(f)&\text{正式类别}\\ \hline
+00&\varnothing&\varnothing&\text{无固定点型}\\
+01&\varnothing&\neq\varnothing&\text{对称破缺固定点型}\\
+10&\neq\varnothing&\varnothing&\text{对称保持固定点型（纯子情形）}\\
+11&\neq\varnothing&\neq\varnothing&\text{对称保持固定点型（混合子情形）}.
+\end{array}                                                       \tag{2.4}
+\]
+\end{definition}
+
+因此“纯/混合”不是第四、第五个正式类别，而只是对称保持固定点型内部的
+细分。四个逻辑模式对每个函数当然穷尽；在命题
+\ref{prop:external-recovery} 的假设下，定理 \ref{thm:main} 进一步说明，
+同一个非平凡布尔可表示群能够分别精确实现四格。
+
+\begin{center}
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+00&\xleftrightarrow{\ \text{外部位改变：须独立重构}\ }&01\\[-1mm]
+\substack{\updownarrow\\[-1mm]F_G\text{-局部}}&&
+\substack{\updownarrow\\[-1mm]F_G\text{-局部}}\\[-1mm]
+10&\xleftrightarrow{\ \text{外部位改变：须独立重构}\ }&11
+\end{array}                                                       \tag{2.5}
+\]
+\end{center}
+图 (2.5) 中只有竖边表示保持精确对称群且只改动 $F_G$ 的手术。
+水平边以及两条对角线都会改变外部存在位，不能宣称为这种局部变换。
+
+\begin{remark}[历史来源与 Lean 对应]\label{rem:compatibility}
+Cook 的哲学文献所讨论的对应现象在本文中统一称作“对称破缺固定点系统”
+\cite{Cook2011}。Lean 正式接口使用标识
+\texttt{SymmetryBreakingFixedPointType} 与 \texttt{SymmetryPreservingFixedPointType}；前者等价于本文的
+“对称破缺固定点型”，后者等价于“存在对称保持固定点”。
+这些名称与本文的固定点—对称性三分类完全一致。
+\end{remark}
+
+\begin{proposition}[平凡群边界]\label{prop:trivial}
+平凡子群不能由对称破缺固定点型映射精确表示。
+\end{proposition}
+
+\begin{proof}
+若 $\Sym(f)=1$，则 $\Sym(f)$ 中没有非恒等元。引理
+\ref{lem:movement-equiv} 所要求的运动元因而不存在。
+\end{proof}
+
+\begin{corollary}[Cao--Hsiung 问题 2]\label{cor:fixedPointNormalization}
+不存在一个正次数的非平凡布尔可表示置换群，使它既无无固定点精确代表，
+又无对称破缺固定点精确代表。
+\end{corollary}
+
+\begin{proof}
+由定理 \ref{thm:breaking-main}，每个这样的群都有模式 $01$ 的精确代表，
+因而必有对称破缺固定点精确代表。这已经排除了所述反例；无需假设命题
+\ref{prop:external-recovery}。
+\end{proof}
+
+\section{精确对称性的共同语言}\label{sec:common}
+
+四格构造都必须防止出现“额外对称”。为看清这一点，把 $f$ 的函数图写成
+\[
+                  \Gamma_f=\{(x,f(x)):x\in\cB_\Omega\}.
+\]
+$\Sym(\Omega)$ 对 $\cB_\Omega^2$ 作对角作用
+$(x,y)^\sigma=(x^\sigma,y^\sigma)$。于是
+\[
+        \sigma\in\Sym(f)\quad\Longleftrightarrow\quad
+        \Gamma_f^\sigma=\Gamma_f.                            \tag{3.1}
+\]
+所以精确表示问题等价于构造一个函数图，使其集合稳定子恰为 $G$。
+
+\begin{definition}[破缺见证]\label{def:breaker}
+设 $f$ 为 $G$-等变映射。对 $\sigma\in\Sym(\Omega)\setminus G$，
+若存在 $x\in\cB_\Omega$ 使
+\[
+                  f(x^\sigma)\neq f(x)^\sigma,
+\]
+则称 $x$ 是 $\sigma$ 的\emph{破缺见证}。
+\end{definition}
+
+有限性给出一个基本压缩原则：若 $\Sym(f)=G$，则每个
+$\sigma\notin G$ 都有破缺见证；从所有见证中可选有限个，使相应局部
+函数图的共同稳定子仍为 $G$。困难在于，给局部片段加上名称或颜色后成立的
+稳定子等式，去掉名称并合成一张实际函数图时未必仍成立。$00$ 基点的
+“可复原”条件直接检查无颜色联合图；$01$ 基点则用剖面本身的关联数或矩
+迫使任何新对称进入一个受控环境群，再由保留通道切回 $G$。
+
+这就是两个水平基点真正共享的部分。有效标签并不是插入剖面，刚性尾也不是
+通道精简的对偶。竖直方向则使用另一套统一机制：只在 $F_G$ 上替换函数表，
+以轨道覆盖强制逐点刚性，并由局部不变量保留全部外部固定点。
+
+\part{实现方阵的局部结构}
+
+\section{外部固定点不变量与局部边}\label{sec:local-invariant}
+
+先记录限制局部手术能力的精确事实。它不是计数现象，而是由集合定义立即
+推出的不变量。
+
+\begin{theorem}[$F_G$-局部手术的外部不变量]\label{thm:outside-invariant}
+设 $\Sym(f)=\Sym(f_0)=G$，并且
+\[
+                 f(x)=f_0(x)\qquad(x\notin F_G).                 \tag{L1}
+\]
+则
+\[
+                         \Fixout(f)=\Fixout(f_0).                 \tag{L2}
+\]
+\end{theorem}
+
+\begin{proof}
+对 $x\notin F_G$，式 (L1) 直接给出
+$f(x)=x\Longleftrightarrow f_0(x)=x$。两边同时只取
+$\Bn\setminus F_G$ 中的点，即得 (L2)。
+\end{proof}
+
+所以只改 $F_G$ 时外部存在位 $o(f)$ 保持不变。竖直边
+$00\leftrightarrow10$ 与 $01\leftrightarrow11$ 正是同一外部位上的
+内部开关；水平边 $00\leftrightarrow01$、$10\leftrightarrow11$
+以及两条对角线都会改变外部位，必须独立重构。特别地，不能把从 $00$
+到 $01$ 的深层存在性证明描述成一次简单的 $F_G$-局部修改。
+
+\section{覆盖根链、唯一内部固定点与精确对称}\label{sec:rooted-tail}
+
+局部竖边的向上方向由一条有根尾给出。式 (2.1) 保证
+$F_G$ 至少有两个点。写
+\[
+        F_G=\{a_0,a_1,\ldots,a_{m-1}\},\qquad a_{m-1}=\zero,
+\]
+并在 $F_G$ 上定义
+\[
+             h(a_0)=a_0,\qquad h(a_i)=a_{i-1}\quad(1\leq i<m).
+                                                                    \tag{R1}
+\]
+于是从 $\zero=a_{m-1}$ 出发的正向轨道逐次经过整个 $F_G$，而
+$a_0$ 是唯一固定点。当 $m=2$ 时可取 $a_0=\one$，所以 (R1) 恰为
+\[
+                             \zero\longmapsto\one\longmapsto\one.
+                                                                    \tag{R2}
+\]
+覆盖性来自这条有根链，而不是来自恒等映射；恒等映射从 $\zero$ 出发的
+轨道只有 $\{\zero\}$，不能覆盖 $F_G$。
+
+\begin{theorem}[相对有根尾插入]\label{thm:rooted-insertion}
+设 $n\geq1$，$\Sym(f_0)=G$。则存在 $f:\Bn\to\Bn$ 及 $r\in F_G$，
+使得
+\[
+\begin{gathered}
+ \Sym(f)=G,\qquad f(x)=f_0(x)\quad(x\notin F_G),\\
+ f(r)=r,\qquad
+ \{x\in F_G:f(x)=x\}=\{r\}.                                      \tag{R3}
+\end{gathered}
+\]
+\end{theorem}
+
+\begin{proof}
+在 $F_G$ 上取 (R1) 的 $h$，在其补集保留 $f_0$，得到拼接映射 $f$。
+因为 $G$ 逐点固定 $F_G$，且 $f_0$ 为 $G$-等变映射，故
+$G\leq\Sym(f)$。式 (R1) 立即给出 (R3) 的固定点结论。
+
+精确性的关键是“从全零行覆盖”。设坐标置换 $\tau$ 与 $f$ 交换。
+每个坐标置换都固定 $\zero$，于是它也固定
+$f^k(\zero)$ 的每一项；这些迭代在 $F_G$ 上就是 $h^k(\zero)$，由覆盖性
+遍历 $F_G$，故 $\tau$ 逐点固定 $F_G$。它因此也保持
+$\Bn\setminus F_G$，而 $f$ 在该处等于 $f_0$。在 $F_G$ 上，
+$f_0(F_G)\subseteq F_G$，所以 $\tau$ 同样与 $f_0$ 交换。于是
+$\tau\in\Sym(f_0)=G$，证明 $\Sym(f)\leq G$。
+\end{proof}
+
+\begin{corollary}[竖直两边的向上实现]\label{cor:vertical-up}
+对同一个精确群 $G$，相对有根尾插入把任意 $00$ 代表变成 $10$ 代表，
+把任意 $01$ 代表变成 $11$ 代表，而且均只改动 $F_G$。
+\end{corollary}
+
+\begin{proof}
+定理 \ref{thm:rooted-insertion} 制造一个内部固定点；定理
+\ref{thm:outside-invariant} 保持外部固定点集。因此内部位由 $0$ 变为
+$1$，外部位不变。
+\end{proof}
+
+反向竖边使用无固定点尾去掉全部内部固定点，见命题
+\ref{prop:tail-surgery}；定理 \ref{thm:outside-invariant} 同样保证
+$10$ 只能落到 $00$，$11$ 只能落到 $01$。
+
+\part{无条件主分支 \texorpdfstring{$01$}{01}：对称破缺固定点精确表示}
+
+\section{尾部手术、通道精简与恒等插入}\label{sec:insertion}
+
+$01$ 基点的证明不使用 $00$ 基点的分类—证书聚合输入。它首先利用一个
+已经在布尔表层内部证明的相对手术归约。
+
+\begin{proposition}[$F_G$ 上的去固定点手术]\label{prop:tail-surgery}
+设 $n\geq1$ 且 $\Sym(f_0)=G$。则存在精确代表 $p$，使
+\[
+ p(x)=f_0(x)\quad(x\notin F_G),\qquad
+ \Fix(p)\cap F_G=\varnothing.                                    \tag{7.1}
+\]
+因而每个布尔可表示的 $G$ 或有无固定点精确代表，或有对称破缺固定点
+精确代表。
+\end{proposition}
+
+\begin{proof}
+在 $F_G$ 上把 $f_0$ 替换为从 $\zero$ 出发覆盖全部 $F_G$ 的无固定点
+尾，在 $\Bn\setminus F_G$ 上完全保留 $f_0$。当 $|F_G|=2$ 时尾部是
+$\zero\leftrightarrow\one$；当 $|F_G|\geq3$ 时使用二环加进入链。
+任何新表的对称都固定 $\zero$，再沿其正向轨道逐点固定 $F_G$；在补集上
+新旧表相同，因而该对称也属于 $\Sym(f_0)=G$。反向包含由 $G$-等变性
+成立，所以精确对称群不变。尾部无固定点，得到 (7.1)。
+
+若 $p$ 没有固定点，得到第一种结论；否则由 (7.1) 和引理
+\ref{lem:movement-equiv} 得到第二种结论。这里的二择只用于产生一个
+起始表，不是对所有表示 $G$ 的函数作穷尽分类。
+\end{proof}
+
+接下来抽象两种非本原分支共同使用的通道。设 $A$ 是包含 $G$ 的环境群，
+且
+\[
+                 \cB_\Omega=\coprod_{\alpha\in I}P_\alpha
+\]
+是由 $A$-不变剖面组成的有限分拆。对精确表 $p$，令
+\[
+ H_\alpha=\{\sigma\in A:
+     p(x^\sigma)=p(x)^\sigma\text{ 对所有 }x\in P_\alpha\}.
+\]
+则 $G\leq H_\alpha$ 且 $\bigcap_{\alpha\in I}H_\alpha=G$。
+
+\begin{lemma}[通道精简]\label{lem:thinning}
+存在 $J\subseteq I$ 使
+\[
+             G=\bigcap_{\alpha\in J}H_\alpha,\qquad
+             |J|\leq\ellsub(A)-\ellsub(G),
+\]
+其中 $\ellsub(K)$ 是 $K$ 中严格子群链的最大长度。
+\end{lemma}
+
+\begin{proof}
+取关于包含极小且交为 $G$ 的通道族，并依次相交。每加入一个通道，
+当前交都严格下降；否则该通道可删除。于是得到一条从 $A$ 降到 $G$
+的严格子群链，通道数不超过相应链长差。
+\end{proof}
+
+\begin{lemma}[遗漏剖面上的恒等插入]\label{lem:identity-insertion}
+设 $p$ 无固定点且 $\Sym(p)=G$。设 $Q=P_\beta$ 非空并满足：
+\begin{enumerate}
+\item $Q$ 中每一行都被 $G$ 的某个非恒等元移动；
+\item $\Stab_{\Sym(\Omega)}(Q)\leq A$；
+\item 某组不含 $\beta$ 的保留通道在 $A$ 中的交为 $G$。
+\end{enumerate}
+定义
+\[
+ q(x)=
+ \begin{cases}
+ x,&x\in Q,\\
+ p(x),&x\notin Q.
+ \end{cases}
+\]
+则 $\Sym(q)=G$，$\Fix(q)=Q$，且 $q$ 为对称破缺固定点型。
+\end{lemma}
+
+\begin{proof}
+$Q$ 的 $G$-不变性使 $q$ 仍为 $G$-等变映射。由于 $p$ 无固定点，
+$q$ 的固定点恰为 $Q$。若 $\sigma\in\Sym(q)$，它保持固定点集 $Q$，
+由条件 (2) 有 $\sigma\in A$。在每个保留通道上 $q=p$，条件 (3)
+遂给出 $\sigma\in G$。所以 $\Sym(q)=G$。条件 (1) 再由引理
+\ref{lem:movement-equiv} 给出所需类型。
+\end{proof}
+
+非传递分支中的遗漏剖面本身未必能恢复点轨道分解，因而不能把上一引理的
+$\Stab(Q)\leq A$ 当作自动成立。下面的版本把“锚”编码进实际函数图；它
+以从 $\zero$ 出发的正向轨道恢复环境群，而不要求固定点集 $Q$ 恢复环境群。
+
+\begin{lemma}[带锚恒等插入]\label{lem:anchored-identity-insertion}
+设 $p$ 无固定点且 $\Sym(p)=G$，置 $F=F_G$、$C=\Bn\setminus F$。
+设 $G\leq A\leq\Sym(\Omega)$，且
+\[
+                         C=\coprod_{\alpha\in I}P_\alpha
+\]
+是 $A$-不变分拆。对每个 $\alpha$ 令
+\[
+ H_\alpha=\{\sigma\in A:
+ p(x^\sigma)=p(x)^\sigma\text{ 对所有 }x\in P_\alpha\}.
+\]
+假设 $Q=P_\beta$ 非空，并且：
+\begin{enumerate}
+\item $Q$ 中每一行都被 $G$ 的某个非恒等元移动；
+\item 存在 $J\subseteq I\setminus\{\beta\}$ 使
+$\bigcap_{\alpha\in J}H_\alpha=G$；
+\item 有有限锚集 $R\subseteq F$，满足
+\[
+ \{\sigma\in\Sym(\Omega):r^\sigma=r\ (r\in R)\}\leq A.
+\]
+\end{enumerate}
+则存在显式映射 $q:\Bn\to\Bn$，使
+$\Sym(q)=G$、$\Fix(q)=Q$，且 $q$ 为对称破缺固定点型。
+\end{lemma}
+
+\begin{proof}
+取 $F$ 的无重复枚举
+\[
+                 z_0=\zero,z_1,\ldots,z_{m-1},
+\]
+使每个锚都出现在其中（可先列 $\zero$，再列 $R\setminus\{\zero\}$，
+最后列其余元素）。由 $n\geq1$ 有 $m=|F|\geq 2$。在 $F$ 上定义
+\[
+ h(z_i)=z_{i+1}\quad(0\leq i<m-1),\qquad
+ h(z_{m-1})=z_{m-2}.                                             \tag{7.3}
+\]
+这是“一条覆盖 $F$ 的有根链加末端二环”：它没有固定点，而从
+$\zero$ 出发的正向轨道依次访问每个 $z_i$，特别访问每个锚。现在定义
+\[
+ q(x)=
+ \begin{cases}
+ h(x),&x\in F,\\
+ x,&x\in Q,\\
+ p(x),&x\in C\setminus Q.
+ \end{cases}                                                     \tag{7.4}
+\]
+三块两两不交，故 (7.4) 是实际函数而非带名称的标记。$G$ 逐点固定
+$F$，且 $h(F)\subseteq F$；又因 $Q$ 是 $A$-不变集而特别是
+$G$-不变集，所以 $q$ 为 $G$-等变映射。$h$ 与 $p$ 均无固定点，故
+$\Fix(q)=Q$。
+
+若 $\sigma\in\Sym(q)$，坐标置换先固定 $z_0=\zero$。由交换等式归纳，
+\[
+ z_i^\sigma=q^i(\zero)^\sigma=q^i(\zero^\sigma)=q^i(\zero)=z_i
+ \qquad(0\leq i<m).
+\]
+因此 $\sigma$ 固定所有锚，条件 (3) 给出 $\sigma\in A$。对每个
+$\alpha\in J$，有 $P_\alpha\cap(F\cup Q)=\varnothing$，所以
+$q=p$ 于 $P_\alpha$；$\sigma$ 与 $q$ 交换遂说明
+$\sigma\in H_\alpha$。条件 (2) 给出 $\sigma\in G$。结合
+$G\leq\Sym(q)$ 得 $\Sym(q)=G$；条件 (1) 与
+引理 \ref{lem:movement-equiv} 还说明 $q$ 是对称破缺固定点型。
+\end{proof}
+
+\begin{lemma}[统一子群链预算]\label{lem:chain}
+对 $m\geq 2$，
+\[
+                       \ellsub(S_m)\leq 2m-3.                 \tag{7.2}
+\]
+若 $H\leq A$ 且 $A$ 是有限群的直积或扩张，则一条严格子群链按投影与核
+分解，链长至多为相应因子链长之和。特别地，
+\[
+ \ellsub\!\left(\prod_iS_{m_i}\right)
+ \leq\sum_{i:m_i\geq2}(2m_i-3),
+\]
+而 $S_d\wr S_s=(S_d)^s\rtimes S_s$ 的链预算至多
+$s\ellsub(S_d)+\ellsub(S_s)$。若通道精简是在 $A$ 中把交降到 $H$，
+则所需通道数至多 $\ellsub(A)-\ellsub(H)$。
+\end{lemma}
+
+\begin{proof}
+第一式是 Babai 的对称群子群链界，按 Helfgott 所记录的精确形式使用
+\cite{Babai1986,Helfgott2018}。对直积逐个投影，并把链与连续坐标核相交；
+对扩张投影到商群并与正规核相交。每个严格步至少使某个投影或核中的链
+严格变化，故链长次可加。花环积结论是扩张结论与基群的逐因子结论。
+最后，极小通道族每加入一个通道都使当前交严格下降；从 $A$ 到 $H$ 的
+这段严格链至多占用总链中扣除 $H$ 内一条最长链后的步数。
+\end{proof}
+
+\section{本原作用：关系、十个作用与交错边界}\label{sec:primitive}
+
+本原作用没有块系可用，因此先寻找一个无序关系
+$\cR\subseteq 2^\Omega$。若 $\Aut(\cR)=G$，并且 $\cR$ 的每个成员
+都被 $G$ 的某个元素移动，则下述引理给出统一构造。
+
+\begin{lemma}[移动关系构造]\label{lem:relation}
+设 $\varnothing\ne\cR\subseteq2^\Omega$，且
+$\Aut(\cR)=G$。若 $\cR$ 的每个成员都被 $G$ 的某个非恒等元移动，
+则 $G$ 有对称破缺固定点精确代表。
+\end{lemma}
+
+\begin{proof}
+定义
+\[
+ f(x_A)=
+ \begin{cases}
+ x_A,&A\in\cR,\\
+ \overline{x_A},&A\notin\cR.
+ \end{cases}                                                  \tag{8.1}
+\]
+取补与坐标作用交换，所以 $\Sym(f)=\Aut(\cR)=G$；
+固定点集恰由 $\cR$ 索引，故 (8.1) 是对称破缺固定点精确代表。
+\end{proof}
+
+\begin{lemma}[全对称群构造]\label{lem:symmetric}
+若 $|\Omega|\geq2$，则 $S_\Omega$ 有对称破缺固定点精确代表。
+\end{lemma}
+
+\begin{proof}
+固定 $1\leq k<|\Omega|$，取非平凡权层
+$\cR=\{A\subseteq\Omega:|A|=k\}$。它的关系稳定子是 $S_\Omega$；
+每个成员都被交换其内一点与其外一点的对换移动。应用引理
+\ref{lem:relation}。
+\end{proof}
+
+\begin{theorem}[Dalla Volta--Siemons 本原关系群定理]\label{thm:dvs}
+若 $G$ 本原且
+$\Alt(\Omega)\nleq G$，则 $G$ 是关系群，除非它在同底集共轭意义下
+属于下列十个作用：
+\[
+\begin{array}{c|l}
+|\Omega|&G\\ \hline
+5&F_{20},\ C_5\\
+6&L_2(5).2\\
+8&\operatorname{AGL}_1(8),\ \mathrm{A}\Gamma\mathrm{L}_1(8)\\
+9&L_2(8),\ L_2(8).3,\ \operatorname{AGL}_1(9),\
+   \operatorname{ASL}_2(3)\\
+10&L_2(9).2 .
+\end{array}                                                   \tag{8.2}
+\]
+\end{theorem}
+
+\begin{proof}
+这是 Dalla Volta--Siemons \cite[定理~4.2]{DallaVoltaSiemons2012}
+的已发表分类输入：其中四个集合传递例外与六个轨道等价例外合并后，
+恰为 (8.2) 的十个同底集置换作用。本文只使用这一精确范围；下面对例外的
+对称破缺结论另作内部证明。
+\end{proof}
+
+对关系群，删去 $\varnothing$ 与 $\Omega$ 不改变关系稳定子，剩余成员
+都是被移动的真子集，故应用引理 \ref{lem:relation}。下面把十个例外的证书逐项展开；特别地，
+不能把“有一个 Lean 终端”误报成“已经列出一张与输入无关的有限真值表”。
+
+\begin{proposition}[十个本原例外的内部终端]\label{prop:exceptions}
+设 $H$ 是表中十个具名作用之一，底集为 $\Omega$；取 $s\in S_\Omega$ 并令
+$K=s^{-1}Hs$。则对 $K$ 的每个布尔精确代表，都存在 $K$ 的对称破缺固定点
+精确代表。因此量词覆盖具名作用及其全部同底集共轭副本，但不覆盖任意抽象
+同构作用。
+\end{proposition}
+
+\begin{proof}
+\leavevmode
+
+\paragraph{共同的遗漏权层证书。}
+记 $\cH_k=\{x\in\Bn:|\supp(x)|=k\}$。设 $p$ 是无固定点精确代表，
+$\Sym(p)=G$，并对权层定义局部群
+\[
+ L_k(p)=\{\sigma:p(x^\sigma)=p(x)^\sigma\ (x\in\cH_k)\}.
+\]
+若一列权值 $J$ 满足 $\bigcap_{j\in J}L_j(p)=G$，而
+$k\notin J$，则取实际插入剖面
+\[
+ q_k(x)=\begin{cases}x,&x\in\cH_k,\\p(x),&x\notin\cH_k.
+ \end{cases}                                                   \tag{8.3}
+\]
+若 $1\leq k\leq n-1$，则 $\Fix(q_k)=\cH_k$。一方面 $G$ 保持权层且与
+$p$ 交换，故 $G\leq\Sym(q_k)$；另一方面，与 $q_k$ 交换的置换在每个
+$j\in J$ 上仍通过 $p$ 的局部检验，故
+$\Sym(q_k)\leq\bigcap_{j\in J}L_j(p)=G$。这逐行解释了精确稳定子，而
+不是只说“保留了足够信息”。又因下列十个作用都传递，任取
+$x\in\cH_k$，可选 $i\in\supp(x)$、$j\notin\supp(x)$，再取
+$g\in G$ 使 $g(j)=i$；于是 $x^g\ne x$，且 $g\ne1$。所以 (8.3) 的每个
+固定行都被一个非恒等 $G$-元移动。
+
+定义
+\[
+ \Omega_{\rm ar}(m)=\sum_{\ell\text{ 为素数}}v_\ell(m),\qquad
+ r(G)=\Omega_{\rm ar}([S_n:G]).
+\]
+从任意给定的精确代表先作命题 \ref{prop:tail-surgery}：若已经得到
+对称破缺固定点代表便停止，否则得到上述 $p$。令 $K_0=S_n$。若 $K_i>G$，
+由 $\bigcap_{k=0}^nL_k(p)=\Sym(p)=G$，可选 $k_i$ 使
+$K_{i+1}=K_i\cap L_{k_i}(p)<K_i$。每次严格下降都有
+\[
+ [S_n:K_{i+1}]=[S_n:K_i][K_i:K_{i+1}],
+ \qquad [K_i:K_{i+1}]\ge2,                              \tag{8.3a}
+\]
+故 $\Omega_{\rm ar}([S_n:K_{i+1}])$ 至少比前一步增加一。又因 $G\le K_i$，
+$[S_n:K_i]\mid[S_n:G]$，所以至多经过 $r(G)$ 次严格下降便到达 $G$；所选
+权值列 $J$ 满足 $\bigcap_{j\in J}L_j(p)=G$。若有 $r(G)+1$ 个可用的非常值
+权层，则至少一层未进入 $J$，可在该层作恒等插入。这补全了下表使用的指数
+素因子重数预算，而不是只给一个未经定义的 $r$。
+
+\begingroup\scriptsize
+\setlength{\LTpre}{0.5\baselineskip}
+\setlength{\LTpost}{0.5\baselineskip}
+\begin{longtable}{
+ >{\raggedright\arraybackslash}p{1.8cm}
+ >{\raggedright\arraybackslash}p{3.1cm}
+ >{\raggedright\arraybackslash}p{4.0cm}
+ >{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+作用&同底集模型&实际函数或插入剖面&精确性证书\\ \midrule
+\endfirsthead
+\toprule
+作用&同底集模型&实际函数或插入剖面&精确性证书\\ \midrule
+\endhead
+$F_{20}$, $n=5$&
+$\mathbb F _5$ 上 $z\mapsto az+b$，$a\ne0$&
+(8.3)，固定单点层 $\cH_1$&
+二重传递推出 $L_1(p)=S_5$，贪心下降可完全避开权一层；故保留层交为
+$F_{20}$。\\
+$C_5$, $n=5$&
+$\mathbb Z/5$ 上由整周移位 $r$ 生成的正则循环群&
+$0\leftrightarrow1$；权一行恒等；其余行送到 $x^r$&
+在权二层，等变式说明 $r\sigma$ 与 $\sigma r$ 在全部二元子集上诱导同一
+置换，故 $r\sigma=\sigma r$。于是稳定子包含于
+$C_{S_5}(r)=\langle r\rangle$，反包含显然。固定行恰为五个权一行，且均被
+$r$ 移动。\\
+$L_2(5).2$, $n=6$&
+$\mathbb P^1(\mathbb F _5)$ 上由平移、非零伸缩和 $z\mapsto z^{-1}$
+生成的 $\operatorname{PGL}_2(5)$&
+(8.3)，在五个非常值权层中遗漏一层&
+有序互异三元组轨道给 $120\mid|G|$，故 $[S_6:G]\mid6$，从而
+$r\leq 2<5$。\\
+$\operatorname{AGL}_1(8)$, $n=8$&
+$\mathbb F _8$ 上 $z\mapsto az+b$&
+取 $c\in\mathbb F _8^\times$，$c^3=c+1$；对支集 $S$，若
+$|S|=4,\sum S=0$ 则保持，若 $|S|=2$ 则平移
+$c\sum S$，否则取补&
+完整稳定子计算见表后，结论恰为仿射群。固定行只能在权二或权四；传递性
+逐行给出移动元，且 $\{0,1,c,c+1\}$ 是显式固定支集。\\
+$\mathrm A\Gamma\mathrm L_1(8)$, $n=8$&
+前一仿射群再加入 $z\mapsto z^2$&
+(8.3)，七个非常值权层中遗漏一层&
+有序点对轨道和阶三 Frobenius 给 $168\mid|G|$，故指数整除 $240$，
+$r\leq6<7$。\\
+$L_2(8)$, $n=9$&
+$\mathbb P^1(\mathbb F _8)$ 上的分式线性作用&
+(8.3)，八个非常值权层中遗漏一层&
+有序互异三元组轨道给 $504\mid|G|$，指数整除 $720$，
+$r\leq7<8$。\\
+$L_2(8).3$, $n=9$&
+前一作用再加入固定 $\infty$ 的 $z\mapsto z^2$&
+(8.3)，八个非常值权层中遗漏一层&
+三元组轨道及其阶三 Frobenius 稳定子给 $1512\mid|G|$，指数整除
+$240$，$r\leq6<8$。\\
+$\operatorname{AGL}_1(9)$, $n=9$&
+$\mathbb F _9$ 上 $z\mapsto az+b$&
+(8.3)，固定单点层 $\cH_1$&
+二重传递给 $L_1(p)=S_9$，故下降列避开权一层，剩余局部群之交仍精确为
+$G$。\\
+$\operatorname{ASL}_2(3)$, $n=9$&
+$\mathbb F _3^2$ 上 $z\mapsto Az+b$，$\det A=1$&
+(8.3)，固定单点层 $\cH_1$&
+平移与行列式一线性变换的显式二重传递证明同样给
+$L_1(p)=S_9$，其余层贪心恢复 $G$。\\
+$L_2(9).2$, $n=10$&
+$\mathbb P^1(\mathbb F _9)$ 上由平移、伸缩、求逆生成的
+$\operatorname{PGL}_2(9)$&
+(8.3)，九个非常值权层中遗漏一层&
+有序互异三元组轨道给 $720\mid|G|$，指数整除 $5040$，
+$r\leq8<9$。\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{$\operatorname{AGL}_1(8)$ 的精确稳定子。}
+记表中支集映射为 $M(S)$。每个仿射映射都保持定义 $M$ 的三个分支，故
+$\operatorname{AGL}_1(8)\leq\Sym(M)$。反之，设点置换 $\phi$ 与 $M$ 交换，并令
+$L(x)=\phi(x)+\phi(0)$（域的特征为二）。交换式对每个
+$S\subseteq\mathbb F _8$ 给出 $M(\phi S)=\phi M(S)$。
+
+先证 $\phi$ 保持零和四元集。若 $S$ 是这种四元集，则 $M(S)=S$；若
+$\phi S$ 不零和，则 $M(\phi S)$ 是其补集，不可能仍等于 $\phi S$。把此结论
+用于 $\{0,x,y,x+y\}$ 得
+\[
+ L(x+y)=L(x)+L(y).                                      \tag{8.3b}
+\]
+若所列点有重合，该式直接成立；否则四点互异，像集之和为零便给出该式。
+因此 $L$ 可加且单射。
+
+再把交换式用于二元集 $\{0,x\}$。两个平移后二元集相等，故对每个 $x$，
+\[
+ L(cx)=cL(x)\quad\text{或}\quad L(cx)=(c+1)L(x).        \tag{8.3c}
+\]
+两种选择不能随 $x$ 不相容地变化：若第二式对某个 $L(u)\ne0$ 成立，而第一式
+对 $v$ 成立，则在 $u+v$ 上使用可加性与 (8.3c)，会迫使 $L(u)=0$ 或
+$L(v)=0$；后一种情形两式本来相同。因此若第二式出现，它必对所有 $v$ 成立。
+在 $1,c,c^2$ 上迭代，并用 $c^3=c+1$，便有
+\[
+ L(c^3)=(c+1)^3L(1)=c^2L(1),
+ \qquad L(c^3)=L(c)+L(1)=cL(1).
+\]
+这里特征二下由 $c^3=c+1$ 直接算得 $(c+1)^3=c^2$。因 $L(1)\ne0$，这将推出
+$c=c^2$，进而 $c=1$，与 $c^3=c+1$ 矛盾。所以 (8.3c) 中第一式对全部 $x$
+成立。又 $c$ 在阶为素数 $7$ 的 $\mathbb F _8^\times$ 中非恒等，故生成整个
+乘法群；可加性和 (8.3c) 遂给出 $L(z)=az$，其中 $a=L(1)\ne0$。于是
+$\phi(z)=az+b$，$b=\phi(0)$，证明
+$\Sym(M)\leq\operatorname{AGL}_1(8)$，因而两者相等。此论证排除了每个非标量
+加法置换，而不只是口头排除两个 Frobenius 幂。
+
+表中 $F_{20},\operatorname{AGL}_1(9),\operatorname{ASL}_2(3)$ 的“避开
+$\cH_1$”并不需要一个数值区间界：二重传递直接说明该局部检验是整个
+$S_n$，所以它绝不会造成严格下降。$C_5$ 与
+$\operatorname{AGL}_1(8)$ 给出与输入代表无关的显式函数；其余八项给出
+从任一精确代表产生 (8.3) 的内部存在构造。因此十项的结论精确地是
+\[
+ G\text{ 布尔可表示}\Longrightarrow
+ G\text{ 对称破缺固定点可表示}.                              \tag{8.4}
+\]
+而不是对其余八项额外宣称一张未列出的绝对真值表。
+
+最后核对分类中的“同底集共轭”。对任意精确代表 $f$ 及坐标置换 $s$，
+在本文右作用约定下定义
+\[
+       f^{[s]}(x)=\bigl(f(x^{s^{-1}})\bigr)^s .                 \tag{8.5}
+\]
+直接换元给出 $\Sym(f^{[s]})=s^{-1}\Sym(f)s$；若 $f(y)=y$，则对应行
+$y^s$ 仍固定，而移动见证 $g$ 传为 $s^{-1}gs$，非恒等性与“不固定该行”
+都保持。沿用命题中的记号，从已给的 $K=s^{-1}Hs$ 精确代表 $f$ 出发；
+$f^{[s^{-1}]}$ 的对称群为 $H$。对它应用上表的具名 $H$ 构造，再把所得函数
+以 $s$ 传回，结果的对称群正是 $K$。精确稳定子、固定点存在性以及“每个
+固定点都有非恒等移动见证”的全称条件都保持。该流程从量词中的 $K$ 出发并
+回到 $K$，没有预先假设一个 $H$-代表。
+对应的形式化入口统一列于附录 \ref{app:lean-map}。
+\end{proof}
+
+还需处理包含自然交错群的边界。
+
+\begin{proposition}[交错边界]\label{prop:alternating}
+设 $G$ 本原、非平凡且布尔可表示。若
+$\Alt(\Omega)\leq G$，则 $G$ 有对称破缺固定点精确代表。
+\end{proposition}
+
+\begin{proof}
+因为 $S_n/A_n$ 的阶为二，$A_n\leq G\leq S_n$ 时只有
+$G=A_n$ 或 $G=S_n$。当 $n\geq4$ 时，任意 $A_n$-等变布尔自映射
+已经 $S_n$-等变。证明如下：对布尔行 $x$ 中取值相同的两个坐标
+$a,b$，可用固定 $x$ 的三轮换或双对换推出
+$f(x)(a)=f(x)(b)$。若 $\sigma$ 为奇置换，取这样的对换
+$s=(a\,b)$，则 $s$ 同时固定 $x$ 与 $f(x)$，而 $s\sigma$ 为偶置换，
+故
+\[
+ f(x^\sigma)=f(x^{s\sigma})=f(x)^{s\sigma}=f(x)^\sigma.
+\]
+所以 $A_n$ 不可能是精确对称群；这正是 Cao--Hsiung 结论
+\cite{CaoHsiung2026} 的内部化结构证明。
+
+若 $G=S_n$，应用引理 \ref{lem:symmetric}。
+次数三时 $A_3=C_3$，由循环轨道构造处理；更低次数的交错群为平凡群，
+已被假设排除。
+\end{proof}
+
+\begin{theorem}[本原分支]\label{thm:primitive}
+每个非平凡本原布尔可表示置换群都有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+若 $\Alt(\Omega)\leq G$，应用命题 \ref{prop:alternating}。否则应用定理 \ref{thm:dvs}；关系群由引理 \ref{lem:relation} 处理，
+十个例外由命题 \ref{prop:exceptions} 处理。
+\end{proof}
+
+\section{传递非本原作用：块剖面识别与计数}\label{sec:imprimitive}
+
+设 $G$ 传递但非本原。取极小非平凡块 $B$，令块系
+\[
+ \cC=\{B^g:g\in G\},\qquad d=|B|,\qquad s=|\cC|.
+\]
+于是 $|\Omega|=ds$，且块系稳定子
+\[
+                  W\cong S_d\wr S_s.
+\]
+对布尔行 $x$，记录每个块内的支集大小。相同块秩多重集构成一个
+\emph{块剖面}。这些剖面是 $W$-不变通道；只要某个遗漏剖面自身能够
+恢复块系，它的稳定子就进入 $W$，然后可用引理
+\ref{lem:identity-insertion}。
+
+识别块系的共同不变量是点对关联数。
+
+\begin{lemma}[点对关联识别]\label{lem:pair-recognition}
+对块剖面 $P$ 与不同坐标 $p,q$，令
+\[
+              I_P(p,q)=|\{x\in P:x(p)=x(q)=1\}|.
+\]
+若同块点对与异块点对的关联数不同，就能仅从 $P$ 恢复“属于同一块”
+这一等价关系，因而 $\Stab(P)\leq W$。
+\end{lemma}
+
+\begin{proof}
+从二值关联矩阵定义
+$p\sim q$ 当且仅当 $p=q$，或 $I_P(p,q)$ 等于同块值。
+两类关联数不同，故 $\sim$ 的等价类恰为原来的块。任何稳定 $P$ 的
+坐标置换都保持全部 $I_P(p,q)$，从而保持 $\sim$ 并置换其等价类；
+这正说明该置换属于块系稳定子 $W$。
+\end{proof}
+
+\subsection{二点块}
+
+当 $d=2$ 时，以 $(a,b,c)$ 记录空块、单点块和满块的数目，
+其中 $a,b,c\geq0$ 且 $a+b+c=s$；这里允许边界剖面，这是修正计数的
+关键。剖面基数为
+\[
+                 |P(a,b,c)|=\frac{s!}{a!\,b!\,c!}\,2^b.
+\]
+对不同坐标 $p,q$，从剖面中均匀取一行。若 $p,q$ 同块，则二者同时
+被选中的概率为 $c/s$。若它们异块，记该行的总权为 $k=b+2c$；全部
+有序已选点对中有 $2c$ 对来自同一满块，故指定异块有序点对同时被
+选中的概率为
+\[
+             \frac{k(k-1)-2c}{4s(s-1)}.
+\]
+所以
+\[
+ \frac{I_{\rm same}}{|P(a,b,c)|}=\frac cs,
+ \qquad
+ \frac{I_{\rm diff}}{|P(a,b,c)|}
+       =\frac{(b+2c)(b+2c-1)-2c}{4s(s-1)}.                    \tag{9.1}
+\]
+此式对边界值同样成立。利用 $a=s-b-c$ 化简可得精确等价
+\[
+ I_{\rm same}=I_{\rm diff}
+       \quad\Longleftrightarrow\quad 4ac=b(b-1).              \tag{9.2}
+\]
+若 (9.2) 不成立，关联数恰有两个值；引理 \ref{lem:pair-recognition}
+恢复原块等价关系，特别地
+\[
+                       \Stab(P(a,b,c))\leq W.                 \tag{9.2a}
+\]
+
+\begin{lemma}[二点块的可识别剖面供给]\label{lem:d2-supply}
+设 $s\geq 2$。满足 $a+b+c=s$ 且不满足 (9.2) 的非负整数三元组数记为
+$N_s$。则
+\[
+ N_s>3s-5.                                                     \tag{9.2b}
+\]
+更具体地，
+\[
+\begin{array}{c|ccccc}
+ s&2&3&4&5&6\\ \hline
+ N_s&2&6&11&17&24,
+\end{array}                                                    \tag{9.2c}
+\]
+而 $N_7=32$、$N_8=39$。
+\end{lemma}
+
+\begin{proof}
+非负三元组总数为 $\binom{s+2}{2}$。固定 $b$ 后，把
+$c=s-b-a$ 代入 (9.2)，所得
+\[
+                    4a(s-b-a)=b(b-1)                          \tag{9.2d}
+\]
+是关于 $a$ 的二次方程，故至多有两个整数解（两个解通常由交换
+$a,c$ 得到，并不能只删除一个）。于是
+\[
+ N_s\geq\binom{s+2}{2}-2(s+1)=\frac{(s+1)(s-2)}2.
+\]
+当 $s\geq7$ 时，右端严格大于 $3s-5$，因为
+$s^2-7s+8>0$。
+
+为得到低端精确值，再处理 $2\leq s\leq7$；这也无需真值表穷举。若 $b=0$ 或 $1$，
+(9.2) 等价于 $ac=0$，恰给出四个退化三元组
+\[
+ (s,0,0),\ (0,0,s),\ (s-1,1,0),\ (0,1,s-1).                  \tag{9.2e}
+\]
+若 $b\geq 2$ 且 (9.2) 成立，则必有 $a,c>0$，从而
+$2\leq b\leq s-2\leq5$。此时 $b=2,3$ 时
+$b(b-1)$ 不被 $4$ 整除；$b=4$ 时 $ac=3$，故 $a+c\geq4$ 并迫使
+$s\geq8$；$b=5$ 时 $ac=5$，故 $a+c\geq6$ 并迫使 $s\geq11$。
+均为矛盾。因此这个范围只有 (9.2e)。从 $\binom{s+2}{2}$ 中减去四
+即得 (9.2c)，并得 $N_7=\binom92-4=32$。当 $s=8$ 时，
+$2\leq b\leq6$；可被 $4$ 整除的 $b(b-1)$ 只对应 $b=4,5$。
+$b=4$ 给出 $a+c=4,ac=3$，而 $b=5$ 要求 $a+c=3,ac=5$，后者
+不可能。因此除 (9.2e) 外恰有 $(a,b,c)=(1,4,3),(3,4,1)$ 退化，故
+$N_8=\binom{10}2-6=39$。这些数也直接明确了两个原先不足的参数。
+\end{proof}
+
+\begin{theorem}[二点块分支]\label{thm:d2}
+当极小非平凡块大小为二时，$G$ 有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+由命题 \ref{prop:tail-surgery}，若已有所需代表则结束；否则取无固定点
+精确表 $p$。把它按全部块剖面 $P(a,b,c)$ 分成通道，并在
+$W=S_2\wr S_s$ 中应用引理 \ref{lem:thinning}。
+
+先核对所需的严格预算。基群 $(S_2)^s$ 是秩 $s$ 的二元向量空间，
+故其子群链长为 $s$，商群为 $S_s$。一条扩张群中的严格子群链投到
+商群并与基群相交；每一步至少使这两条链之一严格变化，故链长次可加。
+结合引理 \ref{lem:chain} 得到
+\[
+                       \ellsub(W)\leq s+(2s-3)=3s-3.
+\]
+另一方面，$G$ 传递于 $2s\geq4$ 个点，所以 $2s$ 整除 $|G|$。因而
+$G$ 既非平凡群也非素数阶群；取任一素数阶子群便得到严格链
+$1<H<G$，即 $\ellsub(G)\geq 2$。精简后所选通道族 $J$ 因此满足
+\[
+                         |J|\leq3s-5.                          \tag{9.2f}
+\]
+由引理 \ref{lem:d2-supply}，可选一个不在 $J$ 中且违反 (9.2) 的
+剖面 $Q=P(a,b,c)$。它不可能是常值行剖面，因为两个常值剖面都列在
+(9.2e) 中并满足 (9.2)。对任意 $x\in Q$，若 $x$ 被 $G$ 逐点固定，
+则其支集是传递作用下的 $G$-不变子集，只能为空集或 $\Omega$，矛盾；
+故 $Q$ 中每一行都被某个非恒等元移动。式 (9.2a) 给出
+$\Stab(Q)\leq W$，而保留通道在 $W$ 中的交为 $G$。引理
+\ref{lem:identity-insertion} 现可应用于 $Q$，所得映射的固定点集恰为
+$Q$，精确对称群恰为 $G$，并且所有固定点都破坏某个 $G$-对称。
+这闭合了全部 $s\geq 2$，不需要任何四点或六点作用的额外有限分类。
+\end{proof}
+
+\subsection{三点块}
+
+当 $d=3$ 时，以 $(a,b,c)$ 记录满块、单点块与空块的数目；这里
+$a,b,c\geq0$ 且 $a+b+c=s$，并不丢弃 $a=0$ 的边界剖面。其基数为
+\[
+                 |P_3(a,b,c)|=\frac{s!}{a!\,b!\,c!}\,3^b.
+\]
+记一行的总权为 $k=3a+b$。同块指定点对同时被选中的概率是 $a/s$；
+全部有序已选点对中恰有 $6a$ 对来自同一满块，故异块指定有序点对的
+相应概率为
+\[
+ \frac{J_{\rm same}}{|P_3(a,b,c)|}=\frac as,
+ \qquad
+ \frac{J_{\rm diff}}{|P_3(a,b,c)|}
+       =\frac{k(k-1)-6a}{9s(s-1)}.                              \tag{9.3}
+\]
+这个双重计数对所有边界值均成立。代入 $s=a+b+c$ 后得到
+\[
+ J_{\rm same}=J_{\rm diff}
+ \quad\Longleftrightarrow\quad
+                 b(b-1)=3a(b+3c).                              \tag{9.3a}
+\]
+不满足 (9.3a) 时，引理 \ref{lem:pair-recognition} 从两个点对关联值
+恢复块系；所以
+\[
+                         \Stab(P_3(a,b,c))\leq S_3\wr S_s.      \tag{9.3b}
+\]
+
+\begin{lemma}[三点块的可识别剖面供给]\label{lem:d3-supply}
+令 $N_s$ 为不满足 (9.3a) 的非负整数三元组 $(a,b,c)$ 的数目。则
+\[
+\begin{array}{c|rrrrrrr}
+ s&2&3&4&5&6&7&8\\ \hline
+ N_s&3&7&12&17&25&33&42,
+\end{array}                                                     \tag{9.3c}
+\]
+且 $s\geq9$ 时 $N_s>4s-5$。更明确地，大参数已有七条两两不交的
+仿射串，其删除退化项后给出 $7s-22$ 个候选。
+\end{lemma}
+
+\begin{proof}
+总剖面数为 $\binom{s+2}{2}$。固定 $b$ 并以 $c=s-a-b$ 消去 $c$，
+退化条件成为
+\[
+ b(b-1)=3a(3s-3a-2b),                                          \tag{9.3d}
+\]
+这是关于 $a$ 的次数至多二的非零多项式（$a^2$ 的系数为 $-9$）。
+因此每个 $0\leq b\leq s$ 至多删除两个整数根，给出
+\[
+ N_s\geq\binom{s+2}{2}-2(s+1)=\frac{(s+1)(s-2)}2.
+\]
+当 $s\geq9$ 时，此下界与 $4s-5$ 之差为
+$(s-1)(s-8)/2>0$。
+
+为把原先未列出的“七条串”也完全显式化，对 $s\geq9$ 置
+\[
+ \mathcal F_j(s)=\{(r,j,s-j-r):1\leq r\leq s-j\},
+                  \qquad j=0,1,\ldots,6.                       \tag{9.3e}
+\]
+各串的参数范围非空；它们因第二坐标不同而两两不交，原始总数为
+$\sum_{j=0}^6(s-j)=7s-21$。逐串代入 (9.3a)：$j=0$ 仅删除
+$(s,0,0)$；$j=1$ 的右端为正而左端为零；$j=2,5$ 的左端不被 $3$
+整除；$j=3$ 时左端为 $6$ 而右端至少为 $9$；$j=4$ 只可能有
+$(a,c)=(1,0)$，但这迫使 $s=5$；$j=6$ 时右端被 $9$ 整除而
+左端为 $30$。故在 $s\geq9$ 的声明范围内恰删除一个退化项，留下
+$7s-22$ 个候选（从而也修正并加强了原稿未获证明的 $7s-29$）。
+
+最后给出低端解析证书，而非诉诸真值表。若 $a=0$，(9.3a) 恰要求
+$b=0$ 或 $1$；若 $b=0$ 且 $a>0$，它恰要求 $c=0$。在
+$2\leq s\leq8$ 且 $a,b>0$ 时，整除性迫使
+$b\equiv0$ 或 $1\pmod3$，故只需考虑 $b=1,3,4,6,7$：$b=1$ 不可能，
+$b=3$ 时右端至少为 $9>6$，$b=4$ 唯一给出 $(a,c)=(1,0)$，
+$b=6$ 的右端被 $9$ 整除而 $30$ 不是，$b=7$ 的唯一非负整数可能
+$(a,c)=(2,0)$ 又迫使 $s=9$。所以低端退化剖面恰为
+\[
+ (0,0,s),\quad(0,1,s-1),\quad(s,0,0),
+ \quad\text{以及仅在 }s=5\text{ 时的 }(1,4,0).                \tag{9.3f}
+\]
+从 $\binom{s+2}{2}$ 中减去三（在 $s=5$ 减去四）即得 (9.3c)。
+\end{proof}
+
+\begin{theorem}[三点块分支]\label{thm:d3}
+当极小非平凡块大小为三时，$G$ 有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+由命题 \ref{prop:tail-surgery}，只需处理无固定点精确表 $p$。令
+$W=S_3\wr S_s$，按全部三点块剖面分通道，并应用引理
+\ref{lem:thinning}。先完整核对预算。由
+$\ellsub(S_3)=2$ 及扩张中链长的次可加性，
+\[
+ \ellsub(W)\leq\ellsub((S_3)^s)+\ellsub(S_s)
+             \leq 2s+(2s-3)=4s-3.                              \tag{9.3g}
+\]
+这里的扩张次可加性与逐个投影直积因子的步骤正是引理
+\ref{lem:chain}。又因传递性使 $3s$ 整除
+$|G|$，而 $3s$ 是合数，取素数阶子群即有严格链 $1<H<G$，故
+$\ellsub(G)\geq 2$。于是精简后的通道族 $J$ 满足
+\[
+                              |J|\leq4s-5.                     \tag{9.3h}
+\]
+对 $s\geq4$，引理 \ref{lem:d3-supply} 的数值（低端）或一般下界
+（$s\geq9$）均严格超过此预算。$s=3$ 时使用精确值
+$\ellsub(S_3)=2$ 于顶端商，得 $\ellsub(W)\leq6+2=8$，故
+$|J|\leq6<N_3=7$。
+
+尚余 $s=2$。此时 $\ellsub(W)\leq4+\ellsub(S_2)=5$，并且事实上
+$\ellsub(G)\geq3$。确实，块稳定子 $G_B$ 传递于三点块 $B$，故含有
+三阶子群 $C_3$，且 $G_B<G$。若 $G_B=C_3$，则 $|G|=6=|\Omega|$，
+作用为正则作用；群中二阶子群的轨道便给出大小二的非平凡块，与所取块
+的极小性矛盾。因此 $C_3<G_B<G$，链
+$1<C_3<G_B<G$ 证明所称下界。于是 $|J|\leq 2<N_2=3$。
+
+综上总可选到一个不属于 $J$ 且不满足 (9.3a) 的剖面 $Q$。
+式 (9.3f) 及 (9.3a) 已排除两个常值行剖面；更一般地，$Q$ 中任一行
+若被 $G$ 逐点固定，其支集会是传递作用下的非平凡不变子集，这是不可能的，
+故每一行均被某个 $G$ 元移动。式 (9.3b) 给出
+$\Stab(Q)\leq W$，而保留通道在 $W$ 中的交为 $G$。应用引理
+\ref{lem:identity-insertion} 即完成证明。
+\end{proof}
+
+\subsection{大小至少为四的块：带标记族与有限前沿}
+
+当 $d\geq4$ 时，剖面由秩分布
+\[
+ m=(m_0,\ldots,m_d),\qquad \sum_{r=0}^d m_r=s
+\]
+索引，其基数为
+\[
+ |P(m)|=\frac{s!}{\prod_r m_r!}
+          \prod_{r=0}^d\binom dr^{m_r}.                       \tag{9.4}
+\]
+定义
+\[
+ M_1=\sum_r m_rr,\qquad M_2=\sum_r m_rr(r-1),\qquad
+ D=M_1^2-M_1-M_2.
+\]
+\begin{lemma}[矩判据]\label{lem:moment}
+$M_2$ 计数同块有序已选点对，$D$ 计数异块有序已选点对。双重计数给出
+\[
+ I_{\rm same}=\frac{|P(m)|M_2}{sd(d-1)},\qquad
+ I_{\rm diff}=\frac{|P(m)|D}{s(s-1)d^2}.                     \tag{9.5}
+\]
+因此
+\[
+ \mathcal N_{d,s}(m):\quad
+ M_2s(s-1)d^2\neq Dsd(d-1)                                  \tag{9.6}
+\]
+当且仅当 $I_{\rm same}\ne I_{\rm diff}$，从关系 $P(m)$ 本身即可恢复“属于同一
+极小块”的二元关系；特别地，$\Stab(P(m))\leq W$。以下把满足
+$\mathcal N_{d,s}$ 的剖面称为\emph{非退化}。
+\end{lemma}
+
+\begin{proof}
+双重计数二元组 $(x,(p,q))$，其中 $x\in P(m)$、$p\ne q$ 且
+$x(p)=x(q)=1$。每行贡献的同块、异块有序点对分别为 $M_2,D$；
+而 $W$ 分别传递于 $sd(d-1)$ 个同块有序点对和
+$s(s-1)d^2$ 个异块有序点对，故得到 (9.5)。交叉相乘恰给 (9.6)，
+无需任何整除性假设。于是两种关联数不同，引理
+\ref{lem:pair-recognition} 给出稳定子结论。
+\end{proof}
+
+\paragraph{带标记族的实际定义。}
+令 $e\in\{0,d\}$ 为端点标记。对内部秩 $1\leq p<d$ 及
+$1\leq b\leq s-1$，置
+\[
+ m^{e;p,b}_e=s-b,\qquad m^{e;p,b}_p=b,                        \tag{9.7}
+\]
+其余分量为零。对 $1\leq p<q<d$ 及
+$1\leq b\leq\lfloor(s-1)/2\rfloor$，置
+\[
+ m^{e;p,q,b}_e=s-2b,\qquad m^{e;p,q,b}_p=m^{e;p,q,b}_q=b.     \tag{9.8}
+\]
+这里端点、内部支集和正尺度都能从分布向量恢复，故这些向量两两不同。
+于是原始族的精确大小为
+\[
+ T(d,s)=2\left((d-1)(s-1)+\binom{d-1}{2}
+          \left\lfloor\frac{s-1}{2}\right\rfloor\right).   \tag{9.9}
+\]
+注意 (9.7)--(9.8) 的端点余量严格为正，因此每个剖面非空且每一行同时
+含有 $0,1$；传递性随即给出“每一行都被某个群元移动”，并非仅仅存在
+一条被移动的行。
+
+\begin{lemma}[大参数范围与显式坏尺度]\label{lem:large-range}
+固定端点标记和内部支集。在相应允许尺度区间内，至多有一个尺度使
+(9.6) 失败。更精确地，单秩支集的坏尺度恰满足
+\[
+\begin{array}{ll}
+e=0:&(p-1)(s-1)d=(b-1)p(d-1),\\
+e=d:&(d-p-1)(s-1)d=(b-1)(d-p)(d-1),
+\end{array}                                                    \tag{9.10}
+\]
+而双秩支集的坏尺度满足
+\[
+\begin{array}{ll}
+e=0:&d(s-1)\{p(p-1)+q(q-1)\}+(d-1)(p^2+q^2)
+       =b(d-1)(p+q)^2,\\
+e=d:&d(s-1)\{(d-p)(d-p-1)+(d-q)(d-q-1)\}\\
+&\hspace{20mm}+(d-1)\{(d-p)^2+(d-q)^2\}
+       =b(d-1)(2d-p-q)^2.
+\end{array}                                                    \tag{9.11}
+\]
+删除这些坏尺度后，实际非退化带标记族的大小严格大于 $2ds-3$，只要
+\[
+ (d=4,s\geq19),\quad(d=5,s\geq9),\quad
+ (d\in\{6,7\},s\geq7),\quad(d\geq8,s\geq5).
+\]
+其中粗下界唯一失效的参数 $(d,s)=(4,20)$ 由支集 $\{1,2\}$ 的两条
+显式方程闭合。
+\end{lemma}
+
+\begin{proof}
+把 (9.7) 或 (9.8) 的 $M_1,M_2$ 代入 (9.6) 的等号，消去正因子
+$bsd$，分别整理即得 (9.10)、(9.11)。四式右端关于 $b$ 的系数分别为
+$p(d-1)$、$(d-p)(d-1)$、$(d-1)(p+q)^2$ 和
+$(d-1)(2d-p-q)^2$，在 $d\geq4$、$1\leq p<q<d$ 下全为正；故同一
+端点/支集不可能有两个坏尺度。
+
+因而非退化带标记族至少有
+\[
+ L(d,s)=2\left((d-1)(s-2)+\binom{d-1}{2}
+       \left(\left\lfloor\frac{s-1}{2}\right\rfloor-1\right)\right) . \tag{9.12}
+\]
+直接按 $s$ 的奇偶性展开二次式可得，除孤立参数
+$(d,s)=(4,20)$ 外，
+\[
+ 2ds-3<L(d,s)                                                   \tag{9.13}
+\]
+在
+\[
+ (d=4,s\geq19),\quad(d=5,s\geq9),\quad
+ (d\in\{6,7\},s\geq7),\quad(d\geq8,s\geq5)                 \tag{9.14}
+\]
+成立。在孤立格 $(d,s)=(4,20)$，粗下界只有 $L(4,20)=156<157$，
+所以不能使用 (9.13)。改取支集 $\{1,2\}$；把 $1\leq b\leq9$
+代入 (9.11)，两端点分别要求 $167=27b$ 与 $647=75b$，均无整数解。
+因此实际好族比粗下界至少多两个成员，仍有
+$2ds-3=157<|\mathcal T^{\rm good}_{4,20}|$。
+这给出了大参数不等式的完整闭合，而不是把“至多删一个”当作未核验的
+渐近说法。
+\end{proof}
+
+\begin{lemma}[有限前沿的逐格库与充电]\label{lem:frontier}
+在引理 \ref{lem:large-range} 的大参数范围之外，每个 $d\geq4,s\geq2$
+都有一个显式剖面库：若 $N$ 是库大小的认证下界、$B$ 是精简恢复通道数、$C$ 是
+坏矩剖面的充电库大小，则 $N>B+C$。坏项到充电库的映射是单射，故库中
+存在一个既未被通道占用又非退化的剖面。
+\end{lemma}
+
+\begin{proof}
+设 $B$ 为精简恢复通道数。一般有 $B\leq 2ds-3$。下面把两个两块特例中
+此前省略的尖锐链预算完整写出。极小恢复族的 $B$ 个通道在 $W$ 的子群格中
+给出一条从 $G$ 开始的长度 $B$ 严格后缀。令 $K$ 为 $G$ 中一个极小块的
+集合稳定子；块的非平凡性与传递性分别给出非恒等的块内搬移及把块搬走的
+群元，故
+\[
+                         1<K<G.                                 \tag{9.14a}
+\]
+这两个真实底部步骤可接到后缀之前，所以
+\[
+                    B+2\leq\ell_{\rm sub}(W).                  \tag{9.14b}
+\]
+对 $(s,d)=(2,4)$，令 $\pi:W\to S_2$ 为块作用。子群链的每个严格步骤必使
+$\pi$ 下的像或与 $\ker\pi$ 的交严格增加；若二者都不变，用同像原像相除即
+可证明两子群相等。因此
+\[
+ \ell_{\rm sub}(W)\leq\ell_{\rm sub}(\ker\pi)+\ell_{\rm sub}(S_2).
+\]
+逐块限制把 $\ker\pi$ 嵌入 $S_4\times S_4$。严格子群步骤使群阶至少翻倍，
+而 $2^5>24=|S_4|$，故 $\ell_{\rm sub}(S_4)\leq4$；同理
+$\ell_{\rm sub}(S_2)\leq1$。直积链界遂给出
+\[
+ \ell_{\rm sub}(W)\leq4+4+1=9,\qquad B\leq9-2=7.               \tag{9.14c}
+\]
+对 $(s,d)=(2,5)$，引理 \ref{lem:chain} 所用的已发表对称群链界给出
+$\ell_{\rm sub}(W)\leq2ds-3=17$；再用 (9.14b) 得到所需的 $B\leq15$，
+并未使用任何不足的整除捷径。表中 $N$ 是实际秩多重集库大小的认证下界，$C$ 是坏矩
+剖面的单射充电库大小（$C=0$ 表示库中每项已结构证明非退化）。每行最后
+一列给出所用严格鸽巢不等式；因此至少有一个既未被通道使用又非退化的
+剖面。区间行的不等式取该行最坏端点，所列库均允许重复秩，故没有暗中
+把多重集误计成集合。表中术语按如下统一规则理解：“$k$ 秩库”由至多
+$k$ 个非降内部秩的多重集组成；“严格秩”要求这些秩两两不同，“重复秩”
+允许相等；“端点增广”再加入秩 $0$ 或 $d$ 的锚；“$k$ 自由秩端点库”
+则由固定秩一锚和 $k$ 个非降自由秩索引，剩余块取秩零。以下给出实际集合；
+第三列名称只作对照。对非降秩多重集 $R=[r_1,\ldots,r_s]$，令
+\[
+ m_R(j)=|\{i:r_i=j\}|,\quad A(R)=\sum_i r_i(r_i-1),\quad
+ P(R)=\sum_{i<j}r_ir_j.                                           \tag{9.15}
+\]
+则 $R$ 是坏项当且仅当
+\[
+                    (s-1)dA(R)=2(d-1)P(R).                       \tag{9.16}
+\]
+表中每个元素都指重数函数 $m_R$，故相等秩按重数计。记
+\[
+ \mathcal W_k(d)=\{(a_1,\ldots,a_k):0\leq a_1\leq\cdots\leq a_k\leq d\},
+ \qquad |\mathcal W_k(d)|=\binom{d+k}{k}.                         \tag{9.17}
+\]
+在 $d=4,5$，两块库逐字定义为
+\[
+ \mathcal S_d=\{[p,q]:0\leq p\leq q\leq d,
+ 2\leq p+q\leq2d-2,\ d[p(p-1)+q(q-1)]\ne2(d-1)pq\}.             \tag{9.18}
+\]
+在 $6\leq d\leq8$，库是下列互不相交的带标号并：
+\[
+\begin{aligned}
+ &\{[0,q]:2\leq q\leq d-1\}\sqcup\{[p,d]:1\leq p\leq d-2\}\\
+ &\qquad\sqcup\{[i+1,2i+3+j]:0\leq i<\lfloor(d-1)/2\rfloor,
+ \ 0\leq j<d-(2i+3)\}
+\end{aligned}
+\]
+\[
+ \sqcup\{[i+1,i+2]:0\leq i<d-2\}\sqcup
+ \{[i+1,i+1]:0\leq i<d-1\}\sqcup
+ \bigl(\{[2,4]\}\text{（仅当 }d=6\text{）}\bigr).              \tag{9.19}
+\]
+$d=9$ 时取 $\{[p,q]:1\leq p\leq q\leq8\}$。$d\geq10$ 时取所有
+对角项 $[p,p]$（$1\leq p<d$）与
+\[
+ \begin{split}
+ &\{[i+1,2i+3+j]:0\leq i<k,\ 0\leq j<d-2i-3\},\\
+ &\{[i+1,i+2]:0\leq i<d-2\},\qquad
+ \{[i+2,i+4]:0\leq i<d-5\},\quad k=\lfloor(d-1)/2\rfloor
+ \end{split}                                                       \tag{9.20}
+\]
+的互不相交并，其基数公式是
+$N(d)=k(d-k-2)+3d-8$。这就消除了此前未定义的 $N(d)$。
+三块的特殊五次库为
+\[
+ \begin{split}
+ \mathcal E_5={}&\{[p,1,r+1]:0\leq p\leq1,\ 0\leq r<5\}\\
+ &\sqcup\{[p,4,r+4]:0\leq p<5,\ 0\leq r<2\}
+ \sqcup\{[p,2,r+2]:0\leq p<2,\ 0\leq r<4\}.
+ \end{split}                                                       \tag{9.21}
+\]
+“好重复秩”是
+\[
+ \mathcal R_d=\{[a,a,a]:1\leq a<d\}\cup
+ \{[a,a,b],[a,b,b]:1\leq a<b<d\}                               \tag{9.22}
+\]
+中不满足 (9.16) 的项。对角项从不坏；坏左重复项充到 $a$、坏右重复项充到
+$b$ 都是单射，故
+$|\mathcal R_d^{\rm good}|\geq(d-1)^2-2(d-1)=(d-1)(d-3)$。
+
+\begin{center}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c c l r r l}
+\toprule
+$s$ & $d$ & 实际库 & 认证下界 $N$ & $C$ & 预算证书\\
+\midrule
+2&4&(9.18) 的 $\mathcal S_4$&11&0&$11>7$\\
+2&5&(9.18) 的 $\mathcal S_5$&17&0&$17>15$\\
+2&6,7,8&(9.19) 的并&$22,27,34$&0&$N>4d-3$\\
+2&9&$\{[p,q]:1\leq p\leq q\leq8\}$&36&0&$36>33$\\
+2&$d\geq10$&(9.20) 的并&$k(d-k-2)+3d-8$&0&$N>4d-3$\\
+\addlinespace
+3&4&$0\leq p\leq q\leq r\leq4$，$0<q<4$&25&0&$25>21$\\
+3&5&(9.21) 的三个矩形&28&0&$28>27$\\
+3&6&重复秩加严格秩&$25+10$&0&$35>33$\\
+3&7&重复秩下界加严格秩&$24+20$&0&$44>39$\\
+3&8&重复秩下界加严格秩&$35+35$&0&$70>45$\\
+3&9&好重复秩加 $[1,2,3],[1,2,4],[1,3,4],[2,3,4]$&$48+4$&0&$52>51$\\
+3&$d\geq10$&(9.22) 的好重复秩&$\geq(d-1)(d-3)$&0&$>6d-3$\\
+\addlinespace
+4&4,5&$\{[1,a,b,c]:(a,b,c)\in\mathcal W_3(d)\}$&$35,56$&5&$N>(8d-3)+5$\\
+4&6&$\{[p,q,r,t]:1\leq p\leq q\leq r\leq t<6\}$&70&0&$70>45$\\
+4&$d\geq7$&$1\leq p\leq q\leq r\leq4$，$r\leq t<d$&$20d-65$&20&$N>(8d-3)+20$\\
+5&4&$\{[1,a,b,c,e]:(a,b,c,e)\in\mathcal W_4(4)\}$&70&1&$70>37+1$\\
+5&5,6,7&$\{[1,a,b,c,e]:(a,b,c,e)\in\mathcal W_4(d)\}$&$126,210,330$&$56,84,120$&$N>(10d-3)+C$\\
+6&4,5,6,7&$\{[1,a_1,\ldots,a_5]:a\in\mathcal W_5(d)\}$&$126,252,462,792$&$70,126,210,330$&$N>(12d-3)+C$\\
+7&4,5,6,7&$\{[1,1,a_1,\ldots,a_5]:a\in\mathcal W_5(d)\}$&$126,252,462,792$&$70,126,210,330$&$N>(14d-3)+C$\\
+8&4,5&$\{[1,1,a_1,\ldots,a_6]:a\in\mathcal W_6(d)\}$&$210,462$&$126,252$&$N>(16d-3)+C$\\
+$9\leq s\leq18$&4&$[0^{s-9},1,a_1,\ldots,a_8]$，$a\in\mathcal W_8(4)$&495&330&$495>141+330$\\
+\bottomrule
+\end{tabular}
+}%
+
+\medskip
+\hfill 表 9.15
+\end{center}
+
+表 (9.15) 与 (9.14)（连同 $(4,20)$ 的单独补证）合并覆盖全部
+$s\geq 2,d\geq4$；少数边界格可同时由大族和有限库处理。下面补全坏项
+充电，但必须明确其量词：同一个论证只用于 $s=5,6,7,8$ 与
+$9\leq s\leq18$ 的端点行。这些行含 $t\in\{1,2\}$ 个秩一锚及非降自由秩
+\[
+                 0\leq a_1\leq\cdots\leq a_k\leq d,
+                 \qquad k\leq s-t;
+\]
+其余块（若有）取秩零。这些端点行都满足 $(s-1)d>2t(d-1)$。固定前缀
+$a_1,\ldots,a_{k-1}$，若两个末秩 $e_1<e_2$ 都满足矩退化等式，则
+两式相减并约去 $e_2-e_1>0$，得到
+\[
+ (s-1)d(e_1+e_2-1)
+   =2(d-1)\left(t+\sum_{i<k}a_i\right).                         \tag{9.15a}
+\]
+若 $e_1>0$，则左端至少为 $2(s-1)de_1$；而非降性给出右端至多
+$2(d-1)(t+(s-t-1)e_1)$。两者之差的一半为
+\[
+ e_1(td+s-t-1)-t(d-1)\geq s-1>0,
+\]
+矛盾。若 $e_1=0$，则前缀全为零；$e_2=1$ 时 (9.15a) 左端为零而
+右端为正，$e_2\geq 2$ 时左端至少为 $(s-1)d>2t(d-1)$，仍矛盾。
+故每个坏剖面由其前缀唯一确定，坏项确实单射到前缀库。它覆盖 $s=5,6$
+的单锚族、$s=7,8$ 的双锚族及 $9\leq s\leq18$ 的一锚八自由秩族；删去
+末自由秩后，星条公式给出表中的
+$C=\binom{d+k-1}{k-1}$。它不覆盖表中任何更早的行。
+
+早期各行逐行证明如下。对两秩令
+\[
+ F_d(p,q)=d\{p(p-1)+q(q-1)\}-2(d-1)pq
+          =d(q-p)^2+2pq-d(p+q).                                 \tag{9.23}
+\]
+故 $[p,q]$ 坏当且仅当 $F_d(p,q)=0$。(9.19)--(9.20) 的各分量有下列逐字
+符号证书：
+\[
+\begin{array}{c|c}
+{[p,p]}&F_d=2p(p-d)<0\\
+{[p,p+1]}&F_d=2p(p+1-d)<0\\
+{[p,2p+1]}&F_d=p\{dp-d+4p+2\}>0\\
+{[p,p+2]}&F_d=2\{p^2+(2-d)p+d\}.
+\end{array}                                                     \tag{9.24}
+\]
+又 $F_d(p,q+1)-F_d(p,q)=2d(q-p)+2p>0$，故所有远项
+$q\geq2p+1$ 均为正。(9.20) 的差二直线上 $2\leq p\leq d-4,d\geq10$；
+(9.24) 中凸二次式在两个端点都取 $8-d$，均为负，故整个区间为负。
+端点项满足 $F_d(0,q)=dq(q-1)>0$；同时补两个秩即给出 $[p,d]$ 的同一证明。
+$d=6$ 额外项 $[2,4]$ 的值为 $4$。因此 (9.19)--(9.20) 的每个 $C=0$
+断言都已由代入证明，而非由库名顶替。计数也直接为
+\[
+ 2(d-2)+\sum_{p=1}^{\lfloor(d-1)/2\rfloor}(d-2p-1)+(d-2)+(d-1)
+ +{\bf1}_{d=6}=22,27,34,
+\]
+以及 $k(d-k-2)+(d-2)+(d-5)+(d-1)=k(d-k-2)+3d-8$。
+
+对 (9.18) 的两个小库，按下秩排列 (9.23) 的值为
+\[
+\resizebox{\linewidth}{!}{$\begin{array}{c|rrrrr}
+d=4&p=0:8,24,48&p=1:-6,-4,6,24&p=2:-8,-4,8&p=3:-6\\
+d=5&p=0:10,30,60,100&p=1:-8,-6,6,28,60&
+ p=2:-12,-8,6,30&p=3:-12,-6,10&p=4:-8.
+\end{array}$}                                                   \tag{9.25}
+\]
+每组中 $q$ 按允许范围递增。显示的 $11,17$ 个值全部非零，同时证明了基数与
+非退化性。$d=9$ 的八个三角行（$p=1,\ldots,8$）是
+\[
+\begin{split}
+&(-16,-14,6,44,100,174,266,376),\quad
+(-28,-24,-2,38,96,172,266),\\
+&(-36,-30,-6,36,96,174),\ (-40,-32,-6,38,100),\\
+&(-40,-30,-2,44),\ (-36,-24,6),\ (-28,-14),\ (-16),
+\end{split}                                                     \tag{9.26}
+\]
+故全部 $36$ 对都非退化。(9.25)--(9.26) 是可读的算术证书，不再诉诸
+“内核归约”四字。
+
+对三秩，坏式为 $dA=(d-1)P$。由 $\gcd(d,d-1)=1$，可写
+$P=dk,A=(d-1)k$；再用 $T=p+q+r$ 与 $T(T-1)=A+2P$ 得必要条件
+\[
+                    T(T-1)=(3d-1)k.                             \tag{9.27}
+\]
+$d=4$ 的库满足 $2\leq T\leq10$，而 $11\mid T(T-1)$ 将迫使
+$T\equiv0,1\pmod {11}$，故其全好；其基数为
+$\sum_{q=1}^3(q+1)(5-q)=8+9+8=25$。$d=6,8$ 的严格三元组对应素数
+模 $17,23$，其总秩严格介于 $1$ 与模数之间。$d=7$ 的可能范围内满足
+$20\mid T(T-1)$ 的只有 $T=5,16$，而严格内部三元组满足 $6\leq T\leq15$。
+$d=9$ 四个补项的总秩为 $6,7,8,9$，均不满足 $26\mid T(T-1)$。同一论证还
+证明 $d=6$ 的全部 $25$ 个重复秩项为好项（总秩在 $3,\ldots,15$）。
+
+$d=5$ 的三个矩形不能只用 (9.27)，因为总秩 $7,8$ 会通过该必要条件。
+把 (9.21) 逐项代入 $5A=4P$ 并取左减右，按原定义次序得到
+\[
+\resizebox{\linewidth}{!}{$\begin{array}{c|rrrrr}
+{[p,1,r+1]}&p=0:-4,2,18,44,80&p=1:-12,-10,2,24,56\\
+\hline
+{[p,4,r+4]}&p=0:56,80&p=1:24,44&p=2:2,18&p=3:-10,2&p=4:-12,-4\\
+\hline
+{[p,2,r+2]}&p=0:4,16,38,70&p=1:-12,-4,14,42.
+\end{array}$}                                                   \tag{9.28}
+\]
+二十八个数全部非零，特别覆盖旧整除论证漏掉的两个总秩范围；这就结构性
+排除了三个矩形的每一项。
+
+再验证 (9.22) 的重复秩充电确为单射。若 $[a,a,b]$ 与 $[a,a,c]$ 都坏，
+两式相减因式分解为
+\[
+ (c-b)\{d(b+c-1)-2a(d-1)\}=0.
+\]
+若 $b,c>a$ 且不同，则 $b+c-1\geq2a+2$，花括号严格为正，故固定 $a$ 至多
+一个坏上搭档。同理，$[a,b,b]$ 与 $[c,b,b]$ 都坏给出
+\[
+ (c-a)\{d(a+c-1)-2b(d-1)\}=0;
+\]
+若不同且 $a,c<b<d$，则 $a+c-1\leq2b-4$，花括号严格为负。故固定 $b$
+至多一个坏下搭档，两条单射及 (9.22) 的下界均成立。
+
+对 $s=4,d=6$，令 $S=\sum r_i,Q=\sum r_i^2$，坏式化为
+$23Q=S(5S+18)$。因 $4\leq S\leq20$ 且 $23$ 为素数，先得
+$23\mid5S+18$，即 $S\equiv1\pmod {23}$，矛盾。对 $s=4,d\geq7$，固定
+$1\leq p\leq q\leq r\leq4$。若 $r\leq t_1<t_2$ 都坏，两式相减并约去
+$t_2-t_1$ 得
+\[
+             3d(t_1+t_2-1)=2(d-1)(p+q+r).                       \tag{9.29}
+\]
+但 $p+q+r\leq3r\leq3t_1$，故右端严格小于 $6dt_1$；而
+$t_2\geq t_1+1$ 使左端至少为 $6dt_1$，矛盾。这明确处理了二次方程可能有
+两根的问题，证明每个前缀至多一个允许末秩坏项；前缀数为
+$\binom{4+3-1}{3}=20$。
+
+最后把三个最小坏表也变成可复核证书。对 $R=[1,a,b,c]$，(9.16) 是显式二次式
+\[
+ 3d\{a(a-1)+b(b-1)+c(c-1)\}
+ =2(d-1)\{a+b+c+ab+ac+bc\}.                                   \tag{9.29a}
+\]
+在此式中遍历 $0\leq a\leq b\leq c\leq d$。下表的 $b:c$ 列出全部根，
+“--”表示无根：
+\[
+\begin{array}{c|l|l}
+a&d=4&d=5\\\hline
+0&0:0,1:{-},2:2,3:{-},4:{-}&0:0,1:{-},2:{-},3:{-},4:{-},5:{-}\\
+1&1:3,2:{-},3:{-},4:{-}&1:{-},2:{-},3:{-},4:{-},5:{-}\\
+2&2:{-},3:{-},4:{-}&2:{-},3:{-},4:{-},5:{-}\\
+3&3:3,4:{-}&3:{-},4:{-},5:{-}\\
+4&4:{-}&4:{-},5:{-}\\
+5& &5:{-}
+\end{array}                                                     \tag{9.30}
+\]
+故 $d=4$ 的坏三元组恰为 $(0,0,0),(0,2,2),(1,1,3),(3,3,3)$，$d=5$
+恰为 $(0,0,0)$，两格合用五元标签充电。对 $s=5,d=4$，置
+$S=1+a+b+c+e,Q=1+a^2+b^2+c^2+e^2$；(9.16) 化为
+$19Q=S(3S+16)$。因 $1\leq S\leq17$，右端模 $19$ 为零只可能
+$S\equiv0,1$，故 $S=1$ 且 $a=b=c=e=0$，得到 $C=1$。其余基数均由
+(9.17)、上述二十个前缀及显示求和式得到。至此 finite frontier 的每个断言
+都有纸面可核对的代数或组合证书；下面的 Lean 对照是复核，而非这些论证的
+替代品。
+
+可复现命令是在仓库根目录运行
+\begin{verbatim}
+lake build PermGroupBoolean.SymmetryBreakingFixedPoint.\
+  DanusTransitive.AxiomCheck
+\end{verbatim}
+\begingroup\small\sloppy
+逐行定义/定理对照为：(9.18) 对应
+\path{DGe4S2D4StructureBank/card_DGe4S2D4StructureBank} 及同名 $D5$ 版本；
+(9.19) 对应 \path{DGe4EndpointAugmentedLowIndex} 与三个 \path{card_*_d6,d7,d8}；
+(9.20) 对应 \path{DGe4TwoInteriorMultisetBankIndex}、\path{card_*} 与
+\path{four_mul_d_sub_three_lt_multisetBank_card}；(9.21) 对应
+\path{DGe4EndpointBankFive/card_DGe4EndpointBankFive}；(9.22) 对应
+\path{DGe4RepeatedRankGood/card_DGe4RepeatedRankGood_ge}；四秩三行依次对应
+\path{DGe4EndpointTripleIndex}、\path{DGe4FourMultisetSixIndex}、
+\path{DGe4FourMultisetIndex}；其余端点行依次对应 \path{DGe4EndpointQuadIndex}、
+\path{DGe4EndpointQuintIndex}、\path{DGe4EndpointSextIndex}、
+\path{DGe4EndpointOctIndex}。各源文件中的 \path{*_injective}、\path{*_nonempty}、
+\path{*_every_row_moved}、\path{*_stabilizer_le}、\path{exists_good_*_not_mem} 分别机器核验
+剖面互异、可实现、逐行移动、非退化识别及 $N>B+C$。
+\par\endgroup
+\end{proof}
+
+附录 \ref{app:lean-map} 逐项记录形式化标识与数学陈述的对应；这些标识只用于
+定位可核验对象，不能代替正文所需的定义、计数或证明。
+
+\begin{theorem}[大块分支]\label{thm:dge4}
+当极小非平凡块大小至少为四时，$G$ 有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+取命题 \ref{prop:tail-surgery} 的无固定点分支并把恢复通道精简到上述
+$B$ 个。若参数满足 (9.14)，由引理 \ref{lem:large-range} 在非退化
+带标记族中选出遗漏剖面；否则由引理 \ref{lem:frontier} 的 $N>B+C$
+选出遗漏且未被充电为坏项的剖面。该剖面非空、逐行被移动，并由引理
+\ref{lem:moment} 满足
+$\Stab(P(m))\leq W$。于是引理 \ref{lem:identity-insertion} 在这一遗漏
+剖面上插入恒等映射，保持精确对称群并产生固定点。
+\end{proof}
+
+\begin{theorem}[传递非本原分支]\label{thm:imprimitive}
+每个非平凡传递非本原布尔可表示群都有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+极小非平凡块的大小满足 $d\geq 2$。依次按 $d=2$、$d=3$、
+$d\geq4$ 应用定理 \ref{thm:d2}、\ref{thm:d3}、
+\ref{thm:dge4}。
+\end{proof}
+
+\section{非传递作用：点轨道剖面与严格预算}\label{sec:intransitive}
+
+设 $G$ 的点轨道分解为
+\[
+             \Omega=\Delta_1\sqcup\cdots\sqcup\Delta_a,
+             \qquad d_i=|\Delta_i|.
+\]
+行 $x$ 的点轨道剖面为
+\[
+              \pi(x)=(|\supp(x)\cap\Delta_i|)_i.
+\]
+Young 子群 $Y=\prod_i\Sym(\Delta_i)$ 保持这些剖面。令
+\[
+ E=\sum_i(d_i-1),\qquad
+ r=|\{i:d_i\geq 2\}|.
+\]
+由引理 \ref{lem:chain}，在 $Y$ 中恢复 $G$ 的通道预算至多
+\[
+               B=\sum_{i:d_i\geq 2}(2d_i-3)=2E-r<2E.          \tag{10.1}
+\]
+非平凡性保证 $r\geq1$。
+
+这里必须把通道准确地取在 $C=\Bn\setminus F_G$ 上。事实上，由点轨道
+的传递性，
+\[
+ F_G=\{\mathbf1_{\bigcup_{i\in S}\Delta_i}:S\subseteq\{1,\ldots,a\}\};
+                                                                    \tag{10.2}
+\]
+也就是说，$F_G$ 恰由所有分量均为 $0$ 或 $d_i$ 的边界剖面组成，而且
+$Y$ 逐点固定 $F_G$。其余“内部剖面”构成 $C$ 的 $Y$-不变分拆。
+若 $p$ 是 $G$-等变映射，则 $p(F_G)\subseteq F_G$；所以每个
+$\sigma\in Y$ 在 $F_G$ 上自动满足与 $p$ 交换的等式。因而，对内部剖面
+$P_\alpha$ 定义
+\[
+ H_\alpha=\{\sigma\in Y:p(x^\sigma)=p(x)^\sigma
+                  \ \text{对所有 }x\in P_\alpha\},
+\]
+便有
+\[
+                         \bigcap_\alpha H_\alpha=\Sym(p)\cap Y=G. \tag{10.3}
+\]
+这也说明边界剖面不提供恢复 $G$ 的隐藏通道，不能在预算中暗中使用它们。
+
+\begin{lemma}[$2E$ 个逐行被移动剖面]\label{lem:2E}
+至少有 $2E$ 个互不相同的内部点轨道剖面，并且其中每一行都被 $G$ 的
+某个非恒等元移动。
+\end{lemma}
+
+\begin{proof}
+对每个 $d_i\geq 2$，取 $1\leq k\leq d_i-1$ 及
+$\varepsilon\in\{0,1\}$。令第 $i$ 个分量为 $k$；其余分量在
+$\varepsilon=0$ 时全取 $0$，在 $\varepsilon=1$ 时全取 $d_j$。
+唯一的内部分量恢复 $(i,k)$，其余边界分量区分 $\varepsilon$，
+所以这些剖面互异，数目为
+\[
+                   \sum_{i:d_i\geq 2}2(d_i-1)=2E.
+\]
+其中任一行在 $\Delta_i$ 上的支集是真非空子集。若它被 $G$ 的每个
+元素固定，该子集就会在 $G$ 对 $\Delta_i$ 的传递作用下不变，
+矛盾。故每个剖面中的行都属于被移动轨道。
+\end{proof}
+
+为了让新对称保持点轨道分解，按顺序取累积锚
+\[
+             u_j=\mathbf1_{\Delta_1\cup\cdots\cup\Delta_j}
+             \qquad(1\leq j<a).
+\]
+这些锚属于 $F_G$。若 $\sigma$ 固定每个 $u_j$，则它依次保持集合
+$\Delta_1\cup\cdots\cup\Delta_j$；取相邻差集以及最后一个集合的补集，
+可知它保持每个 $\Delta_i$，故
+\[
+ \bigcap_{j=1}^{a-1}\Stab_{\Sym(\Omega)}(u_j)\leq Y.             \tag{10.4}
+\]
+注意 (10.4) 只是锚的集合稳定子结论；要迫使新函数的对称固定这些锚，
+还必须使用 (7.3)--(7.4) 把它们放进从 $\zero$ 可达的函数轨道。
+
+\begin{theorem}[非传递分支]\label{thm:intransitive}
+每个非平凡非传递布尔可表示群都有对称破缺固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+由命题 \ref{prop:tail-surgery}，只需处理无固定点精确表。把它按点轨道
+内部剖面分成通道。由 (10.3) 和引理 \ref{lem:thinning}，可在 $Y$ 内
+选择至多 $B$ 个恢复通道，其稳定子之交为 $G$。式 (10.1) 给出
+$B<2E$，而引理 \ref{lem:2E} 给出 $2E$ 个互异的逐行被移动内部剖面；
+故可取一个未被选择的剖面 $Q$。
+
+现在对引理 \ref{lem:anchored-identity-insertion} 取
+$A=Y$、$R=\{u_1,\ldots,u_{a-1}\}$：条件 (1) 由引理
+\ref{lem:2E} 成立，条件 (2) 由所选恢复通道成立，条件 (3) 正是
+(10.4)。具体地，所得函数在 $F_G$ 上使用 (7.3) 的覆盖链，并把各
+$u_j$ 列入该链；在 $Q$ 上取恒等，在其余外部行上保留 $p$。因此任何
+新对称由 $q^j(\zero)$ 的可达性逐个固定累积锚，先进入 $Y$，再由保留
+通道进入 $G$。固定点恰为 $Q$，其中每一行均被某个非恒等的 $G$-元
+移动，故所得精确代表属于对称破缺固定点型。
+\end{proof}
+
+\begin{corollary}[两个残余剖面计算]\label{cor:residuals}
+早期剖面分析中的两个残余点轨道形状也分别严格超过通道预算：
+\begin{enumerate}
+\item 一个大小为 $d\geq6$ 的运动轨道和 $t\geq1$ 个不动点给出
+$|P_{\rm mov}|=(d-1)2^t>2d-3$；
+\item 一个大小为 $d\geq10$ 的运动轨道和一个二点轨道给出
+$|P_{\rm mov}|=3d-1>2d-2$。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+第一种情形在运动轨道上选择一个内部秩，并在 $t$ 个单点轨道上任意选择
+比特。因此 $|P_{\rm mov}|=(d-1)2^t\geq2d-2$，而唯一的非单点轨道只给
+链预算贡献 $2d-3$。第二种情形中，二点轨道的秩可为 $0,1,2$；对大轨道
+的每个 $d-1$ 个内部秩得到三个剖面。再加入大轨道取边界秩且二点轨道取
+秩一的两个剖面，总数为 $3(d-1)+2=3d-1$。预算是
+$(2d-3)+(2\cdot2-3)=2d-2$，而 $3d-1>2d-2$。
+\end{proof}
+
+\part{条件增强分支 \texorpdfstring{$00$}{00}：无固定点精确表示}
+
+\section{从任意精确代表恢复极大有效对称群}\label{sec:kgroup}
+
+本节解释任意精确代表如何提供足够多的局部破缺数据。固定
+$G\leq\Sym(\Omega)$，记
+\[
+       F=F_G,\qquad C=\cB_\Omega\setminus F,\qquad
+       U=\Stab^{\mathrm{pt}}(F).
+\]
+这里 $U$ 是逐点固定 $F$ 的坐标置换群。由定义 $G\leq U$，且 $U$
+保持 $C$。
+
+\begin{definition}[有效无固定点标签]\label{def:active-label}
+设 $O\subseteq C$ 是一个 $G$-轨道。一个映射
+$\alpha:O\to\cB_\Omega$ 称为有效无固定点标签，若
+\[
+ \alpha(x^g)=\alpha(x)^g,\qquad
+ \alpha(x)\neq x
+ \quad(x\in O,\ g\in G),
+\]
+并且 $\alpha(O)\not\subseteq F$。
+\end{definition}
+
+由于 $O$ 传递，最后一个条件蕴含 $\alpha(O)\cap F=\varnothing$。
+若某个 $\alpha(a)\in F$，则等变性会迫使所有 $\alpha(a^g)$ 都等于
+$\alpha(a)$，与有效性矛盾。
+
+令 $K(G)$ 为 $U$ 中保持每一个有效无固定点标签图
+\[
+                 \Gamma(\alpha)=\{(x,\alpha(x)):x\in O\}
+\]
+的元素所成的群。总有 $G\leq K(G)\leq U$。
+
+\begin{proposition}[极大有效群等于原群]\label{prop:k-eq-g}
+若 $G$ 布尔可表示，则 $K(G)=G$。
+\end{proposition}
+
+\begin{proof}
+取精确代表 $f_0$，使 $\Sym(f_0)=G$。只需证明每个
+$\sigma\in K(G)$ 都与 $f_0$ 交换。若 $y\in F$，则
+$y^\sigma=y$，并由 (2.2) 有 $f_0(y)\in F$；故
+\[
+                  f_0(y^\sigma)=f_0(y)=f_0(y)^\sigma.        \tag{4.1}
+\]
+
+现在设 $y\in C$，并令 $O=G\cdot y$。先在 $O$ 上使用补标签
+$\beta(x)=\overline{x}$。取补与坐标作用交换，且
+$\overline{x}\neq x$；如果 $\overline{x}\in F$，再取补会推出
+$x\in F$。所以 $\beta$ 是有效无固定点标签。$\sigma$ 保持其图，
+特别给出
+\[
+                            y^\sigma\in O.                   \tag{4.2}
+\]
+
+以下三种情形穷尽 $f_0(y)$ 的可能位置。
+
+若 $f_0(y)\in F$，则 $f_0$ 在 $O$ 上常值。事实上
+$f_0(y^g)=f_0(y)^g=f_0(y)$。结合 (4.2) 及 $\sigma$ 逐点固定 $F$，
+得到
+\[
+                  f_0(y^\sigma)=f_0(y)=f_0(y)^\sigma.
+\]
+
+若 $f_0(y)=y$，则等变性使 $f_0$ 在整个 $O$ 上等于恒等映射，
+所以
+\[
+                  f_0(y^\sigma)=y^\sigma=f_0(y)^\sigma.
+\]
+
+最后设 $f_0(y)\notin F$ 且 $f_0(y)\neq y$。限制
+$\alpha=f_0|_O$ 是有效标签。若它在某个 $y^g$ 上有固定点，则
+$f_0(y)^g=y^g$，右乘 $g^{-1}$ 会与 $f_0(y)\neq y$ 矛盾；
+故 $\alpha$ 还是无固定点标签。$\sigma$ 保持 $\Gamma(\alpha)$，
+于是
+\[
+                  f_0(y^\sigma)=f_0(y)^\sigma.
+\]
+连同 (4.1)，这证明 $\sigma\in\Sym(f_0)=G$。所以
+$K(G)\leq G$，反向包含已知，命题成立。
+\end{proof}
+
+\section{可复原有效基、刚性尾与整体构造}\label{sec:recoverable}
+
+命题 \ref{prop:k-eq-g} 使用了所有有效标签。真正的函数只能使用一张无颜色
+图，因此需要一个比“有限交”更强的选择条件。
+
+\begin{definition}[可复原有效基]\label{def:recoverable}
+一族有限的有效无固定点标签
+\[
+                 \alpha_i:O_i\to\cB_\Omega\qquad(i\in I)
+\]
+称为 $G$ 的可复原有效基，若源轨道 $O_i$ 两两不交，并且残余图
+\[
+ \Gamma_C=
+   \bigcup_{i\in I}\Gamma(\alpha_i)
+   \ \cup\
+   \{(x,\zero):x\in C\setminus\bigcup_{i\in I}O_i\}
+\]
+满足
+\[
+                         \Stab_U(\Gamma_C)=G.                \tag{5.1}
+\]
+\end{definition}
+
+式 (5.1) 检查的是实际联合图，而不是带有标签名称的有色图。这一区别不可
+删除：在八点平移群的一个自然双标签尝试中，具名稳定子交的阶为 $8$，
+去掉名称后的联合图稳定子阶却为 $16$。
+
+下一步在 $F$ 上构造刚性无固定点尾。因为 $n\geq1$，
+$\zero\neq\one$，所以 $|F|\geq 2$。当 $F=\{\zero,\one\}$ 时交换二者。
+当 $|F|=m\geq3$ 时，选取枚举
+\[
+                  F=\{a_1,\ldots,a_m\},\qquad a_m=\zero,
+\]
+并定义
+\[
+ h(a_1)=a_2,\quad h(a_2)=a_1,\quad
+ h(a_j)=a_{j-1}\quad(3\leq j\leq m).                         \tag{5.2}
+\]
+函数图由二环和一条进入二环的链组成。它没有固定点，而且从 $\zero$
+出发的正向轨道经过 $F$ 的每个元素。若某个坐标置换与延拓后的函数交换，
+它先固定 $\zero$，继而沿 (5.2) 固定每个 $h^k(\zero)$，所以逐点固定
+$F$。
+
+\begin{theorem}[可复原基产生无固定点代表]\label{thm:base-to-free}
+若 $G$ 有可复原有效基，则 $G$ 有无固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+取可复原有效基及刚性尾 $h$，定义
+\[
+ f(x)=
+ \begin{cases}
+   h(x),&x\in F,\\
+   \alpha_i(x),&x\in O_i,\\
+   \zero,&x\in C\setminus\bigcup_iO_i.
+ \end{cases}                                                  \tag{5.3}
+\]
+源轨道两两不交，所以定义无歧义。第一分支由 $h$ 的构造无固定点；
+第二分支由标签定义无固定点；第三分支把 $C$ 中的点送入
+$F$，也不可能固定。因此 $\Fix(f)=\varnothing$。
+
+每个 $g\in G$ 保持 $F$、各 $O_i$ 及剩余集合；$h$ 的值在 $F$ 中，
+标签 $G$-等变，且 $\zero$ 被所有坐标置换固定。因此
+$G\leq\Sym(f)$。
+
+反过来，若 $\sigma\in\Sym(f)$，刚性尾迫使 $\sigma\in U$。
+在 $C$ 上，$\sigma$ 保持 (5.3) 的残余图 $\Gamma_C$。式 (5.1)
+遂给出 $\sigma\in G$。所以 $\Sym(f)=G$，定理成立。
+\end{proof}
+
+\section{分类—证书输入与有限模型}\label{sec:free-classification}
+
+前两节把无固定点分量压缩为一个明确的有限选择问题：由
+$K(G)=G$ 产生可复原有效基。本文不把这一剩余步骤归入任何现成分类定理，
+而把它隔离为如下精确开放假设。
+
+对 $H\leq S_m$，定义 $\mathsf{KnownFinite}(H)$ 精确表示 Lean 谓词
+\texttt{KnownFinite}\allowbreak\texttt{Recoverability}\allowbreak\texttt{Case H}：在把底集固定识别为
+$\operatorname{Fin}(m)$ 后，$H$ 按字面等于表 \ref{tab:lean-finite} 所实现的
+十四个具名子群之一：
+\[
+C_2^3,C_2^4,C_3^2,C_4,C_5,C_6,C_7,D_4,D_5,D_6,Q_8,S_3,S_4,V_4.
+\]
+该谓词不对同底集共轭封闭，也不表示抽象群同构。
+
+\begin{question}[分类—证书聚合桥 $\mathsf{(R)}$]\label{prop:external-recovery}
+下列单一全称命题是否成立？
+\[
+\begin{gathered}
+ \forall m\geq1\ \forall H\leq S_m,\\[-1mm]
+ \bigl(1\neq H\ \wedge\ K(H)=H\ \wedge\
+       \neg\mathsf{KnownFinite}(H)\bigr)\\[-1mm]
+ \Longrightarrow H\text{ 有可复原有效基}
+\end{gathered}.                              \tag{$\mathsf R$}
+\]
+\end{question}
+
+命题 \ref{prop:external-recovery} 是本文最小的独立开放命题，而不是下列
+引用中某条已发表定理的改写。以下四层给出可能的分类路由和已知证据，但
+不构成聚合桥的证明。第一层是关系群。只有源与补目标均落在
+$C=2^\Omega\setminus F_G$ 时，关系域才产生有效标签。特别地，在传递
+作用中 $F_G=\{\varnothing,\Omega\}$；若
+$D\subseteq 2^\Omega\setminus\{\varnothing,\Omega\}$ 且
+$\Aut(D)=G$，则把 $D$ 分解为 $G$-轨道，并在每个轨道使用
+$A\mapsto\Omega\setminus A$。源投影恢复 $D$，从而恢复 $G$。本原关系群
+分类材料来自
+Dalla Volta--Siemons \cite{DallaVoltaSiemons2012} 和
+Grech--Kisielewicz \cite{GrechKisielewicz2019}。
+
+第二层直接使用有序源—目标对 $(A,B)$。条件
+\[
+ A^g=A^{g'}\Longrightarrow B^g=B^{g'},\qquad
+ A^g\neq B^g,\qquad B\notin F_G
+\]
+保证 $A^g\mapsto B^g$ 良定义且无固定点；第三项与良定义性还推出源轨道
+也在 $C$ 中，因而标签确实有效。若有序轨道图
+\[
+                 \{(A^g,B^g):g\in G\}
+\]
+的稳定子恰为 $G$，它便是单标签可复原基。多个对的联合版本处理单个
+有序对不够刚性的情形。
+
+第三层处理正则作用。Babai 的有向正则表示定理
+\cite{Babai1980} 把一个有限群的右正则作用恢复为有向 Cayley 图的
+全部自同构，只有
+\[
+              Q_8,\ C_2^2,\ C_2^3,\ C_2^4,\ C_3^2
+\]
+五个例外。采用弧 $h\to sh$ 时，非退化情形取
+$A=\{e\}$、$B=\{e\}\cup S$；必须验证 $S\neq\varnothing$ 与
+$B\neq H$，才有 $A\neq B$、$B\notin F_G$ 并可从轨道图恢复 DRR。
+二阶完全情形另取两个单点间的有向二环，不能沿用给出 $B=H$ 的公式。
+五个 DRR 例外转入有限证书。
+准原始、半原始和含正则子群的有限作用所需的分类来源见
+\cite{DevillersMorganHarper2019,Seress1997}，Mathieu 尾部的
+Steiner 系统来源见 \cite{Witt1938}。
+
+第四层把不相交坐标块上的局部证书装配起来。固定代码区分不同分量，
+额外的有序边记录同构因子之间的对角耦合。这样，局部稳定子先把全局
+稳定子压到直积，再由耦合边压到指定次直积。
+
+这些来源与有限模型共同解释问题 \ref{prop:external-recovery} 的已知覆盖面，
+但尚不能推出其全称命题。表中各项是指定底集上的具名作用。同底集共轭副本是
+另一个子群，抽象同构副本是另一个置换作用；二者都不会仅凭传送而满足
+$\mathsf{KnownFinite}$。因此，只要满足 $\mathsf{(R)}$ 的其余前件，它们仍在
+全称开放余项中。本文在此不主张任何传送定理。
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+已内化的具名精确模型 & 形式化结论\\
+\midrule
+$C_2^3$（八点平移） & 双对联合图可复原\\
+$C_2^4$（十六点平移） & 有序轨道图可复原\\
+$C_3^2$（九点平移） & 有序轨道图可复原\\
+$C_4,C_5,C_6,C_7$ & 可复原\\
+$D_4,D_5,D_6$ & 可复原\\
+$Q_8,S_3,S_4,V_4$ & 可复原\\
+\bottomrule
+\end{tabular}
+\caption{已由形式化证书闭合的十四个具名有限可复原性情形。}
+\label{tab:lean-finite}
+\end{table}
+
+九点作用的 $PSL(2,8)$ 不在表 \ref{tab:lean-finite} 的证书范围内；本文
+不把它计作已闭合的源—目标对。十六点仿射例外同样保留在开放假设
+\ref{prop:external-recovery} 的边界中。
+
+\begin{theorem}[条件无固定点精确实现]\label{thm:free}
+设 $n\geq1$，$1\neq G\leq S_n$，且 $G$ 布尔可表示。若问题
+\ref{prop:external-recovery} 展示的完整全称命题 $\mathsf{(R)}$ 对每个
+$m\geq1$ 与每个 $H\leq S_m$ 成立，则 $G$ 有无固定点精确代表。
+\end{theorem}
+
+\begin{proof}
+由命题 \ref{prop:k-eq-g}，$K(G)=G$。若 $G$ 是表
+\ref{tab:lean-finite} 中的具名精确模型，内部有限证书直接给出可复原
+有效基；否则应用命题 \ref{prop:external-recovery}。最后由定理
+\ref{thm:base-to-free} 得到无固定点精确代表。
+\end{proof}
+
+\section{主定理的证明、条件方阵与结论}\label{sec:conclusion}
+
+\begin{proof}[定理 \ref{thm:breaking-main} 的证明]
+若 $G$ 非传递，应用定理 \ref{thm:intransitive}；若 $G$ 传递，则其作用
+或者本原，或者非本原，分别应用定理 \ref{thm:primitive} 或
+\ref{thm:imprimitive}。三种作用类型穷尽全部可能，因此得到模式 $01$
+的精确代表 $f_{01}$。再对 $f_{01}$ 应用定理
+\ref{thm:rooted-insertion}。新映射具有内部固定点，而定理
+\ref{thm:outside-invariant} 保留 $f_{01}$ 的非空外部固定点集，故得到
+模式 $11$ 的精确代表 $f_{11}$。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:main} 的证明]
+在 $\mathsf{(R)}$ 假设下，定理 \ref{thm:free} 给出无固定点代表
+$f_{00}$；定理 \ref{thm:breaking-main} 给出 $f_{01}$ 与 $f_{11}$。
+对 $f_{00}$ 应用定理 \ref{thm:rooted-insertion} 得到 $f_{10}$。
+新代表有内部固定点；定理 \ref{thm:outside-invariant} 又把
+$f_{00}$ 的空外部固定点集原样保留，故其模式正是 $10$。结合
+定理 \ref{thm:breaking-main} 中已经建立的 $01,11$ 模式，四个代表的
+精确对称群都是同一个 $G$。由于四种关联模式两两互斥，它们是四个不同
+函数。
+\end{proof}
+
+无条件地，每个非平凡布尔可表示群都既有模式 $01$ 的精确代表，也有模式
+$11$ 的精确代表。因此，在这一群类中，精确对称群本身不能决定内部固定点
+是否存在。在可复原证书假设下，模式 $00$ 与 $10$ 也可实现，从而四种模式
+均出现。模式 $10,11$ 都属于同一个正式类别，不能把纯、混合子情形提升为
+新的分类类型。
+
+方阵也划清了构造边界。有根尾和去固定点尾只控制内部位，外部位由定理
+\ref{thm:outside-invariant} 锁定。因此，$00$ 与 $01$ 的存在证明仍是
+不可互相替代的水平基点：前者依赖可复原有效基，后者依赖本原关系群、
+块剖面或点轨道剖面的独立组装。竖直两边才是统一的 $F_G$-局部机制。
+
+非平凡性假设是尖锐的：命题 \ref{prop:trivial} 表明平凡群没有
+对称破缺固定点精确代表。
+
+\section{有限等变动力、布尔方程与函数有向图中的推论}
+\label{sec:consequences}
+
+现在回收引言中给出的几种表述。本节不是给主定理附会相似概念，而是证明
+四种标准语言表达的是同一个实现问题。
+
+\begin{proposition}[翻译原理]\label{prop:translation-principle}
+设 $f:\Bn\to\Bn$ 为 $G$-等变映射。写 $f=(f_1,\ldots,f_n)$，并以
+$\mathcal E_f$ 表示真值表方程组 $f_i(x)=x_i$。定义其变量与方程指标的对角
+重标号群为
+\[
+ \Gamma_{\rm eq}(f)
+ :=\{\sigma\in S_n:f(x^\sigma)=f(x)^\sigma
+                 \text{ 对所有 }x\in\Bn\text{ 成立}\}.
+\]
+因此，下文的“方程组对称”指重标后的真值表方程组逐字相等，不是只保持解集的
+语义对称，也不是某个合取范式编码的自同构群。本节约定吸引子指同步状态转移图
+的终端强连通分量；在有限确定性情形，这等价于周期轨道。于是：
+\begin{enumerate}
+\item $\Fix(f)$ 是有限 $G$-集，而且一个固定点的 $G$-轨道为单点，当且仅当
+它属于 $F_G$；
+\item $\Fix(f)$ 是 $\mathcal E_f$ 的解集，而且
+$\Gamma_{\rm eq}(f)=\Sym(f)$；
+\item 把 $f$ 视为同步布尔网络的更新映射时，$\Fix(f)$ 恰好是其单点吸引子集合；
+\item 在边为 $x\to f(x)$ 的函数有向图 $D_f$ 中，带自环顶点恰好是
+$\Fix(f)$，而一个坐标置换诱导 $D_f$ 的自同构，当且仅当它与 $f$ 交换。
+\end{enumerate}
+因此，若 $\Sym(f)=G$，则方程组同时重标变量与方程的群，以及 $D_f$ 中由
+坐标置换诱导的自同构群，都恰好等于 $G$。
+\end{proposition}
+
+\begin{proof}
+若 $f(x)=x$ 且 $g\in G$，等变性给出
+$f(x^g)=f(x)^g=x^g$，所以 $\Fix(f)$ 在 $G$ 下不变。点 $x$ 的轨道为单点，
+恰好是 $x^g=x$ 对所有 $g\in G$ 成立，这正是 $x\in F_G$。等价式
+\[
+ x\in\Fix(f)\quad\Longleftrightarrow\quad
+ f_i(x)=x_i\text{ 对每个 }i\text{ 成立}
+\]
+给出方程组表述，而 $\Gamma_{\rm eq}(f)$ 的显示定义就是 $\Sym(f)$ 的定义条件。
+确定性同步更新映射的固定状态构成单顶点终端强连通分量；
+反之，每个单点吸引子都是固定点。最后，坐标置换 $\sigma$ 保持每条边
+$x\to f(x)$，当且仅当
+\[
+ x^\sigma\longrightarrow f(x)^\sigma
+ \quad\text{是从 }x^\sigma\text{ 出发的边},
+\]
+也就是 $f(x^\sigma)=f(x)^\sigma$ 对所有 $x$ 成立。这正是
+$\sigma\in\Sym(f)$。
+\end{proof}
+
+\begin{corollary}[四种语言中的无条件实现]
+\label{cor:multidomain-unconditional}
+设 $n\geq1$，且 $1\neq G\leq S_n$ 布尔可表示。则下列两种轨道模式分别可由
+精确坐标群为 $G$ 的映射实现：
+\begin{enumerate}
+\item 非空但不含单点轨道的固定点 $G$-集；
+\item 同时含单点轨道与非单点轨道的固定点 $G$-集。
+\end{enumerate}
+等价地，存在精确坐标对称群为 $G$ 的同步布尔网络，其单点吸引子分别具有
+上述两种轨道模式；存在同时重标变量与方程的精确群为 $G$ 的布尔方程组
+$f_i(x)=x_i$，其解集分别具有同样模式；还存在顶点集为 $\Bn$ 的函数有向图，
+其精确坐标诱导自同构群为 $G$，且带自环顶点分别具有同样模式。
+\end{corollary}
+
+\begin{proof}
+应用定理 \ref{thm:breaking-main}。其 $01$ 代表的外部固定点集合非空而内部
+固定点集合为空。由命题 \ref{prop:translation-principle}，这恰好是非空但
+没有单点轨道的固定点 $G$-集。其 $11$ 代表同时有内部与外部固定点，因而同时
+有单点轨道与非单点轨道。网络、方程组与函数有向图的陈述由同一命题的其余
+部分得到，而且每次翻译都保持坐标群的精确性。
+\end{proof}
+
+\begin{corollary}[条件四模式推论]
+\label{cor:multidomain-conditional}
+设 $n\geq1$，且 $1\neq G\leq S_n$ 布尔可表示。在定理
+\ref{thm:main} 的假设 $\mathsf{(R)}$ 下，四种可能
+\[
+ (\text{单点轨道不存在/存在},
+  \text{非单点轨道不存在/存在})
+ \in\{0,1\}^2
+\]
+分别由某个布尔自映射的固定点 $G$-集实现，而该映射的精确坐标对称群为
+$G$。因此，同步布尔网络的单点
+吸引子、布尔方程组的解轨道，以及函数有向图的带自环顶点轨道，也分别实现
+这四种可能；这里的精确坐标含义均按命题 \ref{prop:translation-principle}。
+\end{corollary}
+
+\begin{proof}
+定理 \ref{thm:main} 的四个代表分别实现内部与外部固定点的
+$00,01,10,11$ 模式。由命题 \ref{prop:translation-principle} 第一项，
+这正是单点与非单点 $G$-轨道的四种占用模式；其余三项把同一陈述转入另外
+三种语言。
+\end{proof}
+
+\begin{remark}[推论的范围]\label{rem:application-boundaries}
+网络推论没有指定交互图、有界入度、单调性、阈值形式或线路复杂度。方程组
+推论允许任意真值表坐标函数，没有给出多项式规模或有界宽度的合取范式或
+约束满足编码。函数有向图推论只控制由坐标置换诱导的自同构：若
+$\widehat{S_n}$ 表示坐标置换在 $\Bn$ 上的作用，则本文证明
+\[
+ \operatorname{Aut}(D_f)\cap\widehat{S_n}=\widehat G,
+\]
+而不是 $\operatorname{Aut}(D_f)=\widehat G$。这些都是主定理的精确结构重述，
+不是对相邻文献中更强受约束问题的回答。
+\end{remark}
+
+\appendix
+
+\section{Lean 正式标识与论文对应表}\label{app:lean-map}
+
+下表记录数学陈述与当前形式化入口的对应。
+正式 Lean 标识 \texttt{SymmetryBreaking}\allowbreak\texttt{FixedPointType} 对应本文的
+“对称破缺固定点型”，\texttt{SymmetryPreserving}\allowbreak\texttt{FixedPointType} 对应
+“存在对称保持固定点”；两者与正式三分类一致。
+
+\begingroup\tiny\sloppy\setlength{\tabcolsep}{3pt}
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{6.3cm}
+  >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+论文位置&Lean 声明或文件&精确作用\\ \midrule
+\endfirsthead
+\toprule
+论文位置&Lean 声明或文件&精确作用\\ \midrule
+\endhead
+定义 \ref{def:sym}&
+\nolinkurl{PermGroupBoolean.Core}: \nolinkurl{Sym},
+\nolinkurl{Representable}&
+右坐标作用、精确等变群与群层存在量词。\\
+定义 \ref{def:trichotomy}、定理 \ref{thm:trichotomy}&
+\nolinkurl{FixedPointNormalization/FixedPointSymmetrySquare.lean}:
+\nolinkurl{fixedPointSymmetry_exact_trichotomy}&
+三个正式类别的穷尽性与两两互斥性。\\
+定义 \ref{def:four-patterns}&
+\nolinkurl{insideFixedPoints},
+\nolinkurl{outsideFixedPoints},
+\nolinkurl{fixedPointSymmetry_four_patterns}&
+内部、外部固定点集合及四种关联模式。\\
+引理 \ref{lem:movement-equiv}&
+\nolinkurl{SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed};
+\nolinkurl{symmetryBreakingFixedPointType_iff_allFixedPointsBreakSymmetry}&
+正式谓词与对称破缺固定点语义刻画的等价。\\
+定理 \ref{thm:outside-invariant}&
+\nolinkurl{outsideFixedPoints_eq_of_eq_on_compl_fullyFixed}&
+同群精确代表在 $F_G$ 外相等时，外部固定点集相等。\\
+定理 \ref{thm:rooted-insertion}&
+\nolinkurl{TailFSurgery.exists_relative_rooted_tail_normal_form}&
+只改 $F_G$，保持精确对称，并产生唯一内部固定点。\\
+定理 \ref{thm:breaking-main}&
+\nolinkurl{fixedPointSymmetry_breaking_and_mixed_realizations}&
+同一非平凡可表示群无条件实现 $01,11$ 两格；依赖两项明列的已发表输入，
+不依赖 \nolinkurl{qcertRecoverability_axiom}。\\
+定理 \ref{thm:main}&
+\nolinkurl{fixedPointSymmetry_four_realizations_conditional}&
+以 \nolinkurl{QCertRecoverabilityHypothesis} 为显式参数，并在两项已发表
+输入下，为同一非平凡可表示群分别构造 $00,01,10,11$ 四个精确代表；
+当前不是无条件结果。\\
+命题 \ref{prop:k-eq-g}&
+\nolinkurl{PermGroupBoolean.FixedPointFree.kActExact_of_representable}&
+从任意精确代表证明保持全部有效标签者恰为 $G$。\\
+定理 \ref{thm:base-to-free}&
+\nolinkurl{fixedPointFreeRepresentable_of_recoverableActiveBaseSelection}&
+残余图、零背景与刚性尾的分段构造。\\
+命题 \ref{prop:external-recovery}&
+\nolinkurl{QCertRecoverabilityHypothesis};
+\nolinkurl{Externals.QCert.qcertRecoverability_axiom}&
+排除具名精确有限模型后的直接可复原性输入。\\
+表 \ref{tab:lean-finite}&
+\nolinkurl{FixedPointFree/FiniteCerts/Recoverability.lean}&
+十四个精确模型均返回内部定理
+\nolinkurl{RecoverableActiveBaseSelection}。\\
+定理 \ref{thm:free}&
+\nolinkurl{PermGroupBoolean.FixedPointFree.fixedPointFree_of_external_qcert_axiom};
+\nolinkurl{fixedPointFree_conditional}&
+前者由项目开放的 \nolinkurl{qcertRecoverability_axiom} 填入参数；后者才是
+显式条件入口。无固定点结论当前不是无条件数学定理。\\
+命题 \ref{prop:tail-surgery}&
+\nolinkurl{FixedPointNormalization/TailFSurgeryNormalForm.lean}:
+\nolinkurl{exists_relative_tail_surgery_normal_form}&
+只改 $F_G$、保持精确对称并去掉全部内部固定点。\\
+引理 \ref{lem:thinning}、\ref{lem:chain}&
+\nolinkurl{HelfgottBabaiSymmetricChainBound}&
+严格子群链长度不超过 $2d-3$。\\
+本原分支&
+\nolinkurl{DallaVoltaSiemonsInput};
+\nolinkurl{PrimitiveCompilerOfLiteratureInputs}&
+关系群分类为外部输入；十个例外与交错边界为内部定理。\\
+定理 \ref{thm:d2}--\ref{thm:dge4}&
+\nolinkurl{imprimitive_d2_symmetryBreakingFixedPoint_all_blocks_HB};
+\nolinkurl{imprimitive_d3_symmetryBreakingFixedPoint_of_representable};
+\nolinkurl{imprimitive_dGe4_symmetryBreakingFixedPoint_of_representable}&
+$d=2,3,\geq4$ 的穷尽分支及有限前沿。\\
+定理 \ref{thm:intransitive}&
+\nolinkurl{intransitive_symmetryBreakingFixedPoint_of_HB}&
+$2E$ 供给、严格预算、累积锚与插入。\\
+对称破缺固定点基点&
+\nolinkurl{PublishedLiterature.symmetryBreakingFixedPoint_theorem_final}&
+正次数、非平凡、可表示推出对称破缺固定点可表示。\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{形式化对应、依赖边界与复现}\label{app:axioms}
+
+当前形式化使用 Lean 4.28.0。定向模块
+\texttt{FixedPointNormalization/}\newline
+\texttt{FixedPointSymmetry}\allowbreak\texttt{Square}\allowbreak\texttt{AxiomCheck.lean} 记录四个旗舰入口的
+\texttt{\#print axioms} 审计。
+
+\paragraph{三分类、局部不变量与有根尾。}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.fixedPointSymmetry_exact_trichotomy
+BooleanFixedPointSymmetry.outsideFixedPoints_eq_of_eq_on_compl_fullyFixed
+BooleanFixedPointSymmetry.TailFSurgery.exists_relative_rooted_tail_normal_form
+  [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+\endgroup
+三者只使用标准内核/库原则。这里的“只使用”限于这三个内部定理，并不延伸
+为对两个水平基点外部文献边界的否认。
+
+\paragraph{$00$ 水平基点。}
+\begingroup\tiny
+\begin{verbatim}
+PermGroupBoolean.FixedPointFree.fixedPointFree_of_external_qcert_axiom
+  [propext, Classical.choice, Quot.sound,
+   PermGroupBoolean.Externals.QCert.qcertRecoverability_axiom]
+\end{verbatim}
+\endgroup
+其中前三项是标准内核/库原则。最后一项的精确命题是：对正次数的非平凡
+$G$，若极大有效群等于 $G$，且 $G$ 不是十四个具名精确模型之一，则
+$G$ 有可复原有效基。显式参数版本
+\nolinkurl{fixedPointFree_conditional} 只有前三项；它不把参数自身当作已经证明的
+数学定理。
+
+\paragraph{$01$ 水平基点。}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.PublishedLiterature.
+  symmetryBreakingFixedPoint_theorem_final
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published]
+\end{verbatim}
+\endgroup
+该依赖集中没有另列自然交错群不可表示性、十个本原例外、块剖面计数、有限
+前沿或非传递组装的项目公理；这一公理锥事实并不核证论文中相应定义和证明
+已经完整，也不核证它们与 Lean 对象逐项同一。该定理仍确实使用上述两项
+外部已发表输入，不能称为没有外部文献边界的项目无公理定理。
+
+\paragraph{八点仿射行的内核证书。}
+精确输入位于 \texttt{DanusTransitive/PrimitiveAffine8.lean}：在
+$\mathbb F _8$ 中取 $c\ne0$、$c^3=c+1$，对零和四元集定义 $M(S)=S$，
+对二元集定义 $M(S)=S+c\sum S$，其余定义 $M(S)=S^c$。判定谓词同时为
+\[
+ \Sym(M)=\operatorname{AGL}_1(8),\qquad
+ (\exists x,\ M(x)=x),\qquad
+ \forall x\in\Fix(M)\ \exists 1\ne g\in\Sym(M):x^g\ne x.
+\]
+精确文件定理对照如下（最后一个终端只是蕴含式封装）：
+\begingroup\tiny
+\begin{verbatim}
+PrimitiveAffine8.lean:
+  sym_affine8Marker
+  affine8Marker_has_fixed_point
+  symmetryBreakingFixedPointType_affine8Marker
+  DVSAGL18_structural_symmetryBreakingFixedPoint
+  DVSAGL18_actual_exception_terminal
+PrimitiveCompilerConcrete.lean:
+  SameGroundConjugacy.compile
+\end{verbatim}
+\endgroup
+精确公开终端可由下列命令重放：
+\begin{verbatim}
+lake build PermGroupBoolean.SymmetryBreakingFixedPoint.\
+  DanusTransitive.PrimitiveCompilerConcrete
+lake env lean scripts/primitive_ten_axiom_check.lean
+\end{verbatim}
+输出只含 \texttt{propext}、\texttt{Classical.choice} 与
+\texttt{Quot.sound}。该机器核验用于复核而非代替上面的稳定子论证。
+
+\paragraph{无条件 $01/11$ 定理组。}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.
+  fixedPointSymmetry_breaking_and_mixed_realizations
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published]
+\end{verbatim}
+\endgroup
+该入口把 $01$ 基点与有根尾插入组合成论文的无条件主结果；其依赖锥中
+不含项目 QCert 公理。
+
+\paragraph{四模式实现定理。}
+\begingroup\tiny
+\begin{verbatim}
+BooleanFixedPointSymmetry.
+  fixedPointSymmetry_four_realizations_conditional
+  (hQCert : QCertRecoverabilityHypothesis)
+  [propext, Classical.choice, Quot.sound,
+   BooleanFixedPointSymmetry.PublishedLiterature.
+     helfgottBabaiSymmetricChainBound_published,
+   BooleanFixedPointSymmetry.PublishedLiterature.dallaVoltaSiemons_published]
+\end{verbatim}
+\endgroup
+因此四模式定理是条件定理；其完整边界恰为三个输入：显式参数形式的项目开放命题
+“无固定点分类—证书可复原性”、Babai--Helfgott 对称群子群链界、
+Dalla Volta--Siemons 本原关系群分类。有根尾和外部不变量没有增加新的
+外部假设。第一项作为 theorem 参数不会出现在 \texttt{\#print axioms}
+的值依赖锥里，但并未因此得到证明；它不能列作“已发表输入”，也不能由
+后两条已发表定理加十四个具名精确模型自动推出。显式兼容入口
+\nolinkurl{fixedPointSymmetry_four_realizations_of_external_qcert_axiom} 会以
+项目 axiom 填入该参数，旧名
+\nolinkurl{fixedPointSymmetry_four_realizations} 是其弃用别名；二者公理锥
+均显式出现 \nolinkurl{qcertRecoverability_axiom}。
+
+\paragraph{证明方法边界。}
+表 \ref{tab:lean-finite} 仅列具名有限模型；$PSL(2,8)$ 和十六点仿射
+情形仍保留在开放假设中。本原十例的有限构造不替代
+Dalla Volta--Siemons 分类输入。大块分支的核心是矩非退化与坏项充电；
+低端计算只核对显式自然数基数。定向公理文件和独立内核重放分别验证
+声明的依赖锥与编译产物。
+
+\paragraph{复现命令。}
+\begingroup\tiny
+\begin{verbatim}
+LEAN_NUM_THREADS=8 lake build \
+  PermGroupBoolean.FixedPointNormalization.\
+  FixedPointSymmetrySquareAxiomCheck
+LEAN_PATH="$(lake env printenv LEAN_PATH)" \
+  leanchecker --verbose \
+  PermGroupBoolean.FixedPointNormalization.\
+  FixedPointSymmetrySquare
+for i in 1 2 3; do
+  xelatex -interaction=nonstopmode -halt-on-error \
+    -output-directory=paper \
+    paper/fixed-point-symmetry-realization-square-zh.tex
+done
+\end{verbatim}
+\endgroup
+
+\section{已发表来源账本}\label{app:sources}
+
+\begingroup\small
+\begin{longtable}{
+>{\raggedright\arraybackslash}p{3.0cm}
+>{\raggedright\arraybackslash}p{5.4cm}
+>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule
+来源&经核验的书目信息&本文中的地位\\ \midrule
+\endfirsthead
+\toprule
+来源&经核验的书目信息&本文中的地位\\ \midrule
+\endhead
+Cao--Hsiung&
+Hangjie Cao and Ming Hsiung,
+\emph{Journal of Philosophical Logic} \textbf{55}(3),
+637--661 (2026), DOI
+\href{https://doi.org/10.1007/s10992-026-09846-6}
+{10.1007/s10992-026-09846-6}.&
+问题来源及自然 $A_n$ 不可表示性的数学出处；后者已在 Lean 内部证明，
+不贡献外部公理。\\
+Clote--Kranakis&
+Peter Clote and Evangelos Kranakis,
+\emph{SIAM Journal on Computing} \textbf{20}(3),
+553--590 (1991), DOI
+\href{https://doi.org/10.1137/0220036}{10.1137/0220036}.&
+布尔函数不变群的历史背景，不是形式化输入。\\
+布尔网络固定点&
+Koichi Kobayashi and Kunihiko Hiraishi,
+\emph{European Control Conference} (2014), DOI
+\href{https://doi.org/10.1109/ECC.2014.6862342}
+{10.1109/ECC.2014.6862342};
+Maximilien Gadouleau, Adrien Richard, and S\o ren Riis,
+\emph{SIAM Journal on Discrete Mathematics} \textbf{29}(4),
+2312--2335 (2015), DOI
+\href{https://doi.org/10.1137/140988358}{10.1137/140988358}.&
+指定单点吸引子与固定点数量界的背景；两者都不是形式化输入。\\
+有限函数不变群&
+Eszter K. Horv\'ath, G\'eza Makay, Reinhard P\"oschel, and Tam\'as Waldhauser,
+\emph{Open Mathematics} \textbf{13}(1) (2015), DOI
+\href{https://doi.org/10.1515/math-2015-0010}
+{10.1515/math-2015-0010};
+Eszter K. Horv\'ath, Reinhard P\"oschel, and Sven Reichard,
+\emph{Contributions to Algebra and Geometry} \textbf{62}(2),
+495--512 (2021), DOI
+\href{https://doi.org/10.1007/s13366-020-00525-4}
+{10.1007/s13366-020-00525-4}.&
+有限函数不变群及相关伽罗瓦联系的背景；两者都不是形式化输入。\\
+Harary&
+Frank Harary,
+\emph{Mathematische Annalen} \textbf{138}(3),
+203--210 (1959), DOI
+\href{https://doi.org/10.1007/BF01342903}{10.1007/BF01342903}.&
+函数有向图的经典背景，不是形式化输入。\\
+Cook&
+Roy T. Cook,
+\emph{Australasian Journal of Philosophy} \textbf{89}(3),
+467--482 (2011), DOI
+\href{https://doi.org/10.1080/00048402.2010.500671}
+{10.1080/00048402.2010.500671}.&
+对称破缺固定点语义的哲学来源，不是形式化输入。\\
+Dalla Volta--Siemons&
+Francesca Dalla Volta and Johannes Siemons,
+\emph{Journal of Algebraic Combinatorics} \textbf{35}(4),
+547--564 (2012), DOI
+\href{https://doi.org/10.1007/s10801-011-0313-5}
+{10.1007/s10801-011-0313-5}, arXiv:1010.3536.&
+第二分量的本原关系群分类外部输入；亦属于第一分量聚合输入的来源。\\
+Babai--Helfgott&
+László Babai,
+\emph{Communications in Algebra} \textbf{14}(9),
+1729--1736 (1986), DOI
+\href{https://doi.org/10.1080/00927878608823393}
+{10.1080/00927878608823393};
+Harald A. Helfgott, arXiv:1804.03049v4, Lemma 4.5.&
+第二分量的严格子群链界外部输入。\\
+Babai&
+László Babai,
+\emph{Periodica Mathematica Hungarica} \textbf{11}(4),
+257--270 (1980), DOI
+\href{https://doi.org/10.1007/BF02107568}{10.1007/BF02107568}.&
+第一分量聚合输入中有向正则表示分支的来源。\\
+Grech--Kisielewicz&
+Mariusz Grech and Andrzej Kisielewicz,
+\emph{arXiv:1907.06549v3} (2019),
+\href{https://arxiv.org/abs/1907.06549}
+{arXiv:1907.06549}.&
+第一分量聚合输入中简单本原关系群分支的来源。\\
+Devillers--Morgan--Harper&
+Alice Devillers, Luke Morgan, and Scott Harper,
+\emph{Archiv der Mathematik} \textbf{113}(2),
+127--139 (2019), DOI
+\href{https://doi.org/10.1007/s00013-019-01324-7}
+{10.1007/s00013-019-01324-7}.&
+第一分量聚合输入中准原始与半原始作用的来源。\\
+Seress&
+Ákos Seress,
+\emph{Bulletin of the London Mathematical Society} \textbf{29}(6),
+697--704 (1997), DOI
+\href{https://doi.org/10.1112/S0024609397003536}
+{10.1112/S0024609397003536}.&
+第一分量聚合输入中本原群无正则子集例外分类的来源。\\
+Witt&
+Ernst Witt,
+\emph{Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg}
+\textbf{12}, 256--264 (1938), DOI
+\href{https://doi.org/10.1007/BF02948947}{10.1007/BF02948947}.&
+第一分量聚合输入中 Mathieu--Steiner 尾部的来源。\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{99}
+
+\bibitem{Babai1980}
+L. Babai,
+\emph{Finite digraphs with given regular automorphism groups},
+Periodica Mathematica Hungarica \textbf{11} (1980), no.~4, 257--270.
+\href{https://doi.org/10.1007/BF02107568}{doi:10.1007/BF02107568}.
+
+\bibitem{Babai1986}
+L. Babai,
+\emph{On the length of subgroup chains in the symmetric group},
+Communications in Algebra \textbf{14} (1986), no.~9, 1729--1736.
+\href{https://doi.org/10.1080/00927878608823393}
+{doi:10.1080/00927878608823393}.
+
+\bibitem{CaoHsiung2026}
+H. Cao and M. Hsiung,
+\emph{Symmetry Groups of Boolean Self-referential Systems},
+Journal of Philosophical Logic \textbf{55} (2026), no.~3, 637--661.
+\href{https://doi.org/10.1007/s10992-026-09846-6}
+{doi:10.1007/s10992-026-09846-6}.
+
+\bibitem{CloteKranakis1991}
+P. Clote and E. Kranakis,
+\emph{Boolean functions, invariance groups, and parallel complexity},
+SIAM Journal on Computing \textbf{20} (1991), no.~3, 553--590.
+\href{https://doi.org/10.1137/0220036}{doi:10.1137/0220036}.
+
+\bibitem{GadouleauRichardRiis2015}
+M. Gadouleau, A. Richard, and S. Riis,
+\emph{Fixed points of Boolean networks, guessing graphs, and coding theory},
+SIAM Journal on Discrete Mathematics \textbf{29} (2015), no.~4, 2312--2335.
+\href{https://doi.org/10.1137/140988358}{doi:10.1137/140988358}.
+
+\bibitem{Harary1959}
+F. Harary,
+\emph{The number of functional digraphs},
+Mathematische Annalen \textbf{138} (1959), no.~3, 203--210.
+\href{https://doi.org/10.1007/BF01342903}{doi:10.1007/BF01342903}.
+
+\bibitem{HorvathMakayPoschelWaldhauser2015}
+E. K. Horv\'ath, G. Makay, R. P\"oschel, and T. Waldhauser,
+\emph{Invariance groups of finite functions and orbit equivalence of
+permutation groups},
+Open Mathematics \textbf{13} (2015), no.~1.
+\href{https://doi.org/10.1515/math-2015-0010}
+{doi:10.1515/math-2015-0010}.
+
+\bibitem{HorvathPoschelReichard2021}
+E. K. Horv\'ath, R. P\"oschel, and S. Reichard,
+\emph{Invariance groups of functions and related Galois connections},
+Contributions to Algebra and Geometry \textbf{62} (2021), no.~2, 495--512.
+\href{https://doi.org/10.1007/s13366-020-00525-4}
+{doi:10.1007/s13366-020-00525-4}.
+
+\bibitem{KobayashiHiraishi2014}
+K. Kobayashi and K. Hiraishi,
+\emph{Design of Boolean networks based on prescribed singleton attractors},
+in: 2014 European Control Conference, IEEE, 2014.
+\href{https://doi.org/10.1109/ECC.2014.6862342}
+{doi:10.1109/ECC.2014.6862342}.
+
+\bibitem{Cook2011}
+R. T. Cook,
+\emph{The no-no paradox is a paradox},
+Australasian Journal of Philosophy \textbf{89} (2011), no.~3, 467--482.
+\href{https://doi.org/10.1080/00048402.2010.500671}
+{doi:10.1080/00048402.2010.500671}.
+
+\bibitem{DallaVoltaSiemons2012}
+F. Dalla Volta and J. Siemons,
+\emph{Orbit equivalence and permutation groups defined by unordered relations},
+Journal of Algebraic Combinatorics \textbf{35} (2012), no.~4, 547--564.
+\href{https://doi.org/10.1007/s10801-011-0313-5}
+{doi:10.1007/s10801-011-0313-5}.
+
+\bibitem{DevillersMorganHarper2019}
+A. Devillers, L. Morgan, and S. Harper,
+\emph{The distinguishing number of quasiprimitive and semiprimitive groups},
+Archiv der Mathematik \textbf{113} (2019), no.~2, 127--139.
+\href{https://doi.org/10.1007/s00013-019-01324-7}
+{doi:10.1007/s00013-019-01324-7}.
+
+\bibitem{GrechKisielewicz2019}
+M. Grech and A. Kisielewicz,
+\emph{Subgroups of simple primitive permutation groups defined by unordered relations},
+arXiv:1907.06549v3 (2019).
+\href{https://arxiv.org/abs/1907.06549}{arXiv:1907.06549}.
+
+\bibitem{Helfgott2018}
+H. A. Helfgott,
+\emph{Growth in linear algebraic groups and permutation groups:
+towards a unified perspective},
+\href{https://arxiv.org/abs/1804.03049}{arXiv:1804.03049v4} (2018).
+
+\bibitem{Seress1997}
+Á. Seress,
+\emph{Primitive groups with no regular orbits on the set of subsets},
+Bulletin of the London Mathematical Society \textbf{29} (1997), no.~6, 697--704.
+\href{https://doi.org/10.1112/S0024609397003536}
+{doi:10.1112/S0024609397003536}.
+
+\bibitem{Witt1938}
+E. Witt,
+\emph{Die 5-fach transitiven Gruppen von Mathieu},
+Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg
+\textbf{12} (1938), 256--264.
+\href{https://doi.org/10.1007/BF02948947}{doi:10.1007/BF02948947}.
+
+\end{thebibliography}
+
+\end{document}

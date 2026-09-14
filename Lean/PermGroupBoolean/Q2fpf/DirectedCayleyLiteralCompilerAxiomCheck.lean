@@ -1,0 +1,28 @@
+import PermGroupBoolean.Q2fpf.DirectedCayleyLiteralCompiler
+
+open PermGroupBoolean
+
+namespace PermGroupBoolean.Q2fpf
+
+open BooleanQ2
+
+variable {n : ℕ}
+variable {G : Subgroup (Equiv.Perm (Fin n))}
+
+#check directedSingletonNeighborhoodGraphOf
+#check DirectedCayleyLiteralData
+#check DirectedCayleyLiteralData.directedSingletonNeighborhoodGraph
+#check DirectedCayleyLiteralData.graphStab_top_eq_directedSingletonNeighborhoodGraph
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap_apply_singleton
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap_of_not_singleton
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap_fixedPointFree
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap_isGMap
+#check DirectedCayleyLiteralData.directedCayleyLiteralMap_symmetry_exact
+#check DirectedCayleyLiteralData.toFPFRepresentable
+
+#print axioms DirectedCayleyLiteralData.directedCayleyLiteralMap_fixedPointFree
+#print axioms DirectedCayleyLiteralData.directedCayleyLiteralMap_symmetry_exact
+#print axioms DirectedCayleyLiteralData.toFPFRepresentable
+
+end PermGroupBoolean.Q2fpf

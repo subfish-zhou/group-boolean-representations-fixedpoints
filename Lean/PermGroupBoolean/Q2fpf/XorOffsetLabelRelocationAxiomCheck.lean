@@ -1,0 +1,14 @@
+import PermGroupBoolean.Q2fpf.XorOffsetLabelRelocation
+
+open PermGroupBoolean.Q2fpf
+
+#print axioms BoolSeq.xor_rightAct
+#print axioms BoolSeq.xor_mem_fullyFixed_iff
+#print axioms xorOffsetActiveLabel
+#print axioms mem_labelGraph_xorOffsetActiveLabel_iff
+#print axioms labelGraph_xorOffsetActiveLabel_eq_pairXorOffsetImage
+#print axioms graphStabIn_labelGraph_xorOffsetActiveLabel_eq
+#print axioms activeLabelStab_xorOffsetActiveLabel_eq
+#print axioms xorOffsetSourceSetoid
+#print axioms xorOffsetSource_eq_iff_xor_mem_collisionSubgroup
+#print axioms pairwiseDisjoint_xorOffsetActiveLabel_sources_of_pairwiseCollisionFree

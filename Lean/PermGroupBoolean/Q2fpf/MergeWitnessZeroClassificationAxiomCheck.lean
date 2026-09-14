@@ -1,0 +1,37 @@
+import PermGroupBoolean.Q2fpf.MergeWitnessZeroClassification
+
+open PermGroupBoolean.Q2fpf
+
+#check mergeWitnessQ1
+#check mergeWitnessQ2
+#check MergeWitnessZeroClassification
+#check classifyMergeWitnessZeros
+
+#check MergeWitnessBothNonzero
+#check MergeWitnessQ1ZeroQ2Nonzero
+#check MergeWitnessQ1NonzeroQ2Zero
+#check MergeWitnessBothZero
+
+#check MergeWitnessBothNonzero.patch_preserves_representatives
+#check MergeWitnessBothNonzero.not_mem_overgroupEvent_of_transport_ne
+#check MergeWitnessBothNonzero.not_mem_eventTrace_of_transport_ne
+
+#check MergeWitnessQ1ZeroQ2Nonzero.toOrientedAnchoredBoundaryPinData
+#check MergeWitnessQ1NonzeroQ2Zero.toQ2RootedMixedPinData
+#check Q2RootedMixedPinData
+#check Q2RootedMixedPinData.rootChoice_eq_pinned_of_mergeConstraint
+#check Q2RootedMixedPinData.toBoundaryPinCertificate
+
+#check ZeroZeroMergeConstraint
+#check MergeWitnessBothZero.zeroZeroMergeConstraint_of_mem_mergeConstraintSet
+#check MergeWitnessBothZero.zeroZeroMergeConstraint_of_mem_eventTrace
+
+#print axioms classifyMergeWitnessZeros
+#print axioms MergeWitnessBothNonzero.patch_preserves_representatives
+#print axioms MergeWitnessBothNonzero.not_mem_overgroupEvent_of_transport_ne
+#print axioms MergeWitnessBothNonzero.not_mem_eventTrace_of_transport_ne
+#print axioms MergeWitnessQ1ZeroQ2Nonzero.toOrientedAnchoredBoundaryPinData
+#print axioms Q2RootedMixedPinData.rootChoice_eq_pinned_of_mergeConstraint
+#print axioms Q2RootedMixedPinData.toBoundaryPinCertificate
+#print axioms MergeWitnessBothZero.zeroZeroMergeConstraint_of_mem_mergeConstraintSet
+#print axioms MergeWitnessBothZero.zeroZeroMergeConstraint_of_mem_eventTrace

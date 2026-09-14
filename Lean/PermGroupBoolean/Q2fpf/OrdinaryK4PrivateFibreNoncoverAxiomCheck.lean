@@ -1,0 +1,49 @@
+import PermGroupBoolean.Q2fpf.OrdinaryK4PrivateFibreNoncover
+
+open PermGroupBoolean.Q2fpf
+
+#check K4Edge
+#check K4Edge.endpoints
+#check edgeOwnerIndex
+#check mixedOwnerIndex
+
+#check cardSet
+#check cardSet_mono
+#check cardSet_union_le
+#check cardSet_split
+#check cardSet_exists_le_sum
+
+#check OrdinaryK4Factor
+#check OrdinaryK4Selection
+#check OrdinaryK4Code
+#check OrdinaryK4Outside
+#check outsideCard
+#check k4Code
+#check selectionEquivCodeOutside
+#check SingletonPin
+#check equalityShadow
+#check codeEqualityShadow
+#check edgePrivateFibre
+#check codeEdgePrivateFibre
+#check privateRegion
+#check pinCylinder
+#check codeEdgePrivateFibre_card
+#check edgePrivateFibre_card
+#check pin_third_on_edgePrivateFibre
+#check pairwise_disjoint_edgePrivateFibre
+#check privateRegion_card
+#check selection_univ_card
+#check privateRegion_four_ninth
+
+#check OrdinaryBalancedK4SevenEventData
+#check zz_union_third_on_privateRegion
+#check mixed_third_on_privateRegion
+#check noncover_exists_of_ordinaryBalancedK4SevenEventData
+#check missing_card_lower_bound_of_ordinaryBalancedK4SevenEventData
+
+#check OrdinaryBalancedK4Inventory
+#check fpfRepresentable_of_ordinaryBalancedK4Inventory_of_avoids_namedOwners
+
+#print axioms noncover_exists_of_ordinaryBalancedK4SevenEventData
+#print axioms missing_card_lower_bound_of_ordinaryBalancedK4SevenEventData
+#print axioms fpfRepresentable_of_ordinaryBalancedK4Inventory_of_avoids_namedOwners
