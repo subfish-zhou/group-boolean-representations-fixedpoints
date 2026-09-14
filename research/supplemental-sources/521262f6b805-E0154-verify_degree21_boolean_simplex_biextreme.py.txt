@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+from itertools import permutations, product
+
+X = frozenset(range(3))
+missing = frozenset({0,1})
+blocks = [frozenset(s) for r in range(4) for s in __import__('itertools').combinations(range(3),r)
+          if frozenset(s) != missing]
+marked = blocks.index(frozenset({2}))
+marker = 0
+S3 = list(permutations(range(3)))
+idp = (0,1,2)
+cyc = (1,2,0)
+cyc2 = (2,0,1)
+A3 = {idp,cyc,cyc2}
+trans = (1,0,2)
+C2 = {idp,trans}
+
+def image_set(A,g):
+    return frozenset(g[x] for x in A)
+
+def compose(g,h):
+    return tuple(g[h[i]] for i in range(3))
+
+def inv(g):
+    z=[0]*3
+    for i,j in enumerate(g): z[j]=i
+    return tuple(z)
+
+def local_count(i,j,pointed=False):
+    c=0
+    for g in S3:
+        if image_set(blocks[i],g)==blocks[j] and (not pointed or g[marker]==marker): c+=1
+    return c
+
+# Exact full S3 wr S7 stabilizer count and top image.
+top=[]; total=0
+for pi in permutations(range(7)):
+    if pi[marked] != marked: continue
+    ways=1
+    for i in range(7):
+        ways *= local_count(i,pi[i],i==marked)
+    if ways:
+        top.append(pi); total += ways
+
+# Common-frame/diagonal automorphisms: one local permutation transports the whole family.
+diag=[]
+for g in S3:
+    if image_set(missing,g) != missing: continue
+    if image_set(blocks[marked],g) != blocks[marked]: continue
+    if g[marker] != marker: continue
+    diag.append(g)
+
+# Stabilizer of a local N-orbit in P/N, represented as cosets (frozensets).
+def act_state(state,g):
+    A,p = state
+    return (image_set(A,g), None if p is None else g[p])
+def orbit(state,N):
+    return {act_state(state,n) for n in N}
+def left_cosets(P,N):
+    unseen=set(P); out=[]
+    while unseen:
+        g=next(iter(unseen)); C=frozenset(compose(g,n) for n in N)
+        out.append(C); unseen-=set(C)
+    return out
+def image_stabilizer(P,N,state):
+    O=orbit(state,N); ans=set()
+    for C in left_cosets(P,N):
+        if any(act_state(state,g) in O for g in C): ans.add(C)
+    return ans
+
+def section_row(name,P,N):
+    states=[(A, marker if i==marked else None) for i,A in enumerate(blocks)]
+    imgs=[image_stabilizer(P,N,s) for s in states]
+    inter=set.intersection(*imgs)
+    return name, [len(a) for a in imgs], len(inter)
+
+sections=[
+    ('1', {idp}, {idp}),
+    ('C2 faithful', C2, {idp}),
+    ('C3 faithful', A3, {idp}),
+    ('S3 faithful', set(S3), {idp}),
+    ('C2 sign=S3/A3', set(S3), A3),
+]
+rows=[section_row(*s) for s in sections]
+
+# In F3^7/<1>, a class stabilizes the product of local C3-orbits iff all six
+# proper-block coordinates agree; normalize that common value to zero.
+proper=[i for i,A in enumerate(blocks) if 0 < len(A) < 3]
+extreme=[i for i,A in enumerate(blocks) if len(A) in (0,3)]
+base_classes=[]
+for vals in product(range(3), repeat=7):
+    if vals[proper[0]] != 0: continue
+    if all(vals[i]==0 for i in proper): base_classes.append(vals)
+
+print('BOOLEAN_SIMPLEX_AUDIT_OK')
+print('blocks=', [sorted(A) for A in blocks], 'missing=', sorted(missing))
+print('source_rank=', sum(map(len,blocks)), 'marked_block=', marked, 'marker=', marker,
+      'strict=', marker not in blocks[marked])
+print('diagonal_common_frame_order=', len(diag), 'elements=', diag)
+print('full_wreath_stabilizer_order=', total, 'top_image_order=', len(top))
+print('top_image_expected_S2xS2=', len(top)==4)
+print('section_rows:')
+for r in rows: print(' ',r)
+print('proper_blocks=',proper,'extreme_blocks=',extreme,
+      'base_stabilizer_classes_mod_constants=',len(base_classes))
+assert sum(map(len,blocks))==10 and marker not in blocks[marked]
+assert len(diag)==1
+assert len(top)==4 and total==2304
+assert all(r[2]==1 for r in rows)
+assert len(base_classes)==9

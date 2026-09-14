@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+from itertools import permutations, combinations, product
+from math import factorial
+
+
+def compose(p,q): return tuple(p[q[i]] for i in range(len(p)))
+def inv(p):
+    r=[0]*len(p)
+    for i,x in enumerate(p): r[x]=i
+    return tuple(r)
+def parity(p):
+    return sum(p[i]>p[j] for i in range(len(p)) for j in range(i+1,len(p)))%2
+
+def apply_atom(atom, perms):
+    mask,z=atom
+    n=len(perms[0]); out=0; nz=z
+    for c,p in enumerate(perms):
+        off=c*n
+        for i in range(n):
+            if mask>>(off+i)&1: out |= 1<<(off+p[i])
+        if off <= z < off+n: nz=off+p[z-off]
+    return out,nz
+
+def orbit(atom, group_elems): return frozenset(apply_atom(atom,g) for g in group_elems)
+def image(packet,g): return frozenset(apply_atom(a,g) for a in packet)
+def stab(packet, ambient): return [g for g in ambient if image(packet,g)==packet]
+def occ(atom,n,copies):
+    mask,z=atom
+    return tuple(sum((mask>>(c*n+i))&1 for i in range(n)) for c in range(copies)), z//n
+
+def a5_two_copy_search():
+    S=list(permutations(range(5)))
+    A=[p for p in S if parity(p)==0]
+    tau=next(p for p in S if parity(p)==1)
+    D=[(p,p) for p in A]
+    B=list(product(A,A))
+    frames={'outer':(tau,tau),'swap':None,'outer_swap':None}
+    # copy swaps are handled separately because apply_atom assumes fixed copy slots.
+    allmask=(1<<10)-1
+    seen=set(); exact=0
+    frame_stats={k:{'moved':0,'enlarged':0} for k in frames}
+    first=None
+    for mask in range(1,allmask):
+      for z in range(10):
+        if mask>>z&1: continue
+        a=(mask,z)
+        if a in seen: continue
+        P=orbit(a,D); seen.update(P)
+        st=stab(P,B)
+        if len(st)!=60: continue
+        exact+=1
+        Pf=image(P,frames['outer'])
+        if Pf==P: continue
+        frame_stats['outer']['moved']+=1
+        U=P|Pf; su=stab(U,B)
+        if len(su)>60:
+            frame_stats['outer']['enlarged']+=1
+            if first is None:
+                first={
+                  'seed':a,'occ':occ(a,5,2),'P_size':len(P),'Pf_size':len(Pf),
+                  'intersection':len(P&Pf),'stabP':len(st),'stabU':len(su),
+                  'extra':next(g for g in su if g not in D),'exact_seen':exact
+                }
+    return {'first':first,'exact_seen':exact,'orbit_points_seen':len(seen),
+            'outer_stats':frame_stats['outer']}
+
+def a5_two_copy_union_enlargement():
+    import random
+    rng=random.Random(20260806)
+    S5=list(permutations(range(5))); A=[p for p in S5 if parity(p)==0]
+    tau=next(p for p in S5 if parity(p)==1)
+    D=[(p,p) for p in A]; B=list(product(A,A)); f=(tau,tau)
+    all_atoms=[]
+    for mask in range(1,(1<<10)-1):
+      for z in range(10):
+        if not (mask>>z)&1: all_atoms.append((mask,z))
+    unseen=set(all_atoms)
+    while unseen:
+      seed=min(unseen); O=orbit(seed,B); unseen.difference_update(O)
+      rem=set(O); dorbs=[]
+      while rem:
+        x=min(rem); Q=orbit(x,D); dorbs.append(Q); rem.difference_update(Q)
+      idx={x:i for i,Q in enumerate(dorbs) for x in Q}
+      mate=[]; fixed=[]
+      for i,Q in enumerate(dorbs):
+        j=idx[apply_atom(next(iter(Q)),f)]
+        mate.append(j)
+        if j==i: fixed.append(i)
+      pairs=[]; used=set(fixed)
+      for i,j in enumerate(mate):
+        if i in used: continue
+        used.update((i,j)); pairs.append((i,j))
+      trials=[]
+      if len(pairs)<=14:
+        for bits in range(1<<len(pairs)):
+          trials.append([pair[(bits>>k)&1] for k,pair in enumerate(pairs)])
+      else:
+        trials.append([min(pair) for pair in pairs])
+        for _ in range(1000): trials.append([rng.choice(pair) for pair in pairs])
+      for chosen in trials:
+        P=frozenset(x for i in (fixed+chosen) for x in dorbs[i])
+        st=stab(P,B)
+        if len(st)==60:
+          U=P|image(P,f); su=stab(U,B)
+          return {'seed':seed,'occ':occ(seed,5,2),'B_orbit_size':len(O),
+            'D_orbits':len(dorbs),'paired_orbits':len(pairs),'P_size':len(P),
+            'stabP':len(st),'stab_union':len(su),'union_equals_B_orbit':U==O,
+            'extra':next(g for g in su if g not in D)}
+    return {'none':True}
+
+def apply_atom_copy_action(atom, internal, sigma):
+    mask,z=atom; n=len(internal[0]); copies=len(internal); out=0; nz=z
+    for c,p in enumerate(internal):
+      target=sigma[c]
+      for i in range(n):
+        if mask>>(c*n+i)&1: out |= 1<<(target*n+p[i])
+      if c*n <= z < (c+1)*n: nz=target*n+p[z-c*n]
+    return out,nz
+
+def a5_three_copy_c3():
+    S5=list(permutations(range(5))); A=[p for p in S5 if parity(p)==0]
+    S3=list(permutations(range(3)))
+    cyc=(1,2,0); C3={(0,1,2),cyc,compose(cyc,cyc)}
+    # Exact copy-top selector Q={({i},i+1): i mod 3} on W(3).
+    Q=frozenset((1<<i,(i+1)%3) for i in range(3))
+    top_stab=[]
+    for s in S3:
+      im=frozenset((1<<s[i],s[(i+1)%3]) for i in range(3))
+      if im==Q: top_stab.append(s)
+    # Literal lifted relation with singleton matching payload on each oriented edge.
+    R=frozenset((1<<(5*i+a),5*((i+1)%3)+a) for i in range(3) for a in range(5))
+    count=0; quotient=set()
+    for s in S3:
+      for bs in product(A,repeat=3):
+        im=frozenset(apply_atom_copy_action(x,bs,s) for x in R)
+        if im==R:
+          count+=1; quotient.add(s)
+    return {'top_Q_size':len(Q),'top_stab_order':len(top_stab),'top_is_C3':set(top_stab)==C3,
+      'lift_R_size':len(R),'ambient_E_order':60**3*6,'lift_stab_order':count,
+      'expected_D_semidirect_C3':60*3,'lift_quotient_order':len(quotient)}
+
+if __name__=='__main__':
+    print('A5_TWO_COPY_SINGLE_ORBITS',a5_two_copy_search())
+    print('A5_TWO_COPY_UNION_ENLARGEMENT',a5_two_copy_union_enlargement())
+    print('A5_THREE_COPY_C3',a5_three_copy_c3())

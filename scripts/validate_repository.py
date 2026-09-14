@@ -39,6 +39,10 @@ def source_paths(root):
 def inspect_files(root, paths):
     root = root.resolve()
     listed = {str(Path(x)) for x in paths}
+    review_path = 'provenance/REVIEWED_BINARY_PAYLOADS.json'
+    reviewed = {}
+    if review_path in listed and (root / review_path).is_file():
+        reviewed = json.loads((root / review_path).read_text()).get('files', {})
     findings = []
     for relative in paths:
         path = root / relative
@@ -59,6 +63,13 @@ def inspect_files(root, paths):
         if path.stat().st_size > 20_000_000:
             issue('large-file-review-required', bytes=path.stat().st_size)
         data = path.read_bytes()
+        if relative in reviewed:
+            # This is a pin to prior plaintext review, not approval by suffix.
+            if path.suffix not in {'.xz', '.gz'}:
+                issue('reviewed-binary-suffix-not-allowed')
+            elif hashlib.sha256(data).hexdigest() != reviewed[relative]['sha256']:
+                issue('reviewed-binary-hash-mismatch')
+            continue
         if b'\x00' in data:
             if path.suffix not in {'.png', '.jpg', '.jpeg', '.webp', '.woff2'}:
                 issue('binary-file-review-required')
@@ -75,6 +86,8 @@ def inspect_files(root, paths):
             issue('machine-bound-executable-path')
         if path.suffix == '.md':
             prose = re.sub(r'```.*?```', '', text, flags=re.S)
+            # TeX group indices followed by factors are not Markdown links.
+            prose = re.sub(r'\\\[.*?\\\]|\\\(.*?\\\)', '', prose, flags=re.S)
             for link in re.findall(r'\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)', prose):
                 if re.match(r'^(?:https?://|mailto:|#)', link):
                     continue

@@ -49,6 +49,42 @@ class RepositoryChecks(unittest.TestCase):
         self.put('README.md', '![diagram](missing.png)\n')
         self.assertTrue(any(x['rule'] == 'missing-link' for x in inspect_files(self.root, ['README.md'])))
 
+    def test_tex_math_is_not_a_markdown_link(self):
+        self.put('README.md', '\\[\n|Q|-[Q:L]=[Q:L](|L|-1).\n\\]\n')
+        self.assertEqual(inspect_files(self.root, ['README.md']), [])
+
+    def test_real_link_after_math_is_still_checked(self):
+        self.put('README.md', '\\[\n[Q:L](|L|-1)\n\\]\n[proof](missing.md)\n')
+        findings = inspect_files(self.root, ['README.md'])
+        self.assertEqual([x.get('target') for x in findings if x['rule'] == 'missing-link'], ['missing.md'])
+
+    def binary_fixture(self, reviewed):
+        import hashlib
+        import json
+        import lzma
+        data = lzma.compress(b'owned binary test fixture')
+        path = self.root / 'payload.xz'
+        path.write_bytes(data)
+        paths = ['payload.xz']
+        if reviewed:
+            review = 'provenance/REVIEWED_BINARY_PAYLOADS.json'
+            self.put(review, json.dumps({'files': {'payload.xz': {'sha256': hashlib.sha256(data).hexdigest()}}}))
+            paths.append(review)
+        return path, paths
+
+    def test_unreviewed_binary_is_rejected(self):
+        _, paths = self.binary_fixture(False)
+        self.assertTrue(any(x['rule'] == 'binary-file-review-required' for x in inspect_files(self.root, paths)))
+
+    def test_exact_reviewed_binary_is_accepted(self):
+        _, paths = self.binary_fixture(True)
+        self.assertEqual(inspect_files(self.root, paths), [])
+
+    def test_changed_reviewed_binary_is_rejected(self):
+        path, paths = self.binary_fixture(True)
+        path.write_bytes(path.read_bytes() + b'changed')
+        self.assertTrue(any(x['rule'] == 'reviewed-binary-hash-mismatch' for x in inspect_files(self.root, paths)))
+
     def test_changed_baseline_is_rejected(self):
         self.put('Lean/Foo.lean', '-- changed\n')
         self.put('verification/baseline/source-pins.json', '{"Lean/Foo.lean":"not-a-valid-hash"}')

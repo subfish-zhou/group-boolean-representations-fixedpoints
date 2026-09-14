@@ -49,13 +49,11 @@
 
 ## 迁移验收矩阵
 
-| 项目 | 状态 |
-|---|---|
-| 旧机器整合目标、直接公开审计、交付验证脚本 | baseline PASS |
-| 本次文档接班整理 | 不运行构建、不新增数学 |
-| 新服务器清洁 clone 与锁定依赖准备 | pending |
-| 新服务器运行 `python3 Lean/scripts/verify_closeout.py` | pending |
-| 完整冷重建的时间/内存/磁盘事实 | pending 实测，不猜测 |
-| GitHub 上传及远端读回核验 | pending；不由本地文件存在推断 |
+- 旧统一工程与公开审计：baseline PASS。
+- 源码发布、独立clone与源码tar恢复：已核对精确提交及文件哈希。
+- GitHub独立报告构建与解压版报告构建：PASS。
+- Lean独立冷构建：以[运行34846808565](https://github.com/subfish-zhou/q2-research/actions/runs/34846808565)最终真实状态、源码和公理回执为准，本页不预先声明PASS。
+- 后续分拣与补充原件：[HISTORY_SUPPLEMENT.md](HISTORY_SUPPLEMENT.md)；其中历史脚本、蓝图和旧Lean不是新增验收成果。
+- 旧数据删除：未授权、未执行；源码发布不等于整根可删。
 
-仓库相对命令可从根运行。发布与构建负责人取得新回执后才更新迁移状态，不能把本页 baseline 直接改名为复现 PASS。
+命令重跑失败时，即使目录还留着旧PASS或PDF，也不能当本次成功。完整冷重建的资源事实须从该次实测获得，不从旧缓存构建外推。

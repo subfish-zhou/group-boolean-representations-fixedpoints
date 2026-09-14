@@ -21,6 +21,7 @@
 - [研究史](research/HISTORY.md)、[开放问题](research/OPEN_PROBLEMS.md)、[失败路线](research/FAILED_APPROACHES.md)。
 - [完整研究来源](research/SOURCES.md)：精选全文，不用摘要代替核心论证。
 - [原基线验收](verification/baseline/README.md)：是原始验收证据，不冒充新机器的运行结果。
+- [补充分拣与历史恢复](research/HISTORY_SUPPLEMENT.md)：补齐遗漏全文、精选有限数据和历史修订；压缩历史不进入默认数学入口。
 
 ## 重建
 
