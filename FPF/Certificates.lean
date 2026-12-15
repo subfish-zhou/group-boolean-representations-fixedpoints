@@ -1,7 +1,7 @@
 import Std
 
 /-!
-# Finite calculations for the primitive cases of the three-color theorem
+# Finite calculations for the primitive cases of the binary theorem
 
 Run with Lean 4.34.1, for example via lake build FPF.Certificates.
 These are executable consistency checks of the tables in the appendix.

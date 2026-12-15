@@ -143,6 +143,16 @@ For $G=S_\Omega$, each layer of $E(\Omega)$ with fixed $|D|$ is one orbit, givin
 Finally, a nontrivial group has a nonsingleton orbit on Boolean states. The prescribed-orbit construction in the companion paper \emph{Symmetry-breaking fixed points of Boolean maps} realizes a shortest such orbit as the entire fixed-point set. By the orbit-counting lemma a single group element moves all its members. This gives the strong NONO criterion. The companion paper also derives extension at any one rank directly from the binary theorem.
 \end{proof}
 
+\noindent\fpfbold{A direct construction at one point.}
+Suppose that for some $a\in\Omega$ the point stabilizer $G_a$ on $\Omega\setminus\{a\}$ is the full group of a set family $\mathcal R$. Add $\varnothing$ to $\mathcal R$ without changing its group. Define a binary coloring whose positions of color $1$ are exactly
+\[
+              \{(ga,gD):g\in G,\ D\in\mathcal R\}.
+\]
+Clearly $G$ preserves the coloring. The empty set identifies $Ga$, so left multiplication by a suitable element of $G$ makes any color-preserving permutation fix $a$. The slice with marked point $a$ recovers exactly $\mathcal R$, forcing this adjusted permutation into $G_a$. This proves exactness.
+
+For example, if $G_a$ is the product of the full symmetric groups on label classes, take the chain of initial unions of the classes. Cardinalities distinguish its members. When $G_a=1$ one need only add a point at a time. This covers all regular groups, including transitive abelian groups since any element fixing $a$ then fixes every $ga$.
+
+\medskip
 \noindent\fpfbold{Plan for the binary theorem.}
 Induct on the degree. Fixing the input outside a block gives a smaller coloring of pointed subsets. Replace it by a binary coloring with the same full group, using its isomorphism type to record information about the external input. This requires many isomorphism types, explaining the count in the theorem. The key is to bound the number of types needed in terms of block size alone. Section~\ref{sec:slice} completes the induction subject to one parameter-coloring proposition. Sections~\ref{sec:abelian}--\ref{sec:color} prove that proposition independently.
 
@@ -602,6 +612,8 @@ Each word gives $(x,D)$ with $x\notin D$, hence two actual table positions $(D,x
 In Lean 4.34.1, \texttt{FPF/Certificates.lean} enumerates the eleven rows in Table~\ref{tab:cert} and compares the actual orbit sets in the three exclusions. These are executable finite calculations. Their output is not used as a proof term.
 
 \texttt{FPF.Closure} proves the equivalence of closure on positions and the intersection criterion. In \texttt{FPF.Binary}, \texttt{binary\_iff\_extensive} identifies binary colorings with extensive tables. Theorems \texttt{Binary.many\_colors} and \texttt{Binary.sharp\_count} derive $3^n$ ternary types and $3^{n-1}$ FPF types from a single exact binary coloring. \texttt{FPF.Ternary} proves the encoding, the repair of complementary rows and preservation of exact symmetry through the FPF transformation on the original Boolean coordinates. Its \texttt{ternary\_to\_fpf} takes the existence of an actual three-coloring as input. In \texttt{FPF.Counting}, \texttt{lift\_table\_iso} lifts isomorphisms at a fixed endpoint tag and \texttt{sharp\_count} converts $3^n$ isomorphism types of exact colorings into $3^{n-1}$ types of exact FPF tables.
+
+The point stabilizer construction, including the free-point and transitive abelian cases, is proved in \texttt{FPF.Point}. In \texttt{FPF.Sharp}, \texttt{symmetric\_sharp} proves that the full symmetric group has exactly $3^{n-1}$ FPF types. Neither module uses the general binary theorem.
 
 In \texttt{FPF.Checks}, \texttt{Slices.replace} verifies the transport in Lemma~\ref{lem:slice}. The abelian-quotient case of Lemma~\ref{lem:binary} is checked in \texttt{Binary.one\_bit}. The two-block comparison and count in Lemma~\ref{lem:pair} appear in \texttt{Compare.comparison\_bound}. Their hypotheses on actions, transport and detection of a simple quotient remain explicit. In \texttt{NONO.Equivalence}, the combined result \texttt{criteria\_of\_coloring} assumes that closure implies the existence of a three-coloring for the given group. Its companion \texttt{criteria\_of\_binary} includes extensive tables, both NONO conditions, rank extension and counting, assuming that closure implies binary colorability. The full induction for the binary theorem, the group-theoretic recursion for parameter colorings and the cited classifications have not been fully formalized.
 \begin{thebibliography}{9}\small

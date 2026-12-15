@@ -1,4 +1,5 @@
 import NONO.FreeRank
+import FPF.Point
 
 /-!
 # Exact criteria on the original coordinates
@@ -71,13 +72,26 @@ theorem criteria_of_binary (pack : Closed G → Binary G) :
     fun k => ⟨FreeRank.closed, fun hc => (pack hc).freeRank k⟩,
     fun hc => (pack hc).sharp_count⟩
 
+/-- A single exact binary coloring supplies all the constructions. -/
+theorem Binary.consequences (b : Binary G) :
+    FixedPointFreeRepresentable G ∧
+    ManyTables G (3^(n-1)) ∧ (∀ k, FreeRank G k) ∧
+    (G ≠ ⊥ → SymmetryBreakingFixedPointRepresentable G) :=
+  ⟨b.fpf, b.sharp_count, b.freeRank, fun hg => fpf_to_nono hg b.fpf⟩
+
+/-- This includes regular groups and does not require transitivity. -/
+theorem free_point_consequences (a : Fin n) (ha : ∀ g ∈ G, g a = a → g = 1) :
+    FixedPointFreeRepresentable G ∧
+    ManyTables G (3^(n-1)) ∧ (∀ k, FreeRank G k) ∧
+    (G ≠ ⊥ → SymmetryBreakingFixedPointRepresentable G) :=
+  (binary_of_free_point a ha).consequences
+
 /-- Fully proved for any given stabilizer of an ordinary set family. -/
 theorem family_consequences (R : Set (Set (Fin n)))
     (hR : ∀ σ : Equiv.Perm (Fin n), (∀ S : Set (Fin n), σ • S ∈ R ↔ S ∈ R) ↔ σ ∈ G) :
     FixedPointFreeRepresentable G ∧
     ManyTables G (3^(n-1)) ∧ (∀ k, FreeRank G k) ∧
-    (G ≠ ⊥ → SymmetryBreakingFixedPointRepresentable G) := by
-  have b := binary_of_family R hR
-  exact ⟨b.fpf, b.sharp_count, b.freeRank, fun hg => fpf_to_nono hg b.fpf⟩
+    (G ≠ ⊥ → SymmetryBreakingFixedPointRepresentable G) :=
+  (binary_of_family R hR).consequences
 
 end FPF

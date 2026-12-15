@@ -8,7 +8,9 @@ NONO.Main proves the pointwise criterion. NONO.Minimum proves the
 common derangement and the minimum from an exact FPF table. FPF.Closure
 formalizes the intersection criterion. FPF.Binary identifies extensive
 tables with binary colorings and derives the sharp uniform FPF count
-via FPF.Ternary and FPF.Counting. NONO.FreeRank and NONO.Antichain
+via FPF.Ternary and FPF.Counting. FPF.Sharp gives the matching upper
+bound for the symmetric group. FPF.Point gives the direct construction
+from a point stabilizer. NONO.FreeRank and NONO.Antichain
 derive the extensions from a binary coloring. NONO.Equivalence lists
 the implications proved with an explicit coloring input. FPF.Checks
 proves local lemmas and FPF.Certificates runs the finite calculations.

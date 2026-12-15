@@ -141,6 +141,16 @@ $(\varnothing,\Omega)$、$(\Omega,\varnothing)$ 和 $(\Omega,\Omega)$ 三种可�
 最后，非平凡群必在布尔状态上有大小大于一的轨道。用配套解答《布尔映射的对称破缺不动点》中的指定轨道构造将这样一条轨道变成全部不动点，例如取最短的非平凡轨道。轨道计数引理给出一个群元移动整条轨道，故满足强 NONO。该文还由本二色定理直接得到任一层的延拓公式。
 \end{proof}
 
+\noindent\fpfbold{从一个点直接构造。}
+有时只看一个坐标就够了。设 $a\in\Omega$，且点稳定子 $G_a$ 在 $\Omega\setminus\{a\}$ 上是某个子集族 $\mathcal R$ 的完整群。加入 $\varnothing$ 不改变这个群。取二色着色，其颜色 $1$ 的位置恰为
+\[
+              \{(ga,gD):g\in G,\ D\in\mathcal R\}.
+\]
+显然 $G$ 保色。由空集读出 $Ga$，故每个保色置换都可左乘一个 $G$ 中的元素而固定 $a$。把标记点固定为 $a$ 就恰好恢复了 $\mathcal R$，从而修正后的置换属于 $G_a$。这就证明了精确性。
+
+例如 $G_a$ 若是各标签类上对称群的直积，取 $\mathcal R$ 为依次并入各类得到的初段链即可，链中各集由大小区分。特别地，若 $G_a=1$，只需逐点加入。这包括所有正则群。传递交换群也属于此例，因为固定 $a$ 的元素必固定每个 $ga$。
+
+\medskip
 \noindent\fpfbold{二色定理的证明思路。}
 按点数归纳。固定一块外面的输入，在块内得到一张小的带标记子集着色。将它换成完整群相同的二色着色，再用所得着色的同构类型记录外部输入的信息。这样做需要足够多的同构类型，这也解释了定理中的计数。关键是证明需要的类型数只依赖单块大小，与块数无关。第~\ref{sec:slice} 节先给出整个归纳，留下一个参数着色命题。第~\ref{sec:abelian} 至~\ref{sec:color} 节独立证明它。
 
@@ -622,6 +632,8 @@ $C_3,C_5$ 用模素数的平移。$\FF_8$ 用 $u^3+u+1=0$，$\FF_9$ 用 $u^2+1=0
 文件 \texttt{FPF/Certificates.lean} 用 Lean 4.34.1 枚举表~\ref{tab:cert} 的十一项，并逐轨道比较上面三组作用的轨道集合。这里运行的是有限计算，未把计算输出作为内核证明。
 
 \texttt{FPF.Closure} 证明表位闭性与交群判据等价。\texttt{FPF.Binary} 的 \texttt{binary\_iff\_extensive} 证明二色着色与扩张表的等价性，\texttt{Binary.many\_colors} 和 \texttt{Binary.sharp\_count} 从单个精确二色着色分别推出 $3^n$ 个三色类型和 $3^{n-1}$ 个 FPF 类型。\texttt{FPF.Ternary} 在原布尔坐标上证明三色编码、互补行修复和无不动点变换保持完整群，其 \texttt{ternary\_to\_fpf} 的输入是实际三色着色的存在性。\texttt{FPF.Counting} 的 \texttt{lift\_table\_iso} 核验端点分类后同构可以提升，\texttt{sharp\_count} 从 $3^n$ 种精确着色推出 $3^{n-1}$ 张不同构的精确 FPF 表。
+
+\texttt{FPF.Point} 给出单点稳定子的直接构造，并证明有自由点的群和传递交换群都满足二色结论。\texttt{FPF.Sharp} 的 \texttt{symmetric\_sharp} 证明全对称群恰有 $3^{n-1}$ 个 FPF 类型。这两个模块均不依赖一般二色定理。
 
 \texttt{FPF.Checks} 的 \texttt{Slices.replace}、\texttt{Binary.one\_bit} 和 \texttt{Compare.comparison\_bound} 分别核验引理~\ref{lem:slice} 的运输、引理~\ref{lem:binary} 在交换商情形的轨道选择和引理~\ref{lem:pair} 的两块比较与计数。局部声明保留作用、运输及单商可见性等显式假设。\texttt{NONO.Equivalence} 中的 \texttt{criteria\_of\_coloring} 把两篇解答接合，显式要求对给定群从闭性推出三色着色。该模块中的 \texttt{criteria\_of\_binary} 还给出扩张表、两种 NONO、任意层延拓及计数，要求从闭性推出二色着色。二色定理的一般归纳、参数着色的群论递归及所引用的分类尚未全部形式化。
 \renewcommand{\refname}{参考文献}
