@@ -4,14 +4,16 @@ Q2 · Lean 4.34.1 and Mathlib v4.34.1, pinned below.
     lake +leanprover/lean4:v4.34.1 build
     lake +leanprover/lean4:v4.34.1 env leanchecker -v NONO FPF
 
-NONO.Main and NONO.Minimum contain the direct criterion and the sharp
-prescribed-orbit construction. FPF.Closure and FPF.Ternary give the two
-ends of the FPF argument. FPF.Counting proves the passage from colorings
-to distinct tables. NONO.FreeRank proves the arbitrary-rank extension
-from a rank witness. FPF.Checks proves local lemmas, and
-FPF.Certificates runs the finite calculations. The full three-color
-and free-rank existence arguments are in the papers. All TeX files build with two
-passes of XeLaTeX in their own directory.
+NONO.Main proves the pointwise criterion. NONO.Minimum proves the
+common derangement and the minimum from an exact FPF table. FPF.Closure
+formalizes the intersection criterion. FPF.Binary identifies extensive
+tables with binary colorings and derives the sharp uniform FPF count
+via FPF.Ternary and FPF.Counting. NONO.FreeRank and NONO.Antichain
+derive the extensions from a binary coloring. NONO.Equivalence lists
+the implications proved with an explicit coloring input. FPF.Checks
+proves local lemmas and FPF.Certificates runs the finite calculations.
+The general binary coloring induction is in the papers. All TeX files
+build with two passes of XeLaTeX in their own directory.
 -/
 import Lake
 open Lake DSL

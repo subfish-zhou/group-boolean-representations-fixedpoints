@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace FPFChecks
 universe u v w
 
-/-! ## Lemma 8: compression over an abelian quotient
+/-! ## Compression over an abelian quotient (Lemma 8)
 
   τ names the orbits, and G and B are membership tests on transformations of X.
   We use only the action properties needed in the proof. The input swap holds
@@ -116,7 +116,7 @@ end Binary
 end FPFChecks
 
 namespace FPFChecks
-/-! ## Lemma 11: comparison inside two blocks
+/-! ## Comparison inside two blocks (Lemma 11)
 
   X consists of candidate subsets of the model block. Y carries the simple
   factor elements, including their positions. T is the simple group viewed
@@ -430,7 +430,7 @@ namespace FPFChecks.Slices
 ## The transport and reverse inclusion in Lemma 6
 
 F contains arbitrary colorings of the positions on a model block. H contains
-three-colorings. L relates the two actions of the same coordinate relabeling.
+binary colorings. L relates the two actions of the same coordinate relabeling.
 Y is the parameter space, name gives its orbit names, and tag is the coloring.
 The input "oldNames" uses the fact that on an old slice even the orbit of a
 single pointed subset (x,∅) determines the orbit name of its parameter. The input

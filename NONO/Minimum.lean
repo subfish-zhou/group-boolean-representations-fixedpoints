@@ -3,8 +3,8 @@ import NONO.Main
 /-!
 # The least number of fixed points of a NONO representative
 
-The only extra hypothesis for attaining the bound is an actual exact FPF
-representative. The elementary direction of the bound needs no such input.
+From an exact FPF representative we attain the minimum with one common
+symmetry moving all fixed points. The lower bound needs no FPF input.
 -/
 
 open scoped Pointwise
@@ -58,14 +58,86 @@ theorem Shortest.lower {a : Set V} (h : Shortest G a)
 end SetModel
 
 open SetModel
+/-- The Burnside count identifies the cardinality of all pairs (g,x)
+with g • x = x in a transitive action with the order of the group.
+If each g fixed a point, projection to g would be bijective, contradicting
+the fiber over the identity. -/
+theorem derangement (H X : Type*) [Group H] [Finite H] [MulAction H X]
+    [IsPretransitive H X] [Nontrivial X] :
+    ∃ g : H, ∀ x : X, g • x ≠ x := by
+  classical
+  let P := Σ g : H, fixedBy X g
+  let p : P → H := Sigma.fst
+  obtain ⟨uq⟩ := (pretransitive_iff_unique_quotient_of_nonempty H X).mp inferInstance
+  let e : P ≃ H := (sigmaFixedByEquivOrbitsProdGroup H X).trans (Equiv.uniqueProd _ _)
+  let _ : Finite P := Finite.of_equiv H e.symm
+  by_contra! hn
+  have hs : Function.Surjective p := by
+    intro g
+    obtain ⟨x,hx⟩ := hn g
+    exact ⟨⟨g, x, mem_fixedBy.mpr hx⟩, rfl⟩
+  have inj := (hs.bijective_of_nat_card_le (Nat.card_congr e).le).1
+  let i : X → P := fun x => ⟨1, x, mem_fixedBy.mpr (one_smul H x)⟩
+  obtain ⟨x,y,hxy⟩ := exists_pair_ne X
+  exact hxy (congrArg (fun z : P => z.2.val) (inj (a₁ := i x) (a₂ := i y) rfl))
+
+theorem derange_orbit {V : Type*} [Finite V] {G : Subgroup (Equiv.Perm V)}
+    {a : Set V} (ha : a ∉ Full G) :
+    ∃ σ ∈ G, ∀ y ∈ orbit G a, σ • y ≠ y := by
+  classical
+  have hn : ¬ ∀ σ ∈ G, σ • a = a := ha
+  push Not at hn
+  obtain ⟨s, hs, hne⟩ := hn
+  let t : G := ⟨s,hs⟩
+  let _ : Nontrivial (orbit G a) :=
+    ⟨⟨⟨t • a, mem_orbit a t⟩, ⟨a, mem_orbit_self a⟩, fun e => hne (congrArg Subtype.val e)⟩⟩
+  obtain ⟨g,hg⟩ := derangement G (orbit G a)
+  exact ⟨g, g.property, fun y hy h => hg ⟨y, hy⟩ (Subtype.ext h)⟩
+
 variable {n : ℕ} {G : Subgroup (Equiv.Perm (Fin n))}
 
+/-- A uniform symmetry for a whole family, transferred to Boolean strings.
+The inverse appears because strings use the right action. -/
+theorem uniform_iff {f : BoolSeq n → BoolSeq n} (hs : Sym f = G)
+    {F : Set (Set (Fin n))} (he : ∀ x, f x = x ↔ stateSetEquiv x ∈ F) :
+    SymmetryBreakingFixedPointType f ↔
+      F.Nonempty ∧ ∃ σ ∈ G, ∀ y ∈ F, σ • y ≠ y := by
+  constructor
+  · rintro ⟨⟨x,hx⟩, σ, hσ, -, hm⟩
+    refine ⟨⟨_, (he _).mp hx⟩, σ⁻¹, G.inv_mem (hs ▸ hσ), ?_⟩
+    intro y hy
+    obtain ⟨z,rfl⟩ := stateSetEquiv.surjective y
+    rw [← stateSet_rightAct]
+    exact stateSetEquiv.injective.ne (hm z ((he z).mpr hy))
+  · rintro ⟨⟨a,ha⟩, σ, hσ, hm⟩
+    have hne : σ ≠ 1 := by
+      rintro rfl
+      exact hm a ha (one_smul _ _)
+    refine ⟨⟨stateSetEquiv.symm a, (he _).mpr ?_⟩, σ⁻¹, ?_, inv_ne_one.mpr hne, ?_⟩
+    · rwa [Equiv.apply_symm_apply]
+    · rw [hs]
+      exact G.inv_mem hσ
+    · intro x hx hfix
+      apply hm _ ((he x).mp hx)
+      simpa only [stateSet_rightAct, inv_inv] using congrArg stateSetEquiv hfix
+
+theorem uniform_of_orbit {f : BoolSeq n → BoolSeq n} (hs : Sym f = G)
+    {a : Set (Fin n)} (ha : a ∉ Full G)
+    (he : ∀ x, f x = x ↔ stateSetEquiv x ∈ orbit G a) :
+    SymmetryBreakingFixedPointType f :=
+  (uniform_iff hs he).mpr ⟨⟨a,mem_orbit_self a⟩, derange_orbit ha⟩
+
+theorem strong_implies_pointwise (h : SymmetryBreakingFixedPointRepresentable G) :
+    PointwiseSymmetryBreakingFixedPointRepresentable G := by
+  obtain ⟨f,hf,hm⟩ := h
+  exact ⟨f,hf,hm.to_pointwise⟩
+
 /-- Existence with a prescribed orbit, in the original right-action Boolean model. -/
-theorem fpf_to_prescribed_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
+theorem fpf_to_prescribed_pointwise_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
     (a : Set (Fin n)) (ha : a ∉ Full G)
     (hmax : ∀ x : Set (Fin n), stabilizer G a ≤ stabilizer G x →
       stabilizer G x ≠ ⊤ → stabilizer G x = stabilizer G a) :
-    ∃ h : BoolSeq n → BoolSeq n, Sym h = G ∧ SymmetryBreakingFixedPointType h ∧
+    ∃ h : BoolSeq n → BoolSeq n, Sym h = G ∧ PointwiseSymmetryBreakingFixedPointType h ∧
       ∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G a := by
   classical
   obtain ⟨f, hf, hfree⟩ := hfpf
@@ -83,7 +155,7 @@ theorem fpf_to_prescribed_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
   have he (x : BoolSeq n) : h x = x ↔ stateSetEquiv x ∈ orbit G a := by
     rw [← stateSetEquiv.injective.eq_iff (a := h x) (b := x)]
     simpa only [h, toBoolFunction, Equiv.apply_symm_apply] using hfix (stateSetEquiv x)
-  refine ⟨h, hs, (SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mpr ?_, he⟩
+  refine ⟨h, hs, (PointwiseSymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mpr ?_, he⟩
   constructor
   · refine ⟨stateSetEquiv.symm a, (he _).mpr ?_⟩
     rw [Equiv.apply_symm_apply]
@@ -91,6 +163,50 @@ theorem fpf_to_prescribed_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
   · intro x hx hfull
     exact region_not_full hp (OrbitCycle.orbit_subset_region a ((he _).mp hx))
       (full_stateSet.mp hfull)
+
+/-- The prescribed-orbit construction satisfies the strong NONO quantifier
+once a derangement of the chosen transitive orbit is supplied. -/
+theorem fpf_to_strong_prescribed_nono [NeZero n]
+    (hfpf : FixedPointFreeRepresentable G) (a : Set (Fin n)) (ha : a ∉ Full G)
+    (hmax : ∀ x : Set (Fin n), stabilizer G a ≤ stabilizer G x →
+      stabilizer G x ≠ ⊤ → stabilizer G x = stabilizer G a)
+    (hder : ∃ σ : Equiv.Perm (Fin n), σ ∈ G ∧ σ ≠ 1 ∧
+      ∀ x : Set (Fin n), x ∈ orbit G a → σ⁻¹ • x ≠ x) :
+    ∃ h : BoolSeq n → BoolSeq n, Sym h = G ∧ SymmetryBreakingFixedPointType h ∧
+      ∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G a := by
+  obtain ⟨h, hs, hn, he⟩ := fpf_to_prescribed_pointwise_nono hfpf a ha hmax
+  obtain ⟨hfix, _hmove⟩ := hn
+  obtain ⟨σ, hσG, hσne, hσmove⟩ := hder
+  refine ⟨h, hs, ⟨hfix, σ, ?_, hσne, ?_⟩, he⟩
+  · rw [hs]
+    exact hσG
+  · intro x hx
+    have hset : stateSetEquiv x ∈ orbit G a := (he x).mp hx
+    have := hσmove (stateSetEquiv x) hset
+    intro heq
+    have hstate : stateSetEquiv (x.rightAct σ) = stateSetEquiv x :=
+      congrArg stateSetEquiv heq
+    rw [stateSet_rightAct] at hstate
+    exact this hstate
+
+theorem shortest_pointwise_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
+    {a : Set (Fin n)} (ha : Shortest G a) :
+    ∃ h : BoolSeq n → BoolSeq n, Sym h = G ∧ PointwiseSymmetryBreakingFixedPointType h ∧
+      (∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G a) ∧
+      Nat.card {x // h x = x} = Nat.card (orbit G a) := by
+  obtain ⟨h, hs, hn, he⟩ := fpf_to_prescribed_pointwise_nono hfpf a ha.1 ha.maximal
+  refine ⟨h, hs, hn, he, Nat.card_congr ?_⟩
+  exact stateSetEquiv.subtypeEquiv he
+
+/-- The finite orbit supplies the required common derangement. -/
+theorem fpf_to_prescribed_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
+    (a : Set (Fin n)) (ha : a ∉ Full G)
+    (hmax : ∀ x : Set (Fin n), stabilizer G a ≤ stabilizer G x →
+      stabilizer G x ≠ ⊤ → stabilizer G x = stabilizer G a) :
+    ∃ h : BoolSeq n → BoolSeq n, Sym h = G ∧ SymmetryBreakingFixedPointType h ∧
+      ∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G a := by
+  obtain ⟨h, hs, -, he⟩ := fpf_to_prescribed_pointwise_nono hfpf a ha hmax
+  exact ⟨h, hs, uniform_of_orbit hs ha he, he⟩
 
 theorem shortest_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
     {a : Set (Fin n)} (ha : Shortest G a) :
@@ -103,11 +219,11 @@ theorem shortest_nono [NeZero n] (hfpf : FixedPointFreeRepresentable G)
 
 /-- Every NONO table has at least as many fixed points as a shortest moved orbit.
 The orbit itself may be prescribed in shortest_nono. -/
-theorem nono_lower_bound {a : Set (Fin n)} (ha : Shortest G a)
-    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : SymmetryBreakingFixedPointType h) :
+theorem pointwise_nono_lower_bound {a : Set (Fin n)} (ha : Shortest G a)
+    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : PointwiseSymmetryBreakingFixedPointType h) :
     Nat.card (orbit G a) ≤ Nat.card {x // h x = x} := by
   obtain ⟨⟨x, hx⟩, hmove⟩ :=
-    (SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mp hn
+    (PointwiseSymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mp hn
   have he (y : BoolSeq n) : h y = y ↔ toSetFunction h (stateSetEquiv y) = stateSetEquiv y := by
     rw [toSetFunction_apply, stateSetEquiv.injective.eq_iff]
   have hc : Nat.card {x // h x = x} =
@@ -121,14 +237,14 @@ theorem nono_lower_bound {a : Set (Fin n)} (ha : Shortest G a)
 
 /-- Equality in the lower bound characterizes the fixed-point set, even
 without first producing an FPF representative. -/
-theorem equality_iff_shortest_orbit {a : Set (Fin n)} (ha : Shortest G a)
-    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : SymmetryBreakingFixedPointType h) :
+theorem pointwise_equality_iff_shortest_orbit {a : Set (Fin n)} (ha : Shortest G a)
+    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : PointwiseSymmetryBreakingFixedPointType h) :
     Nat.card {x // h x = x} = Nat.card (orbit G a) ↔
       ∃ b : Set (Fin n), Shortest G b ∧ ∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G b := by
   constructor
   · intro he
     obtain ⟨⟨x, hx⟩, hmove⟩ :=
-      (SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mp hn
+      (PointwiseSymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hs).mp hn
     let b := stateSetEquiv x
     have hb : b ∉ Full G := full_stateSet.not.mp (hmove _ hx)
     have hsub (y : BoolSeq n) (hy : stateSetEquiv y ∈ orbit G b) : h y = y := by
@@ -155,5 +271,26 @@ theorem equality_iff_shortest_orbit {a : Set (Fin n)} (ha : Shortest G a)
   · rintro ⟨b, hb, hfix⟩
     exact (Nat.card_congr (stateSetEquiv.subtypeEquiv hfix)).trans
       (le_antisymm (hb.2 a ha.1) (ha.2 b hb.1))
+
+theorem nono_lower_bound {a : Set (Fin n)} (ha : Shortest G a)
+    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : SymmetryBreakingFixedPointType h) :
+    Nat.card (orbit G a) ≤ Nat.card {x // h x = x} :=
+  pointwise_nono_lower_bound ha hs hn.to_pointwise
+
+theorem equality_iff_shortest_orbit {a : Set (Fin n)} (ha : Shortest G a)
+    {h : BoolSeq n → BoolSeq n} (hs : Sym h = G) (hn : SymmetryBreakingFixedPointType h) :
+    Nat.card {x // h x = x} = Nat.card (orbit G a) ↔
+      ∃ b : Set (Fin n), Shortest G b ∧ ∀ x, h x = x ↔ stateSetEquiv x ∈ orbit G b :=
+  pointwise_equality_iff_shortest_orbit ha hs hn.to_pointwise
+
+/-- A single symmetry moves every fixed point of the constructed table. -/
+theorem fpf_to_nono [NeZero n] (hG : G ≠ ⊥) (hfpf : FixedPointFreeRepresentable G) :
+    SymmetryBreakingFixedPointRepresentable G := by
+  obtain ⟨a, ha⟩ := exists_shortest hG
+  obtain ⟨h, hs, hn, -⟩ := shortest_nono hfpf ha
+  exact ⟨h, hs, hn⟩
+
+alias strong_nono_lower_bound := nono_lower_bound
+alias strong_equality_iff_shortest_orbit := equality_iff_shortest_orbit
 
 end BooleanFixedPointSymmetry

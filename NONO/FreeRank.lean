@@ -1,12 +1,12 @@
-import FPF.Closure
-import NONO.Main
+import FPF.Binary
+import NONO.Minimum
 
 /-!
 # Leaving a whole rank available
 
-The paper constructs a rank witness by induction. Here we prove what
-the witness gives on the original coordinates, including the exact
-symmetry group for *any* replacement rule and the fixed sets it realizes.
+A single exact binary coloring gives the exact symmetry group for
+*any* replacement rule on *any* one rank. This includes prescribed
+families of fixed points, with the two quantifier orders distinguished.
 -/
 
 open scoped Pointwise symmDiff
@@ -14,9 +14,6 @@ open MulAction BooleanFixedPointSymmetry BooleanFixedPointSymmetry.SetModel Perm
 
 namespace FPF
 variable {V : Type*} {G : Subgroup (Equiv.Perm V)} {k : ℕ}
-
-theorem rank_smul (σ : Equiv.Perm V) (A : Set V) : (σ • A).ncard = A.ncard :=
-  Set.ncard_image_of_injective A σ.injective
 
 /-- The rank k rows carry no information. Empty outputs at other ranks
 are allowed only at the two endpoints. -/
@@ -116,9 +113,6 @@ theorem FreeRank.fixed_orbit [Nonempty V] (a : Set V) (h : FreeRank G a.ncard) :
 witness can be built directly. The two copies of a flag occur in consecutive
 ranks, so we can route its bit away from the requested rank. -/
 
-def KeepsBinary (c : Set V → V → Prop) (σ : Equiv.Perm V) : Prop :=
-  ∀ A : Set V, ∀ x ∉ A, c (σ • A) (σ x) ↔ c A x
-
 def reserved (k : ℕ) (c : Set V → V → Prop) (A : Set V) : Set V :=
   {x | (A.ncard < k ∧ (x ∈ A ∨ c A x)) ∨
     (k < A.ncard ∧ (x ∉ A ∨ c (A \ {x}) x))}
@@ -167,30 +161,26 @@ theorem freeRank_of_binary [Finite V] [Nonempty V] (k : ℕ) (c : Set V → V �
     (hc : ∀ σ, KeepsBinary c σ ↔ σ ∈ G) : FreeRank G k :=
   freeRank_of_witness (witness_of_binary k c hc)
 
+theorem Binary.freeRank [Finite V] [Nonempty V] (h : Binary G) (k : ℕ) :
+    FreeRank G k := by
+  obtain ⟨c, hc⟩ := h
+  exact freeRank_of_binary k c hc
+
 /-- In particular every full stabilizer of an ordinary family of subsets
 admits the extension on every rank, with no classification hypothesis. -/
 theorem freeRank_of_family [Finite V] [Nonempty V] (k : ℕ) (R : Set (Set V))
     (hR : ∀ σ : Equiv.Perm V, (∀ S : Set V, σ • S ∈ R ↔ S ∈ R) ↔ σ ∈ G) :
-    FreeRank G k := by
-  apply freeRank_of_binary k (fun A _ => A ∈ R)
-  intro σ
-  rw [← hR σ]
-  constructor
-  · intro h A
-    by_cases ha : A = Set.univ
-    · rw [ha, Set.smul_set_univ]
-    obtain ⟨x, -, hx⟩ := Set.exists_of_ssubset (Set.ssubset_univ_iff.mpr ha)
-    exact h A x hx
-  · exact fun h A _ _ => h A
+    FreeRank G k :=
+  (binary_of_family R hR).freeRank k
 
 variable {n : ℕ} [NeZero n] {H : Subgroup (Equiv.Perm (Fin n))}
 
 /-- For an invariant nonempty family of moved states on the available rank
 we obtain an exact NONO table on Boolean strings with the original action. -/
-theorem FreeRank.nono (h : FreeRank H k) (F : Set (Set (Fin n)))
+theorem FreeRank.pointwise_nono (h : FreeRank H k) (F : Set (Set (Fin n)))
     (hr : ∀ A ∈ F, A.ncard = k) (hi : ∀ σ ∈ H, ∀ A : Set (Fin n), σ • A ∈ F ↔ A ∈ F)
     (hex : F.Nonempty) (hout : ∀ A ∈ F, A ∉ Full H) :
-    ∃ f : BoolSeq n → BoolSeq n, Sym f = H ∧ SymmetryBreakingFixedPointType f ∧
+    ∃ f : BoolSeq n → BoolSeq n, Sym f = H ∧ PointwiseSymmetryBreakingFixedPointType f ∧
       ∀ x, f x = x ↔ stateSetEquiv x ∈ F := by
   obtain ⟨w, hs, hf⟩ := h.fixed_family F hr hi
   have hsym : Sym (toBoolFunction w) = H := (sym_toBoolFunction w).trans hs
@@ -198,12 +188,35 @@ theorem FreeRank.nono (h : FreeRank H k) (F : Set (Set (Fin n)))
     rw [← stateSetEquiv.injective.eq_iff (a := toBoolFunction w x) (b := x)]
     simpa only [toBoolFunction, Equiv.apply_symm_apply] using hf (stateSetEquiv x)
   refine ⟨toBoolFunction w, hsym, ?_, he⟩
-  apply (SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hsym).mpr
+  apply (PointwiseSymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed hsym).mpr
   obtain ⟨a, ha⟩ := hex
   refine ⟨⟨stateSetEquiv.symm a, (he _).mpr ?_⟩, ?_⟩
   · rwa [Equiv.apply_symm_apply]
   · intro x hx hxfull
     exact hout _ ((he x).mp hx) (full_stateSet.mp hxfull)
+
+/-- The fixed family has a simultaneous mover precisely when the one
+constructed table has the strong NONO type. -/
+theorem FreeRank.nono (h : FreeRank H k) (F : Set (Set (Fin n)))
+    (hr : ∀ A ∈ F, A.ncard = k) (hi : ∀ σ ∈ H, ∀ A : Set (Fin n), σ • A ∈ F ↔ A ∈ F)
+    (hex : F.Nonempty) (hm : ∃ σ ∈ H, ∀ A ∈ F, σ • A ≠ A) :
+    ∃ f : BoolSeq n → BoolSeq n, Sym f = H ∧ SymmetryBreakingFixedPointType f ∧
+      ∀ x, f x = x ↔ stateSetEquiv x ∈ F := by
+  obtain ⟨f,hs,-,he⟩ := h.pointwise_nono F hr hi hex (by
+    obtain ⟨σ,hσ,hmove⟩ := hm
+    exact fun A hA hfull => hmove A hA (hfull σ hσ))
+  exact ⟨f,hs,(uniform_iff hs he).mpr ⟨hex,hm⟩,he⟩
+
+/-- A prescribed nonsingleton orbit always has a simultaneous mover.
+There is no maximality hypothesis. -/
+theorem FreeRank.nono_orbit (a : Set (Fin n)) (h : FreeRank H a.ncard) (ha : a ∉ Full H) :
+    ∃ f : BoolSeq n → BoolSeq n, Sym f = H ∧ SymmetryBreakingFixedPointType f ∧
+      ∀ x, f x = x ↔ stateSetEquiv x ∈ orbit H a := by
+  apply h.nono (orbit H a) _ _ ⟨a,mem_orbit_self a⟩ (derange_orbit ha)
+  · rintro _ ⟨g,rfl⟩
+    exact rank_smul g a
+  · intro σ hσ A
+    exact OrbitCycle.orbit_mem_smul_iff a A (⟨σ,hσ⟩ : H)
 
 theorem FreeRank.fpf (h : FreeRank H k) : FixedPointFreeRepresentable H := by
   obtain ⟨w, hs, hf⟩ := h.fixed_family ∅ (by simp) (by simp)

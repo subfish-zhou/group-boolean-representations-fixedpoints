@@ -89,12 +89,25 @@ variable {n : Nat}
 def FixedPointFree (f : BoolSeq n → BoolSeq n) : Prop :=
   ∀ x, f x ≠ x
 
-/-- A function has a fixed point and every fixed point is moved by a nonidentity
-exact symmetry of the function. -/
+/-- A function has a fixed point and one nonidentity exact symmetry moves all
+of its fixed points. -/
 def SymmetryBreakingFixedPointType (f : BoolSeq n → BoolSeq n) : Prop :=
+  (∃ x, f x = x) ∧
+  ∃ σ : Equiv.Perm (Fin n), σ ∈ Sym f ∧ σ ≠ 1 ∧
+    ∀ x, f x = x → x.rightAct σ ≠ x
+
+/-- The weaker pointwise condition, where the symmetry may depend on the
+fixed point. Kept for statements about arbitrary fixed-point families. -/
+def PointwiseSymmetryBreakingFixedPointType (f : BoolSeq n → BoolSeq n) : Prop :=
   (∃ x, f x = x) ∧
   (∀ x, f x = x → ∃ σ : Equiv.Perm (Fin n),
       σ ∈ Sym f ∧ σ ≠ 1 ∧ x.rightAct σ ≠ x)
+
+theorem SymmetryBreakingFixedPointType.to_pointwise
+    {f : BoolSeq n → BoolSeq n} (h : SymmetryBreakingFixedPointType f) :
+    PointwiseSymmetryBreakingFixedPointType f := by
+  rcases h with ⟨hfix, σ, hσ, hne, hmove⟩
+  exact ⟨hfix, fun x hx => ⟨σ, hσ, hne, hmove x hx⟩⟩
 
 /-- Points fixed by every element of `G`. -/
 def fullyFixed (G : Subgroup (Equiv.Perm (Fin n))) : Set (BoolSeq n) :=
@@ -109,12 +122,17 @@ def SymmetryBreakingFixedPointRepresentable
     (G : Subgroup (Equiv.Perm (Fin n))) : Prop :=
   ∃ f : BoolSeq n → BoolSeq n, Sym f = G ∧ SymmetryBreakingFixedPointType f
 
-/-- For an exact representative, symmetry-breaking fixed points are precisely
+/-- Representability with the weaker pointwise symmetry-breaking condition. -/
+def PointwiseSymmetryBreakingFixedPointRepresentable
+    (G : Subgroup (Equiv.Perm (Fin n))) : Prop :=
+  ∃ f : BoolSeq n → BoolSeq n, Sym f = G ∧ PointwiseSymmetryBreakingFixedPointType f
+
+/-- For an exact representative, pointwise symmetry breaking means
 nonempty fixed points disjoint from the fully fixed layer. -/
-theorem SymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed
+theorem PointwiseSymmetryBreakingFixedPointType_iff_fix_disjoint_fullyFixed
     {f : BoolSeq n → BoolSeq n} {G : Subgroup (Equiv.Perm (Fin n))}
     (hSym : Sym f = G) :
-    SymmetryBreakingFixedPointType f ↔
+    PointwiseSymmetryBreakingFixedPointType f ↔
       (∃ x, f x = x) ∧ (∀ x, f x = x → x ∉ fullyFixed G) := by
   constructor
   · rintro ⟨hfix, hmove⟩
