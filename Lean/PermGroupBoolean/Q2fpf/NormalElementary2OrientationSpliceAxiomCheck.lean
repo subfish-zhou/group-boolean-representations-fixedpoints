@@ -1,6 +1,0 @@
-import PermGroupBoolean.Q2fpf.NormalElementary2OrientationSplice
-
-#print axioms PermGroupBoolean.Q2fpf.graphStabilizer_labelGraph_eq_activeLabelStab_subgroupOf
-#print axioms PermGroupBoolean.Q2fpf.iInf_comap_orientationCoordKernel_eq_ker
-#print axioms PermGroupBoolean.Q2fpf.listNamedMeet_eq_of_normalElementary2QuotientOrientationSplice
-#print axioms PermGroupBoolean.Q2fpf.recoverable_of_normalElementary2QuotientOrientationSplice

@@ -1,0 +1,569 @@
+% !TeX program = xelatex
+% Self-contained source. Run XeLaTeX twice (TeX Live 2024 or later).
+\documentclass[UTF8,11pt,a4paper,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{muted}{HTML}{475D6D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={布尔可表示群都有无不动点表示},pdfauthor={q2-research},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}布尔置换群与无不动点表示}
+\fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad FPF}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ctexset{section={format={\Large\bfseries\color{ink}},beforeskip=12pt,afterskip=6pt},
+subsection={format={\large\bfseries\color{teal}},beforeskip=9pt,afterskip=4pt}}
+\renewcommand{\tablename}{表}
+\setlength{\parindent}{2em}
+\linespread{1.08}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=2.2em}
+\raggedbottom
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=6500
+\newtheoremstyle{qstyle}{8pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{。}{.4em}{}
+\theoremstyle{qstyle}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\renewcommand{\qedsymbol}{\textcolor{teal}{$\square$}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\FPF}{\operatorname{FPF}}
+\newcommand{\NONO}{\operatorname{NONO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\coef}{\mathcal C}
+\newcommand{\old}{\mathcal O}
+\newcommand{\strip}{\mathcal D}
+\newcommand{\wh}{\widehat}
+\newcommand{\fpfbold}[1]{\textbf{\color{ink}#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\clG}{\widehat G}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\sffamily Q2\quad / \quad FPF \hfill 布尔置换群与无不动点表示}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}布尔可表示群都有无不动点表示}\par
+\vspace{3pt}
+\noindent{\large\color{muted}带标记子集的三色定理与精确表示判据}\par
+\vspace{3pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
+\smallskip
+
+令 $\Omega$ 为有限非空集，$n=|\Omega|$，$S_\Omega=\Sym(\Omega)$。布尔表是映射 $f:\Pow(\Omega)\to\Pow(\Omega)$。它的完整坐标对称群为
+\[
+ \Sym(f)=\{\sigma\in S_\Omega:f(\sigma A)=\sigma f(A)\ \text{对所有 }A\subseteq\Omega\}.
+\]
+以下用直接像左作用。在布尔串上用 $x^\sigma(i)=x(\sigma i)$ 等于改用逆置换，得到的实际子群相同。
+
+\begin{theorem}[强 FPF 判据]\label{thm:main}
+对 $G\le S_\Omega$，下列条件等价。
+\begin{enumerate}[label=(\roman*)]
+\item $G$ 在表位上闭，即 $\wh G=G$，其中
+\[
+ \wh G=\{\sigma\in S_\Omega:\ \forall A\subseteq\Omega\ \forall x\in\Omega\
+      \exists g\in G,\ (\sigma A,\sigma x)=(gA,gx)\}.
+\]
+\item $G$ 是某一族布尔表的完整对称群之交。
+\item $G$ 是某一张布尔表的完整对称群。
+\item 在同一个 $\Omega$ 上有一张表 $h$ 满足
+\[
+          \boxed{\quad\Sym(h)=G,\qquad h(A)\ne A\quad(A\subseteq\Omega).\quad}
+\]
+\end{enumerate}
+这些条件成立时，至少有 $3^{n-1}$ 张两两不同构的表满足 (iv)。这个下界在 $G=S_\Omega$ 时取等。这里同构只允许重标坐标。允许 $G=1$ 和 $n=1$。当 $G\ne1$ 时，上述条件还等价于存在精确的 NONO 表，即不动点集非空，且每个不动点都被某个群元移动。
+\end{theorem}
+
+这里的 $g$ 可以依赖于 $A$ 和 $x$。标记点 $x$ 很重要。例如 $C_3$ 和 $S_3$ 在三点集的子集上同轨道，但在表位 $(\{a\},b)$ 上可以区分两个方向，其中 $a\ne b$。
+
+\section{从三色着色得到无不动点表}
+一张表由所有位 $\one_{x\in f(A)}$ 决定。若 $G\le\Sym(f)$，位值在每条 $G$ 轨道上恒定，故 $\wh G\le\Sym(f)$。反过来，每条表位轨道的指示函数给出一张 $G$ 等变表。于是
+\[
+             \wh G=\bigcap_{f:\ G\le\Sym(f)}\Sym(f).
+\]
+这证明 (i) 与 (ii) 等价，也有 (iv) $\Rightarrow$ (iii) $\Rightarrow$ (ii)。剩下的方向要把保持各轨道的要求编码进同一张表。为此令
+\[
+           E(X)=\{(x,D): x\in X,\ D\subseteq X\setminus\{x\}\}.
+\]
+每个带标记子集 $(x,D)$ 对应两个表位 $(D,x)$ 与 $(D\cup\{x\},x)$，这两个副本分别不变。因此逐个保持 $E(X)$ 上的轨道等价于逐个保持表位轨道。着色的颜色名固定，同构只允许重标地面点。
+
+\begin{theorem}[三色定理]\label{thm:ternary}
+每个在表位上闭的 $n$ 点群 $G$，都是 $E(\Omega)$ 上至少 $3^n$ 个两两不同构的三色着色的完整保色群。颜色可以不用尽。
+\end{theorem}
+
+\begin{proof}[由定理~\ref{thm:ternary} 推出定理~\ref{thm:main}]
+取一个完整保色群为 $G$ 的着色。令三种颜色分别为 $10,01,11$。用 $(x,D)$ 的颜色给出
+\[
+               \big(\one_{x\in u(D)},\one_{x\in u(D^c)}\big),
+              \qquad D^c=\Omega\setminus D .
+\]
+每位恰写一次，故 $\Sym(u)=G$，且 $u(A)\cup u(A^c)=\Omega$。若 $A$ 是非空真子集且 $u(A)=\varnothing$，则 $u(A^c)=\Omega$，把这两行都改写成 $A$。若两个端点 $\varnothing,\Omega$ 中有空值，就把该空值改为 $\Omega$。所得表 $v$ 处处非空。
+
+改写与坐标置换相容，所以 $G\le\Sym(v)$。在非端点的互补行对中，改写过的恰是两值之并不为 $\Omega$ 的行对，共同输出正是原空行的输入。因此每个新对称都保持原来的位值关系。端点各自被所有置换固定，在端点把空值换成全集也不改变对称条件。故 $\Sym(v)=G$。最后令
+\[
+                            h(A)=A\triangle v(A).
+\]
+对称差与坐标置换交换，且逐行可逆，所以 $\Sym(h)=\Sym(v)$。各行 $v(A)$ 非空，因而 $h$ 无不动点，得到 (iv)。
+
+从 $h$ 可恢复 $v$，再恢复所有非端点行。端点输出对只有在改成 $(\Omega,\Omega)$ 时才有歧义，此时原来的输出对只有
+$(\varnothing,\Omega)$、$(\Omega,\varnothing)$ 和 $(\Omega,\Omega)$ 三种可能。由于 $u$ 唯一确定着色，每张表至多有三个原像。同构的输出可先重标为同一张表，故同构类之间也是至多三对一。这就给出 $3^{n-1}$ 的下界。
+
+当 $G=S_\Omega$ 时，$E(\Omega)$ 的每个 $|D|$ 层都是一条轨道，恰有 $3^n$ 种着色。在无不动点表中，两端只能互换。对非空真子集 $A$，其集合稳定子的两个点轨道为 $A,A^c$。排除 $A$ 自身，$h(A)$ 只能是 $\varnothing,\Omega,A^c$ 之一。每个秩可独立选一种，恰有 $3^{n-1}$ 张表，且每张表在重标下不变。
+
+非平凡群的 NONO 等价式由配套解答《布尔映射的对称破缺不动点》中的直接判据得到，该判据的证明独立于三色定理。该文还用下文的参数轨道着色命题证明，可将任意一层留给指定的等变规则，层外仍无不动点。
+\end{proof}
+
+\noindent\fpfbold{三色定理的证明思路。}
+按点数归纳。固定一块外面的输入，在块内得到一张小的带标记子集着色。将它换成完整群相同的三色着色，再用所得着色的同构类型记录外部输入的信息。这样做需要足够多的同构类型，这也解释了定理中的计数。关键是证明需要的类型数只依赖单块大小，与块数无关。第~\ref{sec:slice} 节先给出整个归纳，留下一个参数着色命题。第~\ref{sec:abelian} 至~\ref{sec:color} 节独立证明它。
+
+\medskip
+\noindent\fpfbold{文献依赖。}
+本文使用 Whiston 的独立集界、Cameron--Solomon--Turull 的链长公式和 Dalla Volta--Siemons 的本原群定理，保留相应的有限单群分类依赖。附录列出有限例外、复核方法和 Lean 形式化范围。原问题及互补行的改写思路见 \cite{project}。
+
+\section{把相对保色群变成完整保色群}\label{sec:plan}
+\begin{lemma}[保交]\label{lem:wh}
+$S_d$ 的任意有限子群族中，可选出至多 $d-1$ 项而保持总交。空交约定为 $S_d$。若 $d\ge2$ 且总交传递，至多 $d-2$ 项就够了。
+\end{lemma}
+\begin{proof}
+取按包含极小的保交子族 $(K_i)$。对每项选 $s_i\in(\bigcap_{j\ne i}K_j)\setminus K_i$。
+因 $\langle s_j:j\ne i\rangle\le K_i$，这些置换组成独立集。Whiston 的定理给出界 \cite{Wh,CC}。这里用任意独立集的版本，见 \cite[\S2 开头]{CC}。$d=1$ 时直接取空族。
+
+若总交 $H$ 传递，固定一点 $x$。对每个 $i$，左乘合适的 $h_i\in H$，可令 $h_i s_i$ 固定 $x$。它仍属于所有 $K_j$（$j\ne i$）且不属于 $K_i$。于是在 $S_{d-1}$ 中得到同样多的独立置换，界降为 $d-2$。
+\end{proof}
+
+将 $E(X)$ 按 $j=|D|$ 分为 $n=|X|$ 层，$0\le j<n$。设 $G\le W\le S_X$。若某三色着色的完整群 $M$ 满足 $M\cap W=G$，称它在 $W$ 中精确。以下总把各层的颜色类分别作为子集取稳定子。
+
+\begin{lemma}[消去分块限制]\label{lem:project}
+设 $W$ 为保持某个二分的两部分各自不变的全群，或为保持某个非平凡等大分块的全群（允许置换块）。若存在在 $W$ 中精确的三色着色，则存在完整群恰为 $G$ 的三色着色。
+\end{lemma}
+\begin{proof}
+取一份在 $W$ 中精确且完整群 $M$ 阶数最小的着色。每层选取前两个颜色类的稳定子，它们的总交为 $M$。由引理~\ref{lem:wh}，保留至多 $n-1$ 个颜色类即可确定 $M$。在每层内把未选部分合成一色，所得着色仍有完整群 $M$。
+
+在至多保留一个类的层中，$M$ 必须保持该层的每个 $G$ 不变子集 $R$。事实上，该层现在至多用两色。可取任一现有色类 $C$，按是否属于 $R$ 将其细分。新群包含 $G$ 且包含于 $M$，与 $W$ 的交仍为 $G$，由极小性只能是 $M$。依次对每个 $C$ 单独做这个试验，得 $M$ 保持每个 $C\cap R$，因而也保持 $R$。
+
+若 $W$ 保持二分的两部分，在任一未保留类的层上取条件为“$x$ 属于第一部分”的 $R$ 即得 $M\le W$。这种层存在，因为共有 $n$ 层。
+
+若 $W$ 允许置换块，则 $n\ge4$。内部的 $n-2$ 层中有一层至多保留一个类，否则 $2(n-2)>n-1$。在这一层 $M$ 保持函数
+\[
+                         (x,D)\longmapsto |D\cap X(x)| ,
+\]
+因为其每个原像都是 $G$ 不变集，这里 $X(x)$ 为含 $x$ 的块。固定 $x$，该函数列出同块指示向量在其余 $n-1$ 点上的全部 $j$ 项和。因 $1\le j\le n-2$，比较只换一个点的两个和可以读出任意两个坐标之差，再由任意一个和恢复全部坐标。于是 $M$ 保持分块。两种情形均得到 $M=M\cap W=G$。
+\end{proof}
+
+\begin{lemma}[不同构着色的数目]\label{lem:many}
+设 $G$ 非传递或传递非本原。若已有完整群为 $G$ 的三色着色，则这样的着色至少有 $3^{n-1}$ 个同构类型。
+\end{lemma}
+\begin{proof}
+仍在每层前两个颜色类中选取保交的极小子族。记保留零、一、两个类的层数依次为 $a,b,e$，则
+\[
+                       a+b+e=n,\qquad b+2e\le n-1,\qquad a\ge e+1.
+\]
+保留两个类的层不动。只保留一个类的层可将该类与其补分别赋予两种不同颜色，所用的颜色对有三种。这里保留的类非空且非整层，否则与极小性矛盾。未保留类的自由层可任取 $G$ 不变着色，至少可选三种常色。每个方案都保持选中类的约束，故完整群仍是 $G$。每层各色的出现次数在重标下不变，用它们区分的方案数可以逐层相乘。
+
+每个内部自由层都有至少九种计数向量。若有至少三条轨道，排好其中三条，按两个可重合的分界分成连续三段，分别赋三色，其余轨道固定取第一色。轨道大小为正，故计数恢复分界，共有 $\binom52=10$ 种。若能分成两个大小不同的非空不变部分，分别独立着色也有九种。
+
+非传递时，若地面至少有三条轨道，只看 $x$ 即可。若有两条，内部层的存在保证 $n\ge3$。取一条大小至少为二的轨道中的 $x$，其余点仍分属两条轨道。交换 $D$ 内外两个不同轨道的点可得到两种交数，再加另一种 $x$，共至少三条轨道。
+
+传递非本原时，取块大小 $s$ 的非平凡分块。将 $D$ 在其余 $n-1$ 点中取补，可设 $j\le(n-1)/2$。由于 $s\le n/2$，同块交数取遍 $0,\ldots,\min(j,s-1)$。若只有两值，则 $j=1$ 或 $s=2$。前者两部分大小之比为 $(s-1):(n-s)$，后者为 $j:(n-1-j)$，都不相等，后者用到 $n$ 为偶数。
+
+设 $p$ 是两个端层中自由层的个数。传递时，保交引理的加强形式给出 $b+2e\le n-2$，即 $a-e\ge2$。故方案数至少为
+\[
+                     3^b\,9^{a-p}\,3^p=3^{n+a-e-p}\ge3^n .
+\]
+非传递时 $a-e\ge1$，若 $p\le1$ 则同一估计仍足够。若 $p=2$，每个端层按 $x$ 可分为两个非空不变部分，故至少有六种计数向量（三种常色及三对异色）。两层合计的因子从 $3^2$ 增至至少 $6^2$，足以补上至多一个因子 $3$。这也包括没有内部层的两点情形。
+\end{proof}
+
+\section{切片归纳}\label{sec:slice}
+设
+\[
+ c(d)=
+ \begin{cases}
+ d-1&2\le d\le4,\\
+ \lfloor3d/2\rfloor-2&d\ge5,
+ \end{cases}
+ \qquad q(1)=1,\qquad q(d)=2^{c(d)}+1\quad(d\ge2).
+ \tag{1}\label{eq:q}
+\]
+有 $d\le q(d)\le3^{d-1}$。直接检查 $d\le6$ 即可起步，在 $d\ge5$ 时 $d$ 每次增加二，$2^{c(d)}$ 乘八，而 $3^{d-1}$ 乘九。
+
+\begin{lemma}[同时替换切片]\label{lem:slice}
+设 $G\le W\le S_\Omega$，$\mathcal X$ 是非空的 $W$ 不变块族，各块两两不交、大小均为 $d$，允许它们不覆盖 $\Omega$。令参数集为
+\[
+                  Y=\{(X,B): X\in\mathcal X,\ B\subseteq\Omega\setminus X\}.
+\]
+设定理~\ref{thm:ternary} 在 $d$ 点上成立，并有至多 $q(d)$ 色的 $G$ 不变着色 $\kappa$，使 $W$ 中每个保持 $\kappa$ 的元素都逐个保持 $Y$ 上的 $G$ 轨道。则在 $x\in\bigcup\mathcal X$ 的所有 $(x,D)\in E(\Omega)$ 上有一个三色着色，使 $W$ 中保持它的元素恰为逐个保持这部分 $G$ 轨道的元素。
+\end{lemma}
+\begin{proof}
+令 $\tau(x,D)=G\cdot(x,D)$。对每个 $\alpha=(X,B)\in Y$ 定义局部着色及其完整保色群
+\[
+       F_\alpha(x,A)=\tau(x,A\cup B)\quad((x,A)\in E(X)),\qquad
+       H_\alpha=\Stab_{S_X}(F_\alpha).
+\]
+$H_\alpha$ 在局部表位上闭，因为每个颜色类都是它的轨道之并。归纳用的是 $H_\alpha$，它可以严格包含参数稳定子在块内的像。
+
+把所有块与同一 $d$ 点集对应。在每个出现的局部群共轭类中选一个群 $H$，由归纳假设为 $\kappa$ 的各色选取不同构的三色着色，完整群都恰为 $H$。每条参数轨道选代表 $\alpha$，按颜色取相应着色，重标使完整群成为 $H_\alpha$，记为 $U_\alpha$。沿 $G$ 运输，令 $U_{g\alpha}=(g|_X)\cdot U_\alpha$，其中双射 $s$ 对着色的作用为 $(s\cdot F)(sx,sA)=F(x,A)$。若 $g\alpha=\alpha$，则 $g|_X$ 保持 $F_\alpha$，故保持 $U_\alpha$。因此运输良定义。不同参数颜色必给出不同构的着色，因为不同共轭类的完整群也不能对应同构着色。
+
+同时写入所有切片，
+\[
+       u(x,D)=U_{(X,D\setminus X)}(x,D\cap X)\qquad (x\in X,\ X\in\mathcal X).
+       \tag{2}\label{eq:write}
+\]
+因标记点 $x$ 唯一指定块，每个位置恰写一次。运输规则给出 $G$ 不变性，故逐个保持原轨道的置换必保持 $u$。
+
+反过来，若 $\sigma\in W$ 保持 $u$，则 $(\sigma|_X)\cdot U_\alpha=U_{\sigma\alpha}$。由同构类型可知 $\sigma$ 保持 $\kappa$。对每个 $\alpha$ 可取 $g\in G$ 使 $g\alpha=\sigma\alpha$。于是
+\[
+        (g|_X)^{-1}\sigma|_X\in\Stab_{S_X}(U_\alpha)=H_\alpha,
+ \qquad (\sigma|_X)\cdot F_\alpha=F_{\sigma\alpha}.
+\]
+展开 $F_\alpha$ 就得到 $\sigma$ 保持每个原轨道。这里 $g$ 只需在当前切片上选取。
+\end{proof}
+
+\subsection{外部参数需要多少种颜色}
+对于传递非本原群 $G$，取块数最少的非平凡分块 $\{X_i:i\in I\}$。记 $r=|I|\ge2$，$d=|X_i|\ge2$。块作用的像 $P$ 本原，否则可进一步合并。记
+\[
+ W=\Stab_{S_\Omega}(\{X_i:i\in I\}),\qquad B_0=\prod_{i\in I}S_{X_i},\qquad W/B_0\simeq S_I .
+\]
+将参数写为
+\[
+ Y=\{(h,(A_i)_{i\ne h}):h\in I,\ A_i\subseteq X_i\}.
+ \tag{3}\label{eq:Y}
+\]
+\begin{prop}[参数轨道着色]\label{prop:color}
+只要求 $G\le W$ 在块集上的像 $P$ 本原。在 \eqref{eq:Y} 上有至多 $q(d)$ 色的 $G$ 不变着色，使 $W$ 中所有保色置换逐个保持每一个 $G$ 轨道。
+\end{prop}
+这里不预设 $W$ 在 $G$ 的轨道集上有诱导作用。保持一个轨道是指把它作为集合保持。命题的证明只用引理~\ref{lem:wh}、群论、文献和附录的有限证书。
+
+\subsection{完成三色定理的归纳}
+\begin{proof}[定理~\ref{thm:ternary} 的证明]
+对 $n$ 作强归纳。$n=1$ 时显然。设 $\wh G=G$。
+
+\fpfbold{本原作用。}
+若 $G$ 是某个子集族 $\mathcal R\subseteq\Pow(\Omega)$ 的完整稳定子，取二色着色 $\one_{D\in\mathcal R}$ 即可，因为每个真子集都有可选的标记点，全集不加约束。这也处理 $S_\Omega$。自然交错群在 $n\ge4$ 时不闭，因为对任意 $(x,D)$，在 $x$ 以外有两点同时属于 $D$ 或同时不属于 $D$。交换它们可修正运送置换的奇偶性。
+
+其余本原群由 \cite[定理 4.2]{DVS} 归入十个例外，另有三点的 $\Alt(3)$。附录中表~\ref{tab:cert} 覆盖这十一项。前八行每行给出一条带标记子集轨道，其指示函数的完整群就是该群。后三行的群在表位上不闭。于是每个合格的本原群都有一份精确二色着色。每个常色层可用三色中的任一种，非恒色层可用三对颜色中的任一对，保色条件不变。不同的用色集合可区分同构类型，故至少有 $3^n$ 种。
+
+\fpfbold{非传递作用。}
+取不变二分 $\Omega=X\sqcup Z$，其中 $d=|X|\ge k=|Z|\ge1$，令 $W=S_X\times S_Z$。先取 $\mathcal X=\{X\}$，参数就是 $Z$ 的子集。对 $G$ 在 $\Pow(Z)$ 上的各条轨道取其在 $S_Z$ 中的集合稳定子。由引理~\ref{lem:wh}，至多单独标记 $k-1$ 条轨道、余下共用一种颜色就够了，所需颜色数至多 $k\le q(d)$。用引理~\ref{lem:slice} 写入所有标记点在 $X$ 中的位置。
+
+令 $W_1\le W$ 为保持这部分数据的群。它已保持 $G$ 在 $\Pow(X)$ 上的每条轨道，因为对每个 $D\subsetneq X$ 可取 $x\in X\setminus D$，再从 $(x,D)$ 忘掉标记点，$X$ 本身则由 $W$ 保持。对 $G\le W_1$ 和 $\mathcal X=\{Z\}$ 再用引理~\ref{lem:slice}，参数为 $X$ 的子集，故常色足够。合并两部分数据，$W$ 中的保色群恰为 $W\cap\wh G=G$。
+
+\fpfbold{传递非本原作用。}
+对 \eqref{eq:Y} 使用命题~\ref{prop:color}，再在全部块上同时应用引理~\ref{lem:slice}。因各块覆盖 $\Omega$，在 $W$ 中的保色群同样是 $W\cap\wh G=G$。
+
+后两种情形由引理~\ref{lem:project} 消去环境群限制，再用引理~\ref{lem:many} 得到所需类型数。归纳完成。
+\end{proof}
+
+\section{轨道着色的两个引理}\label{sec:abelian}
+\subsection{一个交换商只需一位}
+
+\begin{lemma}\label{lem:binary}
+设有限群 $G,B$ 作用于同一有限集 $Z$，并且 $G$ 正规化 $B$。令
+\[
+ D_B=\{b\in B:bO=O\text{ 对每个 }G\text{ 轨道 }O\subseteq Z\}.
+\]
+若 $[B,B]\le D_B$，则存在 $G$ 不变的二色着色，在 $B$ 中的稳定子恰为 $D_B$。
+\end{lemma}
+\begin{proof}
+选出按包含极小的 $G$ 轨道族 $O_1,\ldots,O_s$，使其在 $B$ 中的集合稳定子之交为 $D_B$。只标记并集 $U=\bigcup_i O_i$。记 $K=\Stab_B(U)$，
+$J_i=\bigcap_{j\ne i}\Stab_B(O_j)$。它们均被 $G$ 正规化，并且都包含 $D_B$。商 $B/D_B$ 交换，故 $KJ_i=J_iK$，从而 $(GK)(GJ_i)=(GJ_i)(GK)$。
+
+若某个 $K$ 元素把 $O_i$ 的一点送入另一条选中的 $O_j$，取其像为 $y$。轨道 $(GK)y$ 包含整个 $O_i$，并包含于 $U$。因 $(GJ_i)y=O_j$，
+\[
+ (GJ_i)(GK)y=(GK)(GJ_i)y=(GK)y.
+\]
+所以 $J_iO_i\subseteq U$。而 $J_i$ 逐个保持其余选中的轨道，只能也保持 $O_i$，这违反极小性。故 $K$ 逐个保持所选轨道，$K=D_B$。空族情形取常色。
+\end{proof}
+
+\subsection{一个子集能看见非交换单商}
+\begin{lemma}\label{lem:visible}
+设 $A\le S_X$，$\theta:A\twoheadrightarrow T$，其中 $T$ 是非交换有限单群。则存在 $\varnothing\ne S\subsetneq X$ 使 $\theta(A_S)<T$。这里 $A_S$ 是集合稳定子。
+\end{lemma}
+\begin{proof}
+按 $|X|$ 归纳。先注意，若两个正规子群的像都是 $T$，则其交的像也为 $T$，因为交换子群的像包含 $[T,T]=T$。故对有限族亦然。
+
+若 $A$ 非传递，取两个非空不变部分。两个限制核的交为 $1$，至少一个核在 $\theta$ 下为平凡像。于是 $\theta$ 通过该部分上的限制群分解，对其用归纳即可。
+
+若 $A$ 传递非本原，取非平凡分块，块作用核为 $K$。若 $\theta(K)=1$，对块集用归纳，取相应块的并。否则 $\theta(K)=T$。$K$ 在各块上的限制核都是 $K$ 的正规子群，交为 $1$，故有一块 $X_0$ 使 $K$ 在其上的限制核被 $\theta$ 消去。对 $a\in A_{X_0}$ 若 $a$ 逐点固定 $X_0$，则 $[a,K]$ 落在这个核中，故 $\theta(a)$ 中心化 $T$，只能为 $1$。因此 $\theta|_{A_{X_0}}$ 通过 $X_0$ 上的限制群满射至 $T$。归纳所得 $X_0$ 的非空真子集 $S$ 已足够，因为保持 $S$ 的元素必保持 $X_0$。
+
+最后设 $A$ 本原。若结论不成立，令 $R=\ker\theta$，则每个 $S$ 都满足 $A=RA_S$，于是 $R$ 与 $A$ 的子集轨道完全相同。特别地 $R$ 传递且本原，因为若有 $R$ 不变的分块，同块异点对组成的无序对族也被 $A$ 保持。
+若 $A$ 为自然交错群或对称群，非平凡传递正规子群不可能给出这样的单商（低于五点时群可解）。其余严格包含由 \cite[定理 2.6]{DVS} 的本原轨道等价分类给出。五点、九点、十点时指数只可能为 $2$ 或 $3$，八点时三群的阶为 $56,168,1344$，指数只可能为 $3,8,24$，六点没有余下的严格包含。均非非交换单群的阶。矛盾。
+\end{proof}
+
+\section{两块上的检验如何控制非交换单因子}\label{sec:pair}
+
+本节固定命题~\ref{prop:color} 的作用。把每块用 $G$ 元素从同一个模型块 $X$ 搬来。具体说，取 $X=X_{i_0}$，令 $\phi_i:X\to X_i$ 为某个 $G$ 元素在 $X$ 上的限制，$\phi_{i_0}=\id$。记 $A$ 为 $G_{X}$ 在 $X$ 上的限制像。对任意 $g\in G$，其第 $i$ 个局部置换
+$\phi_{gi}^{-1} g\phi_i$ 属于 $A$。使用这些坐标，$B_0=S_X^I$。
+若 $B\le B_0$ 被 $G$ 正规化，则各块投影都等于同一个被 $A$ 正规化的群。事实上 $\phi_i$ 所取的运输把模型块上的投影恰好送到第 $i$ 块的投影。
+
+\subsection{只用两个非空分量的参数}
+在 \eqref{eq:Y} 内取 $W$ 不变域 $Y_2$，其中恰有两块 $i,j\ne h$ 上是非空真子集，其余分量全空。若 $r=2$ 则 $Y_2$ 为空。
+
+\begin{lemma}\label{lem:twotest}
+在 $Y_2$ 上用至多 $2d$ 色可以作 $G$ 不变着色，迫使 $B_0$ 中的保色者逐个保持 $Y_2$ 上的 $G$ 轨道。
+\end{lemma}
+\begin{proof}
+固定 $(h,\{i,j\})$，对应的子集对构成一条纤维。$G$ 轨道与该纤维的非空交，恰是该三元数据在 $G$ 中的稳定子在纤维上的轨道。对这些交集取在 $S_{X_i\sqcup X_j}$ 中的集合稳定子，把一对子集视为其并。由引理~\ref{lem:wh} 至多 $2d-1$ 个交集即决定总交。给它们单独着色，其余共用一种颜色。对三元数据的每条 $G$ 轨道做一次，再沿 $G$ 运输。同一纤维的稳定子保持每个交集，故着色良定义。$B_0$ 逐条保持纤维，因而可以复用颜色。
+\end{proof}
+
+\subsection{次直积的对角分解}
+令 $T$ 为非交换有限单群。若 $V\le T^J$ 到各因子的投影均满，则 $J$ 有一个分划，使 $V$ 在各部分上为扭曲对角群，而不同部分的取值彼此独立。即对每一部分 $C$，可写
+\[
+ (v_a)_{a\in C}=(\lambda_a(t_C))_{a\in C},
+ \qquad t_C\in T,\quad\lambda_a\in\Aut(T).
+ \tag{4}\label{eq:scott}
+\]
+这里 $\lambda_a$ 固定，各 $t_C$ 独立变化。为简明，称分划中的部分为\fpfbold{对角类}。
+
+这是次直积的标准分解。去掉末因子并归纳。投影核在末因子中正规，故为全群或平凡。前者给出独立的末因子，后者给出从已有若干个 $T$ 的直积到 $T$ 的满同态。各因子像两两交换且正规，故恰有一个满像，给出一个自同构。
+两不同位置同类当且仅当它们的联合投影为自同构的图，异类时则为 $T^2$，因而分划唯一。若 $V'\le V$ 也满投影，则 $V'$ 的对角类是 $V$ 的若干类的并。若两分划相同，由阶数相同可知 $V'=V$。
+
+再记下一个常用事实。$T^m$ 的极小非平凡正规子群正是各个坐标因子。一个正规子群若在某位置有非平凡投影，就和该位置的因子取交换子，得到包含在两者交中的非平凡正规子群，因而包含整个因子。故任何自同构都置换这些坐标因子，并在各因子间给出同构。
+
+\subsection{限制一个对角类能合并多少旧类}
+
+\begin{lemma}[两块检验]\label{lem:pair}
+设 $N\triangleleft L\le S_X$，$A$ 正规化 $N,L$，且 $L/N=T^m$，$T$ 为非交换有限单群。设
+\[
+ B'\le B\le L^I
+\]
+均被 $G$ 正规化，且两群在每一块上模 $N$ 的投影都是整个 $T^m$。假设 $B$ 的每个元素逐个保持 $Y_2$ 上的 $G$ 轨道。
+
+记 $V',V$ 为 $B',B$ 在 $(L/N)^I$ 的像，因子位置为 $I\times\{1,\dots,m\}$。则 $V'$ 的一个对角类至多合并了
+\[
+             \bigl(m|\Aut(T)|\bigr)^m
+             \tag{5}\label{eq:ratio}
+\]
+个 $V$ 的对角类。
+\end{lemma}
+\begin{proof}
+由每块的满投影，一个对角类在同一块中至多占据一个位置。$r=2$ 时至多合并两类，显然满足界。以下 $r\ge3$。
+
+固定 $V'$ 的一类 $C$，从它所含的每个 $V$ 类中各取一个位置。这些位置来自不同的块。我们要限制所选块的数目。
+
+对 $V'$ 的每一类都固定 \eqref{eq:scott} 的参数化。设 $\strip$ 为 $V'$ 的全部对角类，$\strip_i$ 为经过第 $i$ 块的 $m$ 个类。在第 $i$ 块记下一个部分函数
+\[
+ a_i:\strip_i\longrightarrow\{1,\ldots,m\}\times\Aut(T),
+ \qquad D\longmapsto (p_i(D),\lambda_{i,D}).
+\]
+它记录 $D$ 在该块的位置以及从 $D$ 的公共参数到这个位置的自同构。
+
+\fpfbold{断言。} 任意两所选块 $i,j$ 的记录，在公共定义域 $\mathcal J=\strip_i\cap\strip_j$ 上必有分歧。
+
+反设 $a_i|_{\mathcal J}=a_j|_{\mathcal J}$。注意 $C\in\mathcal J$。令 $p=p_i(C)=p_j(C)$，在 $S_X$ 中取如下实际置换群 $U$。它的元素正规化 $L$ 和 $N$，并且在 $L/N$ 上的共轭作用保持第 $p$ 个因子，在该因子上诱导内自同构。取此内自同构的映射
+\[
+ \theta:U\longrightarrow\Inn(T)\simeq T
+\]
+是满同态，因为 $L\le U$ 且 $L$ 已诱导所有这些内自同构。由引理~\ref{lem:visible}，有非空真子集 $S\subset X$ 和 $t\in T$ 使
+$\mathrm{conj}_t\notin\theta(U_S)$，其中 $\mathrm{conj}_t(z)=tzt^{-1}$。
+
+两块在 $C$ 中的两个位置来自不同的 $V$ 类，故可选 $b\in B$，在模 $N$ 后第 $i$ 块第 $p$ 个位置为 $t$，第 $j$ 块第 $p$ 个位置为 $1$。记 $b_i,b_j\in L$ 为实际局部置换。任选 $h\notin\{i,j\}$，把模型子集 $S$ 同时放进 $i,j$，其余分量取空，得到 $y\in Y_2$。假设给出 $g\in G$ 满足 $gy=by$。它固定 $h$ 并集合保持 $\{i,j\}$，可以交换两块。按到达块标记两个局部置换为 $s_i,s_j\in A$，则
+\[
+           s_iS=b_iS,\qquad s_jS=b_jS .
+           \tag{6}\label{eq:dest}
+\]
+
+关键只需看 $C$ 的逆像。因 $g$ 正规化 $B'$，它在商上保持 $V'$，置换对角类。$g$ 保持无序对 $\{i,j\}$，故 $D=g^{-1}C$ 也在 $\mathcal J$ 内。由记录相容，$D$ 在两源块中有同一位置 $p'$ 和同一参数化，$C$ 在两到达块中也如此。设 $g$ 将 $D$ 的公共参数 $a$ 变为 $C$ 的公共参数 $\beta(a)$。从源块 $\ell$ 到到达块 $k$ 时，在相应单因子间诱导的同构是
+\[
+ \lambda_{k,C}\ \beta\ \lambda_{\ell,D}^{-1}:T_{p'}\longrightarrow T_p .
+ \tag{7}\label{eq:twist}
+\]
+$\beta$ 在两块上是同一个同构，因为 $g$ 把整个 $D$ 的对角子群共轭到整个 $C$ 的对角子群。式 \eqref{eq:twist} 中首尾两个同构也分别相同。因此 $s_i,s_j$ 从 $T_{p'}$ 到 $T_p$ 的作用相同，即使 $g$ 交换两块也成立。这里无须 $p'=p$。
+
+于是 $s_i s_j^{-1}$ 在第 $p$ 个因子上诱导恒等。由 \eqref{eq:dest}，
+\[
+       z=(b_i^{-1}s_i)(b_j^{-1}s_j)^{-1}
+         =b_i^{-1}s_i s_j^{-1}b_j
+\]
+固定 $S$ 且属于 $U$，但 $\theta(z)=\mathrm{conj}_{t^{-1}}$，与 $\mathrm{conj}_t\notin\theta(U_S)$ 矛盾。这就证明了断言。
+
+最后，在所有从 $\strip$ 到大小为 $M=m|\Aut(T)|$ 的字母表的函数中，延拓给定 $a_i$ 的比例为 $M^{-m}$。断言说明各所选块的延拓集合两两不交。因此所选块至多 $M^m$ 个。
+\end{proof}
+
+\noindent
+此处要求 $b$ 只在两个指定位置取指定值。其余位置即使受对角关系牵动，也不影响 \eqref{eq:dest} 与最后对 $z$ 的计算。证明中并未要求 $G$ 单独固定任何一个块。
+
+\section{参数轨道着色的证明}\label{sec:color}
+
+\subsection{先处理逐块固定的置换}
+固定 $d,r,I,G,A,B_0$ 如前，写 $c=c(d)$。先证明在 $Y$ 上用 $2^c$ 色就能迫使 $B_0$ 内的保色者保持每个 $G$ 轨道。后面再用一个额外颜色处理块的置换。
+
+对 $d=2,3,4$，$S_d$ 分别有长 $1,2,3$ 的正规列，商均交换。四点时用
+$1<V_4<A_4<S_4$，其中 $V_4$ 由恒等及三个双换位组成。将列中每一项取 $I$ 份直积，从下向上处理。每一步把当前项与先前所有位的稳定子相交得到 $B$，它被 $G$ 正规化，且 $[B,B]$ 落在上一项并保持先前所有位。因此 $[B,B]$ 已保持所有 $G$ 轨道，由引理~\ref{lem:binary} 再用一位即可。故总共只需 $c$ 位。
+
+设 $d\ge5$。先在 $Y_2$ 用引理~\ref{lem:twotest}，花费 $2d\le2^c$ 色。以这部分着色在 $B_0$ 内的稳定子为起点，它被 $G$ 正规化。剩下只在 $Z=Y\setminus Y_2$ 进行构造。由于 $B_0$ 保持两部分，颜色可以复用。
+
+\subsection{以单块的子群链为归纳量}
+对 $N\triangleleft L\le S_X$，令 $\ell(N,L)$ 为从 $N$ 到 $L$ 的最长严格子群链的步数。由 Cameron--Solomon--Turull 定理 \cite{CST,BLS}，
+\[
+ \ell(1,S_X)=\left\lceil 3d/2\right\rceil-s_2(d)-1
+           \le \lfloor3d/2\rfloor-2=c ,
+ \tag{8}\label{eq:CST}
+\]
+其中 $s_2(d)$ 为二进制展开中 $1$ 的数目。奇数 $d\ge5$ 时 $s_2(d)\ge2$。
+
+构造中使用两种条件。一种是 $G$ 不变的二色着色，称为一位。另一种是单独指定一个 $G$ 轨道，要求保持该轨道。定义
+\[
+ K_d=\begin{cases}
+ 2,&5\le d\le9,\\
+ 1+c\log_2(c\, d!),&d\ge10.
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:rec}
+设 $A$ 正规化 $N\triangleleft L\le S_X$，$B\le L^I$ 被 $G$ 正规化，并且
+\begin{enumerate}[label=(\roman*)]
+\item $B$ 逐个保持 $Y_2$ 上的 $G$ 轨道。
+\item $B\cap N^I$ 逐个保持 $Z$ 上的 $G$ 轨道。
+\end{enumerate}
+则有非负整数 $b,t$，$b+t\le\ell(N,L)$，使得在 $Z$ 上用 $b$ 位并单独指定至多 $tK_d$ 个 $G$ 轨道，就能迫使 $B$ 中满足全部条件的元素逐个保持 $Z$ 上的 $G$ 轨道。
+\end{lemma}
+\begin{proof}
+按 $\ell(N,L)$ 归纳。若 $B$ 已逐个保持所有目标轨道，就不加条件。特别是 $N=L$ 时如此。任意时刻，加入条件后的群仍被 $G$ 正规化，因为所加条件都 $G$ 不变。
+
+\fpfbold{第一步，缩小局部群。}
+各块投影都是同一个群 $D\le L$。若 $DN<L$，换成 $(N,DN)$ 用归纳即可，因 $A$ 正规化 $DN$。故可设 $B$ 在各块上满投影到 $L/N$。
+
+\fpfbold{第二步，分解商。}
+若存在 $A$ 正规化的 $R\triangleleft L$，$N<R<L$，先在 $B\cap R^I$ 中处理 $(N,R)$。把产生的条件加在整个 $B$ 上，令剩下的群为 $B_1$。于是 $B_1\cap R^I$ 已逐个保持目标轨道。再对 $B_1$ 和 $(R,L)$ 用归纳。两次代价相加即可，因为
+$\ell(N,R)+\ell(R,L)\le\ell(N,L)$。这里第一次得到的群只用于检查第二次的核，第二次作用在整个 $B_1$ 上。
+
+\fpfbold{第三步，处理不可再分解的商。}
+若 $L/N$ 交换，则 $[B,B]\le B\cap N^I$，由引理~\ref{lem:binary} 一位足够。
+余下设 $L/N$ 非交换，且第二步不适用。此时 $L/N$ 是有限特征单群，所以为同构的非交换单群之积 $T^m$，而 $A$ 在这 $m$ 个因子上传递。具体说，非平凡真特征子群的逆像必是第二步允许的正规子群。取一个极小非平凡正规子群的所有自同构像，它们生成整个特征单群。不同像两两交换，所以各像不可能是交换群。各像的中心因此为平凡群（中心在整个群中正规），故每个像与其余像的乘积交于 $1$。这给出直积，每个因子的正规子群在整个直积中也正规，故因子为单群。若 $A$ 有多个因子轨道，任取一个轨道的因子之积又给出第二步的中间群。
+
+当 $B$ 还移动某个目标轨道时，指定一条这样的轨道，并把 $B$ 换成它在 $B$ 内的集合稳定子。群严格缩小，但其中的 $B\cap N^I$ 全部保留，故在 $(L/N)^I$ 中的像也严格缩小。只要各块上的投影仍为整个 $L/N$，就继续。若投影首次变小，就结束本轮，并对新的 $B$ 以及严格较小的 $(N,DN)$ 用归纳。若所有目标轨道已经保持，直接结束。
+
+下面证明从满投影开始直到本轮结束共指定了至多 $K_d$ 个轨道。除至多最后一次导致局部投影下降外，每一步都是两个满投影次直积之间的严格包含。$G$ 在块上传递，单块稳定子的像 $A$ 又在块内的 $m$ 个因子上传递，故 $G$ 在全部 $rm$ 个因子上传递。由对角分划的唯一性，$G$ 保持每一步的分划，故同一分划中各类等大。每一步都合并旧类，严格包含使类大小至少翻倍。
+
+若 $5\le d\le9$，则 $m=1$。否则 $|T|^2\mid 9!=2^7\cdot3^4\cdot5\cdot7$，所以 $|T|\mid72$。这样的非交换单群不存在，因为若阶含 $3$，Sylow $3$ 子群数只可能为 $1$ 或 $4$，后一情形给出到可解群 $S_4$ 的忠实作用，前者给出正规 Sylow 子群。素数幂阶亦不可能。因 $P$ 本原，$m=1$ 时对角分划只可能是离散的或只有一类。故至多一次合并，再加一次投影下降，共至多两次。
+
+若 $d\ge10$，设本轮发生了 $v$ 次满投影之间的严格缩小。对本轮起点与最后一个仍满投影的群应用引理~\ref{lem:pair}。由每次合并后类大小至少翻倍，
+\[
+                 2^v\le(m|\Aut(T)|)^m .
+\]
+又 $m\le c$，因 $T^m$ 中逐个加入因子给出长 $m$ 的链。$T$ 可以用至多 $c$ 个元素生成，因每次加入已生成子群之外的元素都给出严格上升，而 $T$ 的子群链可提升到 $L$。于是
+\[
+ \log_2|\Aut(T)|\le c\log_2|T|,\qquad
+ m\log_2(m|\Aut(T)|)\le c\log_2 c+c\log_2(d!).
+\]
+最后用了 $|T|^m\le d!$。计入可能的投影下降，本轮至多指定 $K_d$ 个轨道。本轮计 $t$ 的一个单位，若须递归则局部链长至少减少一。归纳完成。
+\end{proof}
+
+\subsection{把条件合为一种着色}
+把引理~\ref{lem:rec} 用在 $N=1,L=S_X$ 和 $Y_2$ 着色留下的群上。所有二色条件合为 $b$ 位。每个被单独指定的轨道改用一个独有颜色。因为每一位在该轨道上本来就是常数，新着色可恢复所有位与指定轨道。所需颜色数至多
+\[
+ 2^b+t K_d\ \le\ \max(2^c,1+cK_d)\ =\ 2^c .
+ \tag{9}\label{eq:budget}
+\]
+不等式来自 $b+t\le c$ 及 $2^b+(c-b)K_d$ 的凸性。为核对最后等号，$5\le d\le9$ 时 $1+2c\le2^c$。$d=10$ 时 $c=13$ 且 $\log_2(c\,d!)<26$，代入即得。对 $d\ge11$，
+\[
+ \log_2(c\,d!)\le (d+2)\log_2 d\le 0.4d^2,\qquad
+ 1+cK_d\le 1+c+0.9d^4<d^4\le 2^c.
+\]
+这里 $\log_2 d\le d/3$ 从 $d=10$ 起成立，末式从 $11^4<2^{14}$ 起逐项比较公比即可。
+这样得到了 $Y$ 上的 $G$ 不变着色 $\kappa_0$，其在 $B_0$ 中的稳定子逐个保持所有 $G$ 轨道。
+
+\subsection{允许置换块}
+给参数 $y$ 记下大小数据
+\[
+ \rho(y)=(h,(|A_i|)_{i\ne h}).
+\]
+每条纤维被 $B_0$ 保持，$W$ 则按块置换搬运纤维。
+
+先设 $P$ 是某个子集族 $\mathcal R\subseteq\Pow(I)$ 的完整稳定子。可在大小数据上给出一个标记，使其在 $S_I$ 中的稳定子恰为 $P$。对每个真子集 $J\in\mathcal R$ 和每个 $h\notin J$，标记恰在 $J$ 上取值 $d$、其余取值 $0$ 的数据。由这些标记可恢复全部真子集成员，全集成员无约束作用。
+
+若 $P$ 不含 $\Alt(I)$，由 \cite[定理 4.2]{DVS}，除附录的十个例外外以上情形已经覆盖。对这十项，附录表~\ref{tab:cert} 给出一个带标记位置的单个字轨道，其集合稳定子恰为 $P$。非标记位置只用 $0,1,2$，都在 $0,\ldots,d$ 内。故同样得到大小数据上的标记。
+
+在每个大小数据纤维内，先重命名 $\kappa_0$ 的颜色，使颜色 $1$ 出现。可以把实际出现的最小颜色与 $1$ 交换。同一 $P$ 轨道的纤维使用同一重命名，因为 $G$ 满射到 $P$ 且 $\kappa_0$ 为 $G$ 不变。在有标记的纤维内将颜色 $1$ 换成一个全新颜色。最终着色 $\kappa$ 仍 $G$ 不变。任何 $W$ 保色者可由新颜色是否出现辨认被标记的纤维，所以其块置换在 $P$ 中。消去一个有同样块置换的 $G$ 元素后，余下的置换在 $B_0$ 内。它逐纤维保持新着色，因此也保持 $\kappa_0$，从而保持每个 $G$ 轨道。
+
+剩下只有 $P=\Alt(I)$ 的情形，$P=S_I$ 已属于子集族情形。令 $J=\Stab_W(\kappa_0)$，则 $G(J\cap B_0)$ 在 $J$ 中指数至多二，且其元素都保持每个 $G$ 轨道。若 $J$ 还移动某一条轨道，就对该轨道单独使用一个新颜色。该轨道原来为单色，故新稳定子是 $J$ 的真子群，并包含 $G(J\cap B_0)$，只能等于后者。至此颜色数至多 $2^c+1$，命题~\ref{prop:color} 得证。\hfill\qedsymbol
+
+\appendix
+\section{本原例外与可复核的有限证书}\label{sec:finite}
+\subsection{一个轨道的完整稳定子}
+
+表~\ref{tab:cert} 中除 $C_3$ 外是 \cite[定理 4.2]{DVS} 列出的十项。各群取所示的置换作用。在同一地面上作共轭，证书也同时作共轭。字串的第一个位置编号为 $0$，唯一的 $3$ 指定标记位置，其他数字为固定标签。
+
+前八行字串只用 $0,1$ 作为非标记标签。它们同时给出第~\ref{sec:slice} 节的带标记子集和第~\ref{sec:color} 节的大小数据。后三行非标记标签还用到 $2$，只用于大小数据，因为在该处每块大小至少为二。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\caption{令 $O=Hw$，$S_w$ 为全对称群中的字稳定子，$J_w=S_w\cap\Stab(O)$。}\label{tab:cert}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+$H$ & 次数 & $|H|$ &\hspace{4pt} $w$ & $|O|$ & $|S_w|$ & $|J_w|$\\
+\midrule
+$C_3$ &3&3&\texttt{301}&3&1&1\\
+$C_5$ &5&5&\texttt{30011}&5&4&1\\
+$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&4&2\\
+$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&144&1\\
+$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&144&3\\
+$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&576&12\\
+$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&576&1\\
+$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&576&3\\
+\midrule
+$\mathrm{PGL}(2,5)$ &6&120&\texttt{300122}&60&4&2\\
+$\mathrm{PSL}(2,8)$ &9&504&\texttt{300010122}&252&96&2\\
+$\mathrm{PGL}(2,9)$ &10&720&\texttt{3000111022}&360&288&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fpfbold{坐标约定。}
+$C_3,C_5$ 用模素数的平移。$\FF_8$ 用 $u^3+u+1=0$，$\FF_9$ 用 $u^2+1=0$。按元素的多项式系数从常数项起作低位优先的二进制或三进制编号。$\FF_3^2$ 将 $(a,b)$ 编为 $a+3b$。射影直线上最后一点为 $\infty$。仿射群用 $x\mapsto ax+b$，其中 $a\ne0$。特殊仿射群用行列式一的线性变换及所有平移。射影群用可逆二阶矩阵的分式线性变换，偶特征下 $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$。半线性版本加入域的 Frobenius 自同构。
+
+\fpfbold{计数验证。}
+写 $C_a=\{i:w_i=a\}$。先枚举 $H$ 并将重复像去掉，得到 $O$。对 $\prod_a\Sym(C_a)$ 中每个 $\sigma$，检查所有 $v\in O$ 是否有 $(v_{\sigma(i)})_i\in O$。成功的个数就是 $|J_w|$，每行至多枚举 $576$ 个候选。因 $\Stab(O)$ 包含作用在 $O$ 上传递的 $H$，
+\[
+             |\Stab(O)|=|O|\,|J_w|=|H|.
+\]
+故每行的完整稳定子就是所列的群。
+
+\subsection{三项不可表示的验证}
+对后三项 $H$，分别取严格上群 $K=S_6,\mathrm{P}\Gamma\mathrm{L}(2,8),\mathrm{P}\Gamma\mathrm{L}(2,9)$。对所有恰有一个 $3$、其余为 $0,1$ 的字 $w$，逐轨道比较 $Hw=Kw$。轨道数按 $1$ 的个数从小到大排列如下。
+\[
+\begin{array}{c|r|c}
+ H&\text{字总数}&\text{逐秩轨道数}\\ \hline
+ \mathrm{PGL}(2,5)&192&(1,1,1,1,1,1)\\
+ \mathrm{PSL}(2,8)&2304&(1,1,1,1,2,1,1,1,1)\\
+ \mathrm{PGL}(2,9)&5120&(1,1,1,2,3,3,2,1,1,1)
+\end{array}
+\]
+字对应 $(x,D)$，$x\notin D$。每条轨道给出两份实际表位 $(D,x)$ 与 $(D\cup\{x\},x)$。所以 $H,K$ 在全部表位上同轨道，即 $H<K\le\wh H$。任何 $H$ 等变表也必为 $K$ 等变，完整群不可能是 $H$。
+
+\subsection{复核及形式化范围}
+文件 \texttt{FPF/Certificates.lean} 用 Lean 4.34.1 枚举表~\ref{tab:cert} 的十一项，并逐轨道比较上面三组作用的轨道集合。这里运行的是有限计算，未把计算输出作为内核证明。
+
+\texttt{FPF.Closure} 证明表位闭性与交群判据等价。\texttt{FPF.Ternary} 在原布尔坐标上证明三色编码、互补行修复和无不动点变换保持完整群，其 \texttt{ternary\_to\_fpf} 的输入是实际三色着色的存在性。\texttt{FPF.Counting} 的 \texttt{lift\_table\_iso} 核验端点分类后同构可以提升，\texttt{sharp\_count} 从 $3^n$ 种精确着色推出 $3^{n-1}$ 张不同构的精确 FPF 表。
+
+\texttt{FPF.Checks} 的 \texttt{Slices.replace}、\texttt{Binary.one\_bit} 和 \texttt{Compare.comparison\_bound} 分别核验引理~\ref{lem:slice} 的运输、引理~\ref{lem:binary} 的轨道选择和引理~\ref{lem:pair} 的两块比较与计数。局部声明保留作用、运输及单商可见性等显式假设。\texttt{NONO.Equivalence} 中的 \texttt{criteria\_of\_coloring} 把两篇解答接合，显式要求对给定群从闭性推出三色着色。三色定理的一般归纳、参数着色的群论递归及所引用的分类尚未全部形式化。
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{9}\small
+\bibitem{project} \href{https://github.com/subfish-zhou/q2-research/tree/8a7b0439db10719c68e036dd670ad049b46128c6}{\texttt{subfish-zhou/q2-research}}，版本 \texttt{8a7b043}。参见原问题及 \href{https://github.com/subfish-zhou/q2-research/blob/8a7b0439db10719c68e036dd670ad049b46128c6/research/sources/4077ea5c2cf8-COMPLEMENT_COVER_FILL_REVIEW.md}{互补覆盖填空构造}。
+\bibitem{Wh} J. Whiston, \emph{Maximal independent generating sets of the symmetric group}, J. Algebra \textbf{232} (2000), 255--268. \href{https://doi.org/10.1006/jabr.2000.8399}{doi:10.1006/jabr.2000.8399}.
+\bibitem{CC} P. J. Cameron and P. Cara, \emph{Independent generating sets and geometries for symmetric groups}, J. Algebra \textbf{258} (2002), 641--650. \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/igsgsn.pdf}{作者稿，\S2}。
+\bibitem{CST} P. J. Cameron, R. Solomon and A. Turull, \emph{Chains of subgroups in symmetric groups}, J. Algebra \textbf{127} (1989), 340--352, Theorem 1. \href{https://doi.org/10.1016/0021-8693(89)90256-1}{doi:10.1016/0021-8693(89)90256-1}.
+\bibitem{BLS} T. C. Burness, M. W. Liebeck and A. Shalev, \emph{On the length and depth of finite groups}, \href{https://arxiv.org/abs/1802.02194}{arXiv:1802.02194}, \S4, (5). 该式给出交错群的链长，对称群的链长比它多一。
+\bibitem{DVS} F. Dalla Volta and J. Siemons, \emph{Orbit equivalence and permutation groups defined by unordered relations}, J. Algebraic Combin. \textbf{35} (2012), 547--564, Theorems 2.6 and 4.2. \href{https://doi.org/10.1007/s10801-011-0313-5}{doi:10.1007/s10801-011-0313-5}. \href{https://arxiv.org/abs/1010.3536}{作者稿及例外群列表}。
+\end{thebibliography}
+
+\end{document}

@@ -1,3 +1,0 @@
-import PermGroupBoolean.R932ExactTwoOrbitNormality
-
-#print axioms PermGroupBoolean.normal_of_exactTwo_orbits_of_shore_generation

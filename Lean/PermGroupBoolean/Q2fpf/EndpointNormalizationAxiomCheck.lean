@@ -1,7 +1,0 @@
-import PermGroupBoolean.Q2fpf.EndpointNormalization
-
-#print axioms PermGroupBoolean.Q2fpf.endpointSwapNormalize
-#print axioms PermGroupBoolean.Q2fpf.Sym_endpointSwapNormalize
-#print axioms PermGroupBoolean.Q2fpf.isGMap_endpointSwapNormalize
-#print axioms PermGroupBoolean.Q2fpf.endpoint_image_of_fullyFixed_eq_endpoints
-#print axioms PermGroupBoolean.Q2fpf.FPFRepresentable_of_conflictFreeRankPair

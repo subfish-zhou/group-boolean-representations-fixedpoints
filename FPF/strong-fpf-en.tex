@@ -1,0 +1,551 @@
+% !TeX program = xelatex
+% Self-contained source. Run XeLaTeX twice (TeX Live 2024 or later).
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{muted}{HTML}{475D6D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Fixed-point-free Boolean representations},pdfauthor={q2-research},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Boolean permutation groups and fixed points}
+\fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad FPF}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlength{\parindent}{1.45em}
+\linespread{1.06}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=2.2em}
+\raggedbottom
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=6500
+\newtheoremstyle{qstyle}{8pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.4em}{}
+\theoremstyle{qstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{teal}{$\square$}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\FPF}{\operatorname{FPF}}
+\newcommand{\NONO}{\operatorname{NONO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\coef}{\mathcal C}
+\newcommand{\old}{\mathcal O}
+\newcommand{\strip}{\mathcal D}
+\newcommand{\wh}{\widehat}
+\newcommand{\fpfbold}[1]{\textbf{\color{ink}#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\clG}{\widehat G}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\sffamily Q2\quad / \quad FPF \hfill Boolean permutation groups and fixed points}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}Fixed-point-free Boolean representations}\par
+\vspace{3pt}
+\noindent{\large\color{muted}Three colors on pointed subsets and an exact criterion}\par
+\vspace{3pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
+\smallskip
+
+Let $\Omega$ be a nonempty finite set of size $n$ and put $S_\Omega=\Sym(\Omega)$. A Boolean table is a map $f:\Pow(\Omega)\to\Pow(\Omega)$. Its full coordinate symmetry group is
+\[
+ \Sym(f)=\{\sigma\in S_\Omega:f(\sigma A)=\sigma f(A)\ \text{for every } A\subseteq\Omega\}.
+\]
+We use direct images. The right action $x^\sigma(i)=x(\sigma i)$ on Boolean strings uses the inverse permutation and gives the same actual subgroup.
+
+\begin{theorem}[Strong FPF criterion]\label{thm:main}
+For $G\le S_\Omega$ the following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $G$ is closed on table positions, meaning $\wh G=G$, where
+\[
+ \wh G=\{\sigma\in S_\Omega:\ \forall A\subseteq\Omega\ \forall x\in\Omega\
+      \exists g\in G,\ (\sigma A,\sigma x)=(gA,gx)\}.
+\]
+\item $G$ is the intersection of the full symmetry groups of a family of Boolean tables.
+\item $G$ is the full symmetry group of a single Boolean table.
+\item On this same set $\Omega$ there is a table $h$ satisfying
+\[
+          \boxed{\quad\Sym(h)=G,\qquad h(A)\ne A\quad(A\subseteq\Omega).\quad}
+\]
+\end{enumerate}
+Whenever these conditions hold, at least $3^{n-1}$ pairwise nonisomorphic tables satisfy (iv). This bound is attained by $G=S_\Omega$. Isomorphisms here are relabelings of the coordinates. The trivial group and $n=1$ are allowed. If $G\ne1$, these conditions are also equivalent to the existence of an exact NONO table. Its fixed-point set is nonempty and every fixed point is moved by some element of $G$.
+\end{theorem}
+
+The transporter $g$ may depend on both $A$ and $x$. The point $x$ matters. For example, $C_3$ and $S_3$ have identical orbits on subsets of three points, but $C_3$ distinguishes the two orientations of positions $(\{a\},b)$ with $a\ne b$.
+
+\section{From three colors to a fixed-point-free table}
+The bits $\one_{x\in f(A)}$ determine the table. If $G\le\Sym(f)$, the bit is constant on each $G$-orbit, so $\wh G\le\Sym(f)$. Conversely, the indicator of each orbit on positions defines a $G$-equivariant table. Thus
+\[
+                 \wh G=\bigcap_{f:\ G\le\Sym(f)}\Sym(f).
+\]
+This gives (i) $\Leftrightarrow$ (ii), and clearly (iv) $\Rightarrow$ (iii) $\Rightarrow$ (ii). To encode the constraints of all orbits in one table, put
+\[
+           E(X)=\{(x,D):x\in X,\ D\subseteq X\setminus\{x\}\}.
+\]
+Each pointed subset $(x,D)$ corresponds to two table positions $(D,x)$ and $(D\cup\{x\},x)$. The copies are invariant, so preserving every orbit on $E(X)$ is equivalent to preserving every orbit on positions. Color names stay fixed. Isomorphisms may only relabel the ground set.
+
+\begin{theorem}[Three colors]\label{thm:ternary}
+Every $n$-point group $G$ closed on table positions is the full color-preserving group of at least $3^n$ pairwise nonisomorphic three-colorings of $E(\Omega)$. Colors may be unused.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:ternary}]
+Take one coloring with full group $G$. Name the colors $10,01,11$ and use the color of $(x,D)$ to prescribe
+\[
+              \big(\one_{x\in u(D)},\one_{x\in u(D^c)}\big),
+                 \qquad D^c=\Omega\setminus D.
+\]
+Each bit is written exactly once. Thus $\Sym(u)=G$ and $u(A)\cup u(A^c)=\Omega$. If $A$ is nonempty and proper with $u(A)=\varnothing$, then $u(A^c)=\Omega$. Replace both values by $A$. At the endpoints $\varnothing,\Omega$, replace any empty value by $\Omega$. Call the resulting table $v$. Every value is nonempty.
+
+These changes commute with relabeling, so $G\le\Sym(v)$. Among complementary pairs of internal rows, the changed ones are exactly those whose two values have union different from $\Omega$. Their common value specifies the input of the old empty row. Thus every new symmetry preserves the original data on these rows. The endpoints are fixed individually by every permutation, so replacing an empty value by the full set there does not change the symmetry condition either. It follows that $\Sym(v)=G$. Finally put
+\[
+                            h(A)=A\triangle v(A).
+\]
+Symmetric difference commutes with coordinate permutations and is reversible row by row. Thus $\Sym(h)=\Sym(v)$, and $h$ has no fixed point since every $v(A)$ is nonempty. This proves (iv).
+
+From $h$ we recover $v$ and then all internal rows of $u$. The only ambiguity at the endpoints occurs when the new output pair is $(\Omega,\Omega)$. The old pair can then be
+$(\varnothing,\Omega)$, $(\Omega,\varnothing)$ or $(\Omega,\Omega)$. Since $u$ determines the coloring, each table has at most three preimages. Relabeling isomorphic outputs to a common table shows that the map on isomorphism classes is also at most three-to-one. This gives the lower bound $3^{n-1}$.
+
+For $G=S_\Omega$, each layer of $E(\Omega)$ with fixed $|D|$ is one orbit, giving exactly $3^n$ colorings. In an FPF table the two endpoints must be exchanged. For each nonempty proper $A$, the set stabilizer has point orbits $A$ and $A^c$. Excluding $A$ itself leaves three choices for $h(A)$, namely $\varnothing,\Omega,A^c$. Each internal rank admits an independent choice. This gives exactly $3^{n-1}$ tables, each unchanged by relabeling.
+
+The NONO equivalence for nontrivial groups follows from the direct criterion in the companion paper \emph{Symmetry-breaking fixed points of Boolean maps}, which is independent of the three-color theorem. That paper also uses Proposition~\ref{prop:color} below to leave any one rank available for a prescribed equivariant rule, with no fixed points elsewhere.
+\end{proof}
+
+\noindent\fpfbold{Plan for the three-color theorem.}
+Induct on the degree. Fixing the input outside a block gives a smaller coloring of pointed subsets. Replace it by a three-coloring with the same full group, using its isomorphism type to record information about the external input. This requires many isomorphism types, explaining the count in the theorem. The key is to bound the number of types needed in terms of block size alone. Section~\ref{sec:slice} completes the induction subject to one parameter-coloring proposition. Sections~\ref{sec:abelian}--\ref{sec:color} prove that proposition independently.
+
+\medskip
+\noindent\fpfbold{Inputs.}
+We use Whiston's bound on independent sets, the chain-length formula of Cameron, Solomon and Turull, and the primitive group results of Dalla Volta and Siemons. Their dependence on the classification of finite simple groups is retained. The appendix gives the finite cases and the scope of the Lean development. The question and the complementary-row construction come from \cite{project}.
+
+\section{From a relative to a full color-preserving group}\label{sec:plan}
+\begin{lemma}[Intersection reduction]\label{lem:wh}
+From any finite family of subgroups of $S_d$, one can retain at most $d-1$ members without changing their intersection. The empty intersection is understood to be $S_d$. If $d\ge2$ and the intersection is transitive, at most $d-2$ members suffice.
+\end{lemma}
+\begin{proof}
+Choose an inclusion-minimal subfamily $(K_i)$ with the same intersection. For each $i$, choose $s_i\in(\bigcap_{j\ne i}K_j)\setminus K_i$. For fixed $i$, all $s_j$ with $j\ne i$ lie in $K_i$, while $s_i$ does not. Hence the $s_i$ form an independent set in $S_d$. Whiston's theorem gives the bound \cite{Wh}. The version for arbitrary independent sets is recorded at the start of Section 2 of \cite{CC}. In degree one take the empty family.
+
+If the intersection $H$ is transitive, fix a point $x$. For each $i$, choose $h_i\in H$ so that $h_i s_i$ fixes $x$. It still belongs to every $K_j$ with $j\ne i$ and lies outside $K_i$. We thus have an independent set of the same size in $S_{d-1}$, giving the bound $d-2$.
+\end{proof}
+
+Partition $E(X)$ by $j=|D|$ into $n=|X|$ layers, $0\le j<n$. For $G\le W\le S_X$, call a three-coloring with full group $M$ exact within $W$ if $M\cap W=G$. We take set stabilizers of color classes separately in each layer.
+
+\begin{lemma}[Removing the block restriction]\label{lem:project}
+Suppose $W$ is either the full group preserving both parts of a bipartition individually, or the full group preserving a nontrivial system of equal blocks, allowing permutations of blocks. If a three-coloring is exact within $W$, there is a three-coloring with full group $G$.
+\end{lemma}
+\begin{proof}
+Among colorings exact within $W$, choose one whose full group $M$ has minimum order. Take stabilizers of the first two color classes in every layer. Their intersection is $M$. By Lemma~\ref{lem:wh} at most $n-1$ classes suffice. Merge the unselected part of each layer into one color. The full group remains $M$.
+
+In any layer with at most one selected class, $M$ must preserve every $G$-invariant subset $R$ of the layer. Indeed, this layer now uses at most two colors. We may split a current class $C$ according to membership in $R$. The new group contains $G$ and lies in $M$, so its intersection with $W$ is still $G$. Minimality forces it to equal $M$. Trying each $C$ separately shows that $M$ preserves every $C\cap R$ and hence $R$.
+
+For a bipartition there is a layer with no selected class, since there are $n$ layers. Take $R$ to consist of the pairs with $x$ in the first part. This forces $M\le W$.
+
+In the block system case $n\ge4$. At least one of the $n-2$ internal layers has at most one selected class, since $2(n-2)>n-1$. On it, $M$ preserves the function
+\[
+                         (x,D)\longmapsto |D\cap X(x)| ,
+\]
+where $X(x)$ is the block containing $x$, because each fiber is $G$-invariant. For fixed $x$ these are all the $j$-subset sums of the indicator of being in the same block on the remaining $n-1$ points. Since $1\le j\le n-2$, comparing sums differing in one point gives every difference of two entries, and any one sum then recovers the vector. Hence $M$ preserves the blocks. In both cases $M=M\cap W=G$.
+\end{proof}
+
+\begin{lemma}[Counting isomorphism types]\label{lem:many}
+Suppose $G$ is intransitive or transitive imprimitive. If it is the full group of one three-coloring, it is the full group of at least $3^n$ pairwise nonisomorphic three-colorings.
+\end{lemma}
+\begin{proof}
+Again choose an inclusion-minimal subfamily from the first two classes in each layer preserving the intersection. Write $a,b,e$ for the numbers of layers with zero, one or two selected classes. Then
+\[
+                       a+b+e=n,\qquad b+2e\le n-1,\qquad a\ge e+1.
+\]
+Keep layers with two selected classes unchanged. If one class is selected, give it and its complement distinct colors. There are three choices of the color pair. The class is nonempty and proper by minimality. A free layer, with no selected class, admits arbitrary $G$-invariant coloring, in particular three constant choices. All these colorings retain the selected classes as constraints, so their full group remains $G$. Counts of the three colors in each layer are invariant under relabeling. Numbers of choices distinguished by these counts multiply across layers.
+
+Every internal free layer admits at least nine count vectors. Given at least three orbits, order three of them and split the list into three consecutive segments, possibly empty, assigning the three colors in order. Give all other orbits the first color. Positive orbit sizes recover the cutoffs from the counts, giving $\binom52=10$ choices. Alternatively, if the layer splits into two invariant nonempty parts of unequal sizes, coloring them independently gives nine choices.
+
+In the intransitive case, at least three point orbits suffice by considering $x$ alone. With exactly two, the presence of an internal layer implies $n\ge3$. Take $x$ in an orbit of size at least two. The remaining points still meet both orbits. Exchanging an included and an omitted point from different orbits gives two intersection sizes for $D$, and taking $x$ in the other orbit gives a third orbit of pairs.
+
+In the transitive imprimitive case, let the block size be $s$. Complementing $D$ within the other $n-1$ points, assume $j\le(n-1)/2$. Since $s\le n/2$, the same-block count takes every value from $0$ through $\min(j,s-1)$. If there are only two values then $j=1$ or $s=2$. The part sizes have ratio $(s-1):(n-s)$ in the first case and $j:(n-1-j)$ in the second. The sizes are unequal in both cases, using evenness of $n$ in the second.
+
+Let $p$ count the free end layers. In the transitive case the sharper part of Lemma~\ref{lem:wh} gives $b+2e\le n-2$, or $a-e\ge2$. Thus the number of choices is at least
+\[
+                     3^b\,9^{a-p}\,3^p=3^{n+a-e-p}\ge3^n.
+\]
+In the intransitive case $a-e\ge1$, so the same estimate suffices when $p\le1$. If $p=2$, each end layer splits into two nonempty invariant parts according to $x$. Each then has at least six count vectors, from three constants and three pairs of distinct colors. Together they contribute at least $6^2$ in place of $3^2$, more than the missing factor of at most three. This includes degree two, with no internal layers.
+\end{proof}
+
+\section{Induction by slices}\label{sec:slice}
+Set
+\[
+ c(d)=
+ \begin{cases}
+ d-1&2\le d\le4,\\
+ \lfloor3d/2\rfloor-2&d\ge5,
+ \end{cases}
+ \qquad q(1)=1,\qquad q(d)=2^{c(d)}+1\quad(d\ge2).
+ \tag{1}\label{eq:q}
+\]
+We have $d\le q(d)\le3^{d-1}$. Check $d\le6$ directly. For $d\ge5$, increasing $d$ by two multiplies $2^{c(d)}$ by eight and $3^{d-1}$ by nine.
+
+\begin{lemma}[Simultaneous replacement of slices]\label{lem:slice}
+Suppose $G\le W\le S_\Omega$ and $\mathcal X$ is a nonempty $W$-invariant family of disjoint $d$-point blocks, possibly leaving some points uncovered. Put
+\[
+                Y=\{(X,B): X\in\mathcal X,\ B\subseteq\Omega\setminus X\}.
+\]
+Assume Theorem~\ref{thm:ternary} in degree $d$. Suppose $Y$ has a $G$-invariant coloring $\kappa$ with at most $q(d)$ colors such that every element of $W$ preserving $\kappa$ preserves every $G$-orbit on $Y$. Then the pairs $(x,D)\in E(\Omega)$ with $x\in\bigcup\mathcal X$ admit a three-coloring whose stabilizer in $W$ consists exactly of the elements preserving each $G$-orbit on these pairs.
+\end{lemma}
+\begin{proof}
+Write $\tau(x,D)=G\cdot(x,D)$. For each $\alpha=(X,B)\in Y$ define the local coloring and its full group by
+\[
+       F_\alpha(x,A)=\tau(x,A\cup B)\quad((x,A)\in E(X)),\qquad
+       H_\alpha=\Stab_{S_X}(F_\alpha).
+\]
+Each color class is a union of $H_\alpha$-orbits, so $H_\alpha$ is closed on local positions. Induction applies to $H_\alpha$, which may properly contain the image of the parameter stabilizer on the block.
+
+Identify all blocks with a fixed $d$-point set. In each conjugacy class of local groups that occurs, choose a model $H$. By induction, assign to the colors of $\kappa$ pairwise nonisomorphic three-colorings with full group exactly $H$. Choose one representative $\alpha$ of each parameter orbit. Take the coloring for its color and relabel it to have full group $H_\alpha$. Call it $U_\alpha$. Transport it by $U_{g\alpha}=(g|_X)\cdot U_\alpha$ for $g\in G$, with $(s\cdot F)(sx,sA)=F(x,A)$ for a relabeling $s$. If $g\alpha=\alpha$, then $g|_X$ preserves $F_\alpha$ and so preserves $U_\alpha$. Transport is therefore well-defined. Distinct parameter colors give nonisomorphic colorings, also across conjugacy classes since isomorphic colorings have conjugate full groups.
+
+Write all the slices simultaneously by
+\[
+       u(x,D)=U_{(X,D\setminus X)}(x,D\cap X)\qquad (x\in X,\ X\in\mathcal X).
+       \tag{2}\label{eq:write}
+\]
+The marked point specifies the block, so each position is written once. Transport gives $G$-invariance. Thus preserving the original orbits suffices to preserve $u$.
+
+Conversely, if $\sigma\in W$ preserves $u$, then $(\sigma|_X)\cdot U_\alpha=U_{\sigma\alpha}$. The isomorphism types force $\sigma$ to preserve $\kappa$. For each $\alpha$ take $g\in G$ with $g\alpha=\sigma\alpha$. Then
+\[
+        (g|_X)^{-1}\sigma|_X\in\Stab_{S_X}(U_\alpha)=H_\alpha,
+ \qquad (\sigma|_X)\cdot F_\alpha=F_{\sigma\alpha}.
+\]
+Expanding $F_\alpha$ proves that $\sigma$ preserves each original orbit. The transporter $g$ need only work on the current slice.
+\end{proof}
+
+\subsection{How many colors are needed for the external parameters?}
+For a transitive imprimitive $G$, choose a nontrivial block system $\{X_i:i\in I\}$ with as few blocks as possible. Put $r=|I|\ge2$ and $d=|X_i|\ge2$. The induced group $P$ on $I$ is primitive, since any nontrivial block system there would allow further merging. Write
+\[
+ W=\Stab_{S_\Omega}(\{X_i:i\in I\}),\qquad B_0=\prod_{i\in I}S_{X_i},\qquad W/B_0\simeq S_I.
+\]
+The parameter set takes the form
+\[
+ Y=\{(h,(A_i)_{i\ne h}):h\in I,\ A_i\subseteq X_i\}.
+ \tag{3}\label{eq:Y}
+\]
+\begin{prop}[Coloring parameter orbits]\label{prop:color}
+Assume only that the image $P$ of $G\le W$ on $I$ is primitive. There is a $G$-invariant coloring of \eqref{eq:Y} with at most $q(d)$ colors such that every element of $W$ preserving the coloring preserves each $G$-orbit.
+\end{prop}
+Preserving an orbit means preserving it as a set. No action of $W$ on the set of $G$-orbits is assumed. The proof uses only Lemma~\ref{lem:wh}, group theory, the cited results and the certificates in the appendix.
+
+\subsection{Completing the induction}
+\begin{proof}[Proof of Theorem~\ref{thm:ternary}]
+Induct strongly on $n$. The case $n=1$ is clear. Suppose $\wh G=G$.
+
+\fpfbold{Primitive actions.}
+If $G$ is the full stabilizer of a family $\mathcal R\subseteq\Pow(\Omega)$, use the binary coloring $\one_{D\in\mathcal R}$. Every proper subset admits a marked point, while the full set imposes no constraint. This includes $S_\Omega$. For $n\ge4$ the natural alternating group is not closed. In every $(x,D)$ two points other than $x$ lie either both in $D$ or both outside it, so their transposition can correct the parity of a transporter.
+
+The remaining primitive cases are the ten exceptions in \cite[Theorem 4.2]{DVS} and $\Alt(3)$ in degree three. Table~\ref{tab:cert} in the appendix covers all eleven. Each of the first eight rows gives a pointed-subset orbit whose indicator has exactly the desired group. The last three groups are not closed on positions. Thus every eligible primitive group has an exact binary coloring. In each constant layer we may use any of three colors, and in each nonconstant layer any of three pairs of colors, without changing the stabilizer. The color sets used distinguish the choices, giving at least $3^n$ types.
+
+\fpfbold{Intransitive actions.}
+Take an invariant split $\Omega=X\sqcup Z$, where $d=|X|\ge k=|Z|\ge1$, and set $W=S_X\times S_Z$. First use $\mathcal X=\{X\}$. The parameters are the subsets of $Z$. Take the set stabilizers in $S_Z$ of the $G$-orbits on $\Pow(Z)$. By Lemma~\ref{lem:wh}, it suffices to mark at most $k-1$ orbits individually and use one common color for the rest. We need at most $k\le q(d)$ colors. Use Lemma~\ref{lem:slice} to color all pairs with marked point in $X$.
+
+Let $W_1\le W$ preserve these data. It already preserves every $G$-orbit on $\Pow(X)$. For each $D\subsetneq X$ take $x\in X\setminus D$ and forget the mark in $(x,D)$. The set $X$ itself is preserved by $W$. Now use Lemma~\ref{lem:slice} for $G\le W_1$ and $\mathcal X=\{Z\}$. The parameters are the subsets of $X$, so a constant coloring suffices. Combining both parts gives stabilizer $W\cap\wh G=G$ within $W$.
+
+\fpfbold{Transitive imprimitive actions.}
+Apply Proposition~\ref{prop:color} to \eqref{eq:Y}, then Lemma~\ref{lem:slice} to all blocks simultaneously. Since the blocks cover $\Omega$, the stabilizer within $W$ is again $W\cap\wh G=G$.
+
+In the last two cases Lemma~\ref{lem:project} removes the restriction to $W$ and Lemma~\ref{lem:many} supplies enough isomorphism types. This completes the induction.
+\end{proof}
+
+\section{Two orbit-coloring lemmas}\label{sec:abelian}
+\subsection{One bit for an abelian quotient}
+\begin{lemma}\label{lem:binary}
+Let finite groups $G,B$ act on the same finite set $Z$, with $G$ normalizing $B$. Define
+\[
+ D_B=\{b\in B:bO=O\text{ for every }G\text{-orbit }O\subseteq Z\}.
+\]
+If $[B,B]\le D_B$, there is a $G$-invariant two-coloring whose stabilizer in $B$ is exactly $D_B$.
+\end{lemma}
+\begin{proof}
+Choose an inclusion-minimal family of $G$-orbits $O_1,\ldots,O_s$ whose set stabilizers in $B$ intersect in $D_B$. Mark only their union $U$, and let $K=\Stab_B(U)$ and $J_i=\bigcap_{j\ne i}\Stab_B(O_j)$. These groups are normalized by $G$ and contain $D_B$. Since $B/D_B$ is abelian, $KJ_i=J_iK$, so $GK$ and $GJ_i$ also permute.
+
+Suppose an element of $K$ sends a point of $O_i$ to a point $y$ of another selected orbit $O_j$. Then $(GK)y$ contains $O_i$ and is contained in $U$. Since $(GJ_i)y=O_j$,
+\[
+ (GJ_i)(GK)y=(GK)(GJ_i)y=(GK)y.
+\]
+Thus $J_iO_i\subseteq U$. As $J_i$ fixes each other selected orbit, it must fix $O_i$ as well. This contradicts minimality. Hence $K$ preserves each selected orbit and $K=D_B$. The empty family gives the constant coloring.
+\end{proof}
+
+\subsection{A subset detects a nonabelian simple quotient}
+\begin{lemma}\label{lem:visible}
+Let $A\le S_X$ and let $\theta:A\twoheadrightarrow T$, where $T$ is a nonabelian finite simple group. There is a nonempty proper subset $S\subset X$ such that $\theta(A_S)<T$, where $A_S$ is the set stabilizer of $S$.
+\end{lemma}
+\begin{proof}
+Induct on $|X|$. If two normal subgroups of $A$ both map onto $T$, their intersection also maps onto $T$, since the image of their commutator contains $[T,T]=T$. The same holds for any finite family.
+
+If $A$ is intransitive, choose two nonempty invariant parts. The kernels of their restriction actions intersect trivially, so one is killed by $\theta$. Thus $\theta$ factors through the action on that part, and induction gives the required subset.
+
+If $A$ is transitive imprimitive, take a nontrivial block system and let $K$ be the kernel of its action on the blocks. If $\theta(K)=1$, apply induction to the block action and take a union of blocks. Otherwise $\theta(K)=T$. The kernels of the restrictions of $K$ to individual blocks are normal in $K$ and intersect trivially. Hence one block $X_0$ has restriction kernel killed by $\theta$. If $a\in A_{X_0}$ fixes $X_0$ pointwise, then $[a,K]$ lies in that kernel, so $\theta(a)$ centralizes $T$ and is trivial. Thus $\theta$ factors through the action of $A_{X_0}$ on $X_0$, still onto $T$. Induction inside $X_0$ applies, since any element preserving the resulting subset must preserve $X_0$.
+
+Finally suppose $A$ is primitive and the claim fails. With $R=\ker\theta$, every subset stabilizer satisfies $A=RA_S$, so $R$ has the same orbits on subsets as $A$. In particular $R$ is transitive and primitive, since an $R$-invariant nontrivial block system would make the family of same-block unordered pairs $A$-invariant. If $A$ is the natural alternating or symmetric group, no proper transitive normal subgroup can give the quotient $T$. The groups of degree below five here are solvable. For the other cases use \cite[Theorem 2.6]{DVS}. With the symmetric and alternating upper groups excluded, the possible strict inclusions in degrees five, nine and ten have index two or three. In degree eight the relevant orders are $56,168,1344$, with possible indices $3,8,24$. No strict inclusion remains in degree six. None of these indices can be the order of a nonabelian simple group, a contradiction.
+\end{proof}
+
+\section{A two-block test for nonabelian simple factors}\label{sec:pair}
+Transport each block from a fixed model block $X=X_{i_0}$ by an element of $G$. Write $\phi_i:X\to X_i$ for these identifications, with $\phi_{i_0}=\id$, and let $A$ be the image on $X$ of the stabilizer in $G$ of $X$. In these coordinates $B_0=S_X^I$ and every local map $\phi_{gi}^{-1}g\phi_i$ of $g\in G$ lies in $A$. If $B\le B_0$ is normalized by $G$, all its block projections are equal, since $\phi_i$ transports the model projection to the $i$-th block. Their common value is normalized by $A$.
+
+\subsection{Parameters with two nonempty components}
+Inside $Y$ from \eqref{eq:Y}, let $Y_2$ consist of parameters with exactly two nonempty proper subsets, in blocks $i,j\ne h$, and all other components empty. If $r=2$, this set is empty.
+
+\begin{lemma}\label{lem:twotest}
+There is a $G$-invariant coloring of $Y_2$ with at most $2d$ colors such that every color-preserving element of $B_0$ fixes each $G$-orbit in $Y_2$.
+\end{lemma}
+\begin{proof}
+Fix $(h,\{i,j\})$. The pairs of subsets in these two blocks form one fiber. The nonempty intersections of the $G$-orbits with this fiber are exactly the orbits of the stabilizer of the triple in $G$. Regard a pair of subsets as their union, and take the set stabilizers of these intersections in $S_{X_i\sqcup X_j}$. By Lemma~\ref{lem:wh}, at most $2d-1$ of these stabilizers determine their total intersection. Give these intersections separate colors and use one common color for the rest. Do this for one representative of each orbit of triples and transport along $G$. The stabilizer of a triple preserves each selected intersection, so this coloring is well-defined. An element of $B_0$ preserves every fiber, allowing the same palette to be reused. The total is at most $2d$ colors.
+\end{proof}
+
+\subsection{Diagonal decomposition of a subdirect product}
+Let $T$ be a nonabelian finite simple group. If $V\le T^J$ projects onto every factor, then $J$ has a partition such that on each part $C$, $V$ is a twisted diagonal subgroup, with the choices on different parts independent. More precisely, for each $C$,
+\[
+ (v_a)_{a\in C}=(\lambda_a(t_C))_{a\in C},
+ \qquad t_C\in T,\quad\lambda_a\in\Aut(T).
+ \tag{4}\label{eq:scott}
+\]
+The maps $\lambda_a$ are fixed. We call the parts of this partition \emph{diagonal classes}.
+
+This is the standard subdirect-product decomposition. Remove the last factor and argue by induction. The kernel of the projection to the remaining factors is normal in the last copy of $T$, hence is either all of $T$ or trivial. The first case gives an independent last factor. In the second, the last coordinate is a surjective homomorphism from a product of copies of $T$ to $T$. The factor images are normal and commute pairwise, so exactly one is onto, yielding an automorphism of $T$. Two positions belong to the same class exactly when their joint projection is the graph of an automorphism. Otherwise the joint projection is $T^2$. This characterizes the partition uniquely. If $V'\le V$ also projects onto every factor, each diagonal class for $V'$ is a union of classes for $V$. If the partitions agree, the groups have equal order and $V'=V$.
+
+We also use that the minimal nontrivial normal subgroups of $T^m$ are its coordinate factors. A normal subgroup with nontrivial projection at one coordinate has nontrivial commutator with that coordinate factor, hence contains the whole factor. It follows that every automorphism of $T^m$ permutes these factors and induces isomorphisms between them.
+
+\subsection{How many old diagonal classes can merge?}
+\begin{lemma}[The two-block test]\label{lem:pair}
+Let $N\triangleleft L\le S_X$, let $A$ normalize $N$ and $L$, and suppose $L/N=T^m$ for a nonabelian finite simple group $T$. Let $B'\le B\le L^I$ both be normalized by $G$, with projection onto $T^m$ in every block. Assume that every element of $B$ fixes each $G$-orbit in $Y_2$.
+
+Let $V',V$ be the images of $B',B$ in $(L/N)^I$, with factor positions indexed by $I\times\{1,\ldots,m\}$. Then each diagonal class of $V'$ is a union of at most
+\[
+                        (m|\Aut(T)|)^m
+                        \tag{5}\label{eq:ratio}
+\]
+diagonal classes of $V$.
+\end{lemma}
+\begin{proof}
+Full projection in every block implies that one diagonal class contains at most one position in any block. If $r=2$, at most two classes can merge, which satisfies \eqref{eq:ratio}. Suppose $r\ge3$.
+
+Fix a diagonal class $C$ of $V'$, and choose one position from each class of $V$ contained in $C$. The chosen positions lie in distinct blocks. Fix parametrizations \eqref{eq:scott} for all classes of $V'$. Let $\strip$ be the set of these classes and let $\strip_i$ be the $m$ classes meeting block $i$. Record the position and the automorphism at block $i$ by a partial function
+\[
+ a_i:\strip_i\longrightarrow\{1,\ldots,m\}\times\Aut(T),
+ \qquad D\longmapsto(p_i(D),\lambda_{i,D}).
+\]
+
+\noindent\textbf{Claim.} For any two chosen blocks $i,j$, the records $a_i,a_j$ differ on their common domain $\mathcal J=\strip_i\cap\strip_j$.
+
+Suppose instead they agree there. Since $C\in\mathcal J$, put $p=p_i(C)=p_j(C)$. In $S_X$ take the subgroup $U$ of elements normalizing $L,N$ whose conjugation on $L/N$ preserves the $p$-th factor and induces an inner automorphism on that factor. The induced map $\theta:U\to\Inn(T)\simeq T$ is onto, because $L\le U$ already induces every inner automorphism in coordinate $p$. By Lemma~\ref{lem:visible}, choose a nonempty proper $S\subset X$ and $t\in T$ such that $\operatorname{conj}_t\notin\theta(U_S)$, where $U_S$ is the set stabilizer of $S$.
+
+The two positions chosen from $C$ belong to distinct $V$-classes. Their joint projection in $V$ is therefore the full product, so choose $b\in B$ whose coordinates modulo $N$ are $t$ at position $(i,p)$ and $1$ at $(j,p)$. Denote its actual block permutations by $b_i,b_j\in L$. Choose $h\notin\{i,j\}$ and place the same model subset $S$ in both blocks $i,j$, with all other components empty. This gives $y\in Y_2$. By the orbit-preserving assumption, there is $g\in G$ such that $gy=by$. It fixes $h$ and preserves the pair $\{i,j\}$, possibly swapping its elements. In the chosen block coordinates, the two arriving local permutations $s_i,s_j\in A$ satisfy
+\[
+                         s_iS=b_iS,\qquad s_jS=b_jS.
+                         \tag{6}\label{eq:dest}
+\]
+
+Consider the preimage $D=g^{-1}C$. Since $g$ normalizes $B'$, it preserves $V'$ and permutes its diagonal classes. Since $g$ preserves $\{i,j\}$, $D$ lies in the common domain $\mathcal J$. Agreement of the records means that $D$ has the same factor position and parametrization in both source blocks, and $C$ has the same in both arriving blocks. If $g$ sends the common parameter $a$ of $D$ to $\beta(a)$ in $C$, its induced map from factor $p'$ in source block $\ell$ to factor $p$ in destination block $k$ is
+\[
+             \lambda_{k,C}\,\beta\,\lambda_{\ell,D}^{-1}:T_{p'}\longrightarrow T_p.
+             \tag{7}\label{eq:twist}
+\]
+The map $\beta$ is the same for both blocks, as $g$ conjugates the entire diagonal subgroup for $D$ to that for $C$. The first and last maps in \eqref{eq:twist} also agree for the two blocks. Hence $s_i,s_j$ induce the same map from $T_{p'}$ to $T_p$, even if $g$ swaps the blocks. No equality $p'=p$ is needed.
+
+Thus $s_i s_j^{-1}$ induces the identity on factor $p$. By \eqref{eq:dest},
+\[
+ z=(b_i^{-1}s_i)(b_j^{-1}s_j)^{-1}
+   =b_i^{-1}s_i s_j^{-1}b_j
+\]
+fixes $S$ and lies in $U$, while $\theta(z)=\operatorname{conj}_{t^{-1}}$. This contradicts the choice of $S,t$. The claim follows.
+
+Finally, among all functions from $\strip$ to an alphabet of size $M=m|\Aut(T)|$, the fraction extending a fixed $a_i$ is $M^{-m}$. The claim says that the extension sets for distinct chosen blocks are pairwise disjoint. There can therefore be at most $M^m$ such blocks, proving the bound.
+\end{proof}
+
+The element $b$ is prescribed only at two factor positions. Other coordinates may be constrained by the diagonal relations, but they do not affect \eqref{eq:dest} or the calculation of $z$. The argument does not require $G$ to fix any block individually.
+
+\section{The coloring of parameter orbits}\label{sec:color}
+\subsection{First control the permutations fixing every block}
+Keep the notation $d,r,I,G,A,B_0$ from above and put $c=c(d)$. We first show that $2^c$ colors on $Y$ suffice to force every color-preserving element of $B_0$ to fix each $G$-orbit. One extra color will handle permutations of the blocks.
+
+For $d=2,3,4$, the symmetric groups have normal series of lengths $1,2,3$ with abelian successive quotients. In degree four use $1<V_4<A_4<S_4$, where $V_4$ consists of the identity and the three double transpositions. Take the direct product of each term over $I$ and process the series from bottom to top. At each stage intersect the current term with the stabilizer of all earlier bits, obtaining a group $B$ normalized by $G$. Its commutator subgroup lies in the preceding term and preserves every earlier bit, hence fixes each $G$-orbit. Lemma~\ref{lem:binary} supplies one more bit. The total number of bits is at most $c$.
+
+Now let $d\ge5$. First use Lemma~\ref{lem:twotest} on $Y_2$, with at most $2d\le2^c$ colors. The stabilizer of this coloring inside $B_0$ is normalized by $G$. Work next on $Z=Y\setminus Y_2$. Since $B_0$ preserves both parts, the same palette may be reused.
+
+\subsection{Induction on a subgroup chain in one block}
+For $N\triangleleft L\le S_X$, write $\ell(N,L)$ for the maximum length of a strict subgroup chain from $N$ to $L$. The Cameron--Solomon--Turull formula gives \cite{CST,BLS}
+\[
+ \ell(1,S_X)=\left\lceil3d/2\right\rceil-s_2(d)-1
+           \le\lfloor3d/2\rfloor-2=c,
+ \tag{8}\label{eq:CST}
+\]
+where $s_2(d)$ is the number of $1$'s in the binary expansion of $d$. For odd $d\ge5$, $s_2(d)\ge2$.
+
+Each constraint either specifies a $G$-invariant two-coloring, called one bit, or requires preservation of one $G$-orbit. Define
+\[
+ K_d=\begin{cases}
+ 2,&5\le d\le9,\\
+ 1+c\log_2(c\,d!),&d\ge10.
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:rec}
+Suppose $A$ normalizes $N\triangleleft L\le S_X$, and $B\le L^I$ is normalized by $G$. Assume
+\begin{enumerate}[label=(\roman*)]
+\item $B$ fixes each $G$-orbit in $Y_2$.
+\item $B\cap N^I$ fixes each $G$-orbit in $Z$.
+\end{enumerate}
+Then there are nonnegative integers $b,t$ with $b+t\le\ell(N,L)$ such that $b$ bits and at most $tK_d$ separately specified $G$-orbits on $Z$ force the elements of $B$ satisfying these constraints to fix every $G$-orbit in $Z$.
+\end{lemma}
+\begin{proof}
+Induct on $\ell(N,L)$. If $B$ already fixes every target orbit, impose no constraints. In particular, this holds when $N=L$. At every stage the remaining group is normalized by $G$, since all added conditions are $G$-invariant.
+
+\noindent\textbf{Reducing the local projection.}
+All block projections of $B$ are the same subgroup $D\le L$. If $DN<L$, apply induction to $(N,DN)$, which is normalized by $A$ and has smaller chain length. We may therefore assume that the projection of $B$ onto each block modulo $N$ is all of $L/N$.
+
+\noindent\textbf{Splitting the quotient.}
+If there is an $A$-normalized normal subgroup $N<R<L$, first process $B\cap R^I$ with the pair $(N,R)$. Add those constraints to all of $B$ and call the remaining group $B_1$. Then $B_1\cap R^I$ fixes every target orbit. Apply induction again to $B_1$ and $(R,L)$. The total cost is bounded by
+\[
+ \ell(N,R)+\ell(R,L)\le\ell(N,L).
+\]
+The first application verifies the kernel condition for the second, which acts on all of $B_1$.
+
+\noindent\textbf{The remaining quotient.}
+If $L/N$ is abelian, then $[B,B]\le B\cap N^I$, and Lemma~\ref{lem:binary} supplies one bit.
+
+Otherwise $L/N$ has no proper nontrivial $A$-invariant normal subgroup. It is therefore characteristically simple, hence isomorphic to $T^m$ for a nonabelian finite simple group $T$, with $A$ transitive on the $m$ factors. The preimage of any proper nontrivial characteristic subgroup would be an allowed intermediate subgroup. Take all the $A$-conjugates of one minimal nontrivial normal subgroup of $L/N$. They generate the quotient by the absence of a proper $A$-invariant alternative. Distinct conjugates commute. If one were abelian they all would be, making the quotient abelian. Each has trivial center since the center is normal in the quotient and the subgroup is minimal normal. Its intersection with the product of the others is central in it, hence trivial. This is a direct product, and every normal subgroup of a factor is now normal in the quotient. The factors are thus simple and $A$ permutes them transitively.
+
+If $B$ still moves a target orbit, mark one such orbit and replace $B$ by its set stabilizer in $B$. This strictly reduces the group and retains all of $B\cap N^I$, which already fixes every target orbit. Thus its image in $(L/N)^I$ also strictly decreases. Continue while the block projections remain onto $L/N$. If a projection drops, finish this round and apply induction to the strictly smaller pair $(N,DN)$. If all target orbits are fixed, stop.
+
+We bound the number of orbit markers in one round by $K_d$. Except possibly for the final step where a block projection drops, each step is a strict inclusion between subdirect products. The group $G$ is transitive on blocks, and the image of a block stabilizer is transitive on the $m$ simple factors there. Thus $G$ is transitive on all $rm$ factor positions. Uniqueness of the diagonal partition implies that $G$ preserves each partition arising in the round, so all its classes have equal size. A strict inclusion merges classes, and their common size at least doubles.
+
+If $5\le d\le9$, then $m=1$. Otherwise $|T|^2\mid9!=2^7\cdot3^4\cdot5\cdot7$, so $|T|\mid72$. A prime power is impossible. If $3$ divides $|T|$, the number of Sylow $3$-subgroups is $1$ or $4$. In the former case a Sylow subgroup is normal. In the latter, simplicity gives an embedding in the solvable group $S_4$, again impossible. Thus $m=1$. By primitivity of $P$, the diagonal partition is either discrete or has one class, so there is at most one merge, followed by at most one projection drop. This gives $K_d=2$.
+
+For $d\ge10$, suppose there are $v$ strict inclusions while projections remain full. Apply Lemma~\ref{lem:pair} to the initial group and the last group with full block projections in this round. Since each merge at least doubles class size,
+\[
+                 2^v\le(m|\Aut(T)|)^m.
+\]
+Also $m\le c$, since adjoining the simple factors one by one yields a subgroup chain in $L/N$ that lifts to $L$. The group $T$ is generated by at most $c$ elements since adjoining an element outside the subgroup already generated gives a strict chain, which lifts to a chain from $N$ to $L$. Hence
+\[
+ \log_2|\Aut(T)|\le c\log_2|T|,
+ \qquad m\log_2(m|\Aut(T)|)\le c\log_2c+c\log_2(d!).
+\]
+Here we used $|T|^m\le d!$. Including a possible projection drop, this round costs at most $K_d$ orbit markers. It contributes one unit to $t$. If recursion is needed, the local chain length drops by at least one. The induction follows.
+\end{proof}
+
+\subsection{Combine the constraints into one coloring}
+Apply Lemma~\ref{lem:rec} with $N=1$, $L=S_X$, and the group left by the coloring on $Y_2$. Combine the $b$ bits into a $2^b$-coloring. Give each separately specified orbit its own new color. Each bit was constant on every such orbit, so the new coloring recovers both all the bits and the selected orbits. The total number of colors is at most
+\[
+ 2^b+tK_d\le\max(2^c,1+cK_d)=2^c.
+ \tag{9}\label{eq:budget}
+\]
+This follows from $b+t\le c$ and convexity of $2^b+(c-b)K_d$. For $5\le d\le9$, $1+2c\le2^c$. At $d=10$, $c=13$ and $\log_2(c\,d!)<26$, which gives the inequality directly. For $d\ge11$,
+\[
+ \log_2(c\,d!)\le(d+2)\log_2d\le0.4d^2,
+ \qquad 1+cK_d\le1+c+0.9d^4<d^4\le2^c.
+\]
+Here $\log_2d\le d/3$ for $d\ge10$, and the last inequality follows from $11^4<2^{14}$ and comparison of successive ratios. We have obtained a $G$-invariant coloring $\kappa_0$ of $Y$ whose stabilizer in $B_0$ fixes each $G$-orbit.
+
+\subsection{Allow block permutations}
+For $y=(h,(A_i))$, record its size data
+\[
+                         \rho(y)=(h,(|A_i|)_{i\ne h}).
+\]
+Each fiber is preserved by $B_0$, while $W$ permutes the fibers through its action on the blocks.
+
+First suppose $P$ is the full stabilizer of a family $\mathcal R\subseteq\Pow(I)$. Mark the size data that, for each proper $J\in\mathcal R$ and each $h\notin J$, has value $d$ exactly on $J$ and value $0$ elsewhere. These marks recover membership in every proper set of $\mathcal R$. The full set imposes no condition. Their stabilizer in $S_I$ is exactly $P$.
+
+If $P$ does not contain $\Alt(I)$, Dalla Volta--Siemons, Theorem 4.2 \cite{DVS}, reduces the remaining cases to the ten actions in Appendix~\ref{sec:finite}. For each of those, Table~\ref{tab:cert} gives one orbit of a word with a marked position whose set stabilizer is exactly $P$. The unmarked entries use only $0,1,2$, all allowed values since $d\ge2$. Thus these cases also have a stabilizer marker on size data.
+
+Within each size fiber, rename the colors of $\kappa_0$ so color $1$ occurs. This can be done by swapping $1$ with the least color actually used. Use the same renaming on fibers in a common $P$-orbit, since $G$ maps between them and $\kappa_0$ is $G$-invariant. On marked fibers, replace color $1$ by one fresh color. The resulting coloring $\kappa$ is still $G$-invariant. A color-preserving element of $W$ must preserve the marked fibers, so its induced block permutation lies in $P$. Cancel a group element of $G$ with the same block permutation. The remaining element lies in $B_0$ and preserves $\kappa_0$, hence fixes every $G$-orbit.
+
+The remaining case is $P=\Alt(I)$ (with the full symmetric case already covered by the subset-family construction). Let $J=\Stab_W(\kappa_0)$. Then $G(J\cap B_0)$ has index at most two in $J$, and all its elements fix every $G$-orbit. If $J$ moves some orbit, give that orbit one fresh color. Its new stabilizer is a proper subgroup of $J$ containing $G(J\cap B_0)$, so it equals that subgroup. This uses at most $2^c+1=q(d)$ colors and proves Proposition~\ref{prop:color}.\hfill$\square$
+
+\appendix
+\section{The primitive exceptions and finite certificates}\label{sec:finite}
+\subsection{The stabilizer of one orbit}
+Table~\ref{tab:cert} includes $C_3$ and the ten exceptions from \cite[Theorem 4.2]{DVS} in the indicated permutation actions. Conjugating an action on the same ground set conjugates its certificate as well. Positions start at zero. The unique $3$ marks a position and the other digits are fixed labels.
+
+The first eight words use only $0,1$ away from the mark. They give both pointed subsets in Section~\ref{sec:slice} and size data in Section~\ref{sec:color}. The last three words also use $2$ and serve only as size data, where every block has at least two points.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\caption{$O=Hw$, $S_w$ is the word stabilizer in the full symmetric group, and $J_w=S_w\cap\Stab(O)$.}\label{tab:cert}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+$H$ & Degree & $|H|$ &\hspace{4pt} $w$ & $|O|$ & $|S_w|$ & $|J_w|$\\
+\midrule
+$C_3$ &3&3&\texttt{301}&3&1&1\\
+$C_5$ &5&5&\texttt{30011}&5&4&1\\
+$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&4&2\\
+$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&144&1\\
+$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&144&3\\
+$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&576&12\\
+$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&576&1\\
+$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&576&3\\
+\midrule
+$\mathrm{PGL}(2,5)$ &6&120&\texttt{300122}&60&4&2\\
+$\mathrm{PSL}(2,8)$ &9&504&\texttt{300010122}&252&96&2\\
+$\mathrm{PGL}(2,9)$ &10&720&\texttt{3000111022}&360&288&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fpfbold{Coordinates.}
+Use translations modulo the prime for $C_3,C_5$. Use $u^3+u+1=0$ over $\FF_2$ for $\FF_8$ and $u^2+1=0$ over $\FF_3$ for $\FF_9$. Number elements by reading polynomial coefficients as base two or three digits with the constant term least significant. In $\FF_3^2$ label $(a,b)$ by $a+3b$. The last point of a projective line is $\infty$. Affine maps are $x\mapsto ax+b$ with $a\ne0$. Use all translations together with linear maps of determinant one for the special affine group. Projective maps are fractional linear maps induced by nonsingular two-by-two matrices. In characteristic two $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$. For semilinear groups add the Frobenius automorphism.
+
+\fpfbold{Counting.}
+Put $C_a=\{i:w_i=a\}$. Enumerate $H$ and form $O$ by removing duplicate images. For each $\sigma\in\prod_a\Sym(C_a)$, test whether $(v_{\sigma(i)})_i\in O$ for every $v\in O$. The number of successes is $|J_w|$, with at most $576$ candidates per row. Since $H\le\Stab(O)$ acts transitively on $O$,
+\[
+                |\Stab(O)|=|O|\,|J_w|=|H|.
+\]
+Thus the listed group is exactly the full stabilizer.
+
+\subsection{The three exclusions}
+For the last three groups $H$, take the respective proper overgroups
+$K=S_6,\mathrm{P}\Gamma\mathrm{L}(2,8),\mathrm{P}\Gamma\mathrm{L}(2,9)$.
+For all words with a single $3$ and only $0,1$ elsewhere, compare $Hw=Kw$ orbit by orbit. In increasing order of the number of ones the counts are
+\[
+\begin{array}{c|r|c}
+ H&\text{Flags}&\text{Orbit counts by rank}\\ \hline
+ \mathrm{PGL}(2,5)&192&(1,1,1,1,1,1)\\
+ \mathrm{PSL}(2,8)&2304&(1,1,1,1,2,1,1,1,1)\\
+ \mathrm{PGL}(2,9)&5120&(1,1,1,2,3,3,2,1,1,1)
+\end{array}
+\]
+
+Each word gives $(x,D)$ with $x\notin D$, hence two actual table positions $(D,x)$ and $(D\cup\{x\},x)$. Thus $H,K$ have identical orbits on all positions, giving $H<K\le\wh H$. Every $H$-equivariant table is $K$-equivariant, so its full group cannot be $H$.
+
+\subsection{Reproduction and scope of formalization}
+In Lean 4.34.1, \texttt{FPF/Certificates.lean} enumerates the eleven rows in Table~\ref{tab:cert} and compares the actual orbit sets in the three exclusions. These are executable finite calculations. Their output is not used as a proof term.
+
+\texttt{FPF.Closure} proves the equivalence of closure on positions and the intersection criterion. \texttt{FPF.Ternary} proves the encoding, the repair of complementary rows and preservation of exact symmetry through the FPF transformation on the original Boolean coordinates. Its \texttt{ternary\_to\_fpf} takes the existence of an actual three-coloring as input. In \texttt{FPF.Counting}, \texttt{lift\_table\_iso} lifts isomorphisms at a fixed endpoint tag and \texttt{sharp\_count} converts $3^n$ isomorphism types of exact colorings into $3^{n-1}$ types of exact FPF tables.
+
+In \texttt{FPF.Checks}, \texttt{Slices.replace} verifies the transport in Lemma~\ref{lem:slice}. The orbit selection in Lemma~\ref{lem:binary} is checked in \texttt{Binary.one\_bit}. The two-block comparison and count in Lemma~\ref{lem:pair} appear in \texttt{Compare.comparison\_bound}. Their hypotheses on actions, transport and detection of a simple quotient remain explicit. In \texttt{NONO.Equivalence}, the combined result \texttt{criteria\_of\_coloring} assumes that closure implies the existence of a three-coloring for the given group. The full induction for the three-color theorem, the group-theoretic recursion for parameter colorings and the cited classifications have not been fully formalized.
+\begin{thebibliography}{9}\small
+\bibitem{project} \href{https://github.com/subfish-zhou/q2-research/tree/8a7b0439db10719c68e036dd670ad049b46128c6}{\texttt{subfish-zhou/q2-research}}, revision \texttt{8a7b043}. See the original problem and the \href{https://github.com/subfish-zhou/q2-research/blob/8a7b0439db10719c68e036dd670ad049b46128c6/research/sources/4077ea5c2cf8-COMPLEMENT_COVER_FILL_REVIEW.md}{complementary-row construction}.
+\bibitem{Wh} J. Whiston, \emph{Maximal independent generating sets of the symmetric group}, J. Algebra \textbf{232} (2000), 255--268. \href{https://doi.org/10.1006/jabr.2000.8399}{doi:10.1006/jabr.2000.8399}.
+\bibitem{CC} P. J. Cameron and P. Cara, \emph{Independent generating sets and geometries for symmetric groups}, J. Algebra \textbf{258} (2002), 641--650. \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/igsgsn.pdf}{Preprint, \S2}.
+\bibitem{CST} P. J. Cameron, R. Solomon and A. Turull, \emph{Chains of subgroups in symmetric groups}, J. Algebra \textbf{127} (1989), 340--352, Theorem 1. \href{https://doi.org/10.1016/0021-8693(89)90256-1}{doi:10.1016/0021-8693(89)90256-1}.
+\bibitem{BLS} T. C. Burness, M. W. Liebeck and A. Shalev, \emph{On the length and depth of finite groups}, \href{https://arxiv.org/abs/1802.02194}{arXiv:1802.02194}, \S4, (5). This gives the length of the alternating group. The length of the symmetric group is greater by one.
+\bibitem{DVS} F. Dalla Volta and J. Siemons, \emph{Orbit equivalence and permutation groups defined by unordered relations}, J. Algebraic Combin. \textbf{35} (2012), 547--564, Theorems 2.6 and 4.2. \href{https://doi.org/10.1007/s10801-011-0313-5}{doi:10.1007/s10801-011-0313-5}. \href{https://arxiv.org/abs/1010.3536}{Preprint and list of exceptions}.
+\end{thebibliography}
+
+\end{document}

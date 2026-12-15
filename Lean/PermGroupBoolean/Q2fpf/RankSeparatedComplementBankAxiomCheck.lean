@@ -1,5 +1,0 @@
-import PermGroupBoolean.Q2fpf.RankSeparatedComplementBank
-
-#print axioms PermGroupBoolean.Q2fpf.literalComplementUnionGraph_separation
-#print axioms PermGroupBoolean.Q2fpf.graphStabIn_literalComplementUnionGraph_eq_listNamedMeet
-#print axioms PermGroupBoolean.Q2fpf.recoverable_of_rankSeparatedComplementBank

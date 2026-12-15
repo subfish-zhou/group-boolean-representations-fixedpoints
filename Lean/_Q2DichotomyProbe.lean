@@ -1,5 +1,0 @@
-import PermGroupBoolean.Q2.TailFSurgeryAssemble
-open PermGroupBoolean
-open BooleanQ2
-open BooleanQ2.TailFSurgery
-#print axioms representable_imp_fpf_or_nono_representable

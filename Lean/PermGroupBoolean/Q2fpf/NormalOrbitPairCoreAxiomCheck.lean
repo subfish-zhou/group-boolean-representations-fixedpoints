@@ -1,8 +1,0 @@
-import PermGroupBoolean.Q2fpf.NormalOrbitPairCore
-
-#print axioms PermGroupBoolean.Q2fpf.graphStabilizer_orbitPairGraph_eq_sup_pairStab
-#print axioms PermGroupBoolean.Q2fpf.graphStabilizer_orbitPairGraph_eq_subgroupOf_of_pairStab_le_ker
-#print axioms PermGroupBoolean.Q2fpf.pairStab_le_ker_of_map_eq_bot
-#print axioms PermGroupBoolean.Q2fpf.graphStabilizer_orbitPairGraph_eq_subgroupOf_of_pairStab_map_eq_bot
-#print axioms PermGroupBoolean.Q2fpf.graphStabIn_orbitPairGraph_eq_of_pairStab_le_ker
-#print axioms PermGroupBoolean.Q2fpf.graphStabIn_orbitPairGraph_eq_of_pairStab_map_eq_bot

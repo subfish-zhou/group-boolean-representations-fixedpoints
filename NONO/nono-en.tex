@@ -1,0 +1,344 @@
+% !TeX program = xelatex
+% Self-contained source. Run XeLaTeX twice (TeX Live 2024 or later).
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{muted}{HTML}{475D6D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Symmetry-breaking fixed points of Boolean maps},pdfauthor={q2-research},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}Prescribed orbits on the Boolean cube}
+\fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad NONO}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlength{\parindent}{1.45em}
+\linespread{1.06}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=2.2em}
+\raggedbottom
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=6500
+\newtheoremstyle{qstyle}{8pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.4em}{}
+\theoremstyle{qstyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\renewcommand{\proofname}{\normalfont\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{teal}{$\square$}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\FPF}{\operatorname{FPF}}
+\newcommand{\NONO}{\operatorname{NONO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\coef}{\mathcal C}
+\newcommand{\old}{\mathcal O}
+\newcommand{\strip}{\mathcal D}
+\newcommand{\wh}{\widehat}
+\newcommand{\fpfbold}[1]{\textbf{\color{ink}#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\clG}{\widehat G}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\sffamily Q2\quad / \quad NONO \hfill Prescribed orbits on the Boolean cube}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}Symmetry-breaking fixed points of Boolean maps}\par
+\vspace{3pt}
+\noindent{\large\color{muted}A direct criterion, a sharp minimum and extension on any rank}\par
+\vspace{3pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
+\smallskip
+
+Let $V$ be a nonempty finite set and $G\le\Sym(V)$. Permutations act on Boolean states $S\subseteq V$ by direct image. For a table $f:\Pow(V)\to\Pow(V)$ write
+\[
+ \Sym(f)=\{\sigma\in\Sym(V): f(\sigma S)=\sigma f(S)\ \text{for all } S\},
+ \qquad \Fix(f)=\{S:f(S)=S\}.
+\]
+A table represents $G$ exactly if $\Sym(f)=G$. Put $\A=\{S:gS=S\text{ for all }g\in G\}$.
+An exact table is of type FPF if $\Fix(f)=\varnothing$, and of type NONO if $\Fix(f)$ is nonempty and disjoint from $\A$. In the latter case each fixed point is moved by some symmetry, which may depend on the point.
+
+\begin{theorem}[Direct criterion and prescribed orbit]\label{thm:nono}
+On the original coordinate set $V$,
+\[
+ \boxed{\quad\NONO(G)\ \Longleftrightarrow\ G\ne1\ \text{and}\ \Rep(G).\quad}
+\]
+Here $\Rep,\FPF,\NONO$ denote the existence of an exact table, an exact FPF table and an exact NONO table, respectively.
+
+More precisely, suppose $\FPF(G)$ holds. Choose any state $a$ such that $K=G_a$ is maximal by inclusion among proper state stabilizers. There is a single table $h$ with
+\[
+             \Sym(h)=G,\qquad \Fix(h)=G\cdot a .
+\]
+\end{theorem}
+
+We compare $G_a=\{g\in G:ga=a\}$ only with other state stabilizers. For $G\ne1$ a moved singleton ensures that such an $a$ exists. Section~\ref{sec:free} drops maximality and allows any invariant family in one rank. For the direct proof the key is to force a symmetry of the new table fixing $a$ to fix all the old values needed to recover exactness.
+
+\section{Reading the fully fixed layer from the empty set}
+Start with an exact table $f$. Arrange $\A$ in a single cycle and replace $f$ on $\A$ by the successor map, leaving all other rows unchanged. Call the result $f_0$. Since $\varnothing$ and $V$ are distinct members of $\A$, this cycle has no fixed point. As $G$ fixes $\A$ pointwise, $G\le\Sym(f_0)$.
+
+Every coordinate permutation fixes $\varnothing$. For any table retaining the cycle on $\A$, its symmetries therefore fix the forward orbit of $\varnothing$ pointwise, hence all of $\A$. In particular, symmetries of $f_0$ preserve the complement of $\A$ and commute with the old table on $\A$ as well, since $f(\A)\subseteq\A$. Thus $\Sym(f_0)=G$.
+
+For the direct criterion we are done if $f_0$ has a fixed point. Otherwise $f_0$ is FPF. For the prescribed-orbit assertion, start with an exact FPF table, so the same replacement again leaves $f_0$ fixed-point-free. Fix this $f_0$ and the prescribed state $a$.
+
+\section{What a symmetry fixing one state must fix}
+Put
+\[
+ \B=\{S:K\le G_S\},\qquad \T=\{S:G_S=K\},\qquad F=G\cdot a .
+\]
+Maximality gives $\B=\A\sqcup\T$. Since $G_S\le G_{f_0(S)}$, we have $f_0(\B)\subseteq\B$.
+We construct an equivariant map $P:U\to U$ on a $G$-invariant region $U\supseteq F$ with three properties.
+\begin{enumerate}[label=(\roman*)]
+\item $P$ has no fixed point, $P(a)=a^c$, and $U=\bigcup_{k\ge0}G\cdot P^k(a)$.
+\item Every $P^k(a)$ has stabilizer $K$.
+\item A coordinate permutation fixing $\A$ pointwise and fixing every $P^k(a)$ fixes $\B$ pointwise.
+\end{enumerate}
+Here $a^c=V\setminus a$ and $G_{a^c}=K$. Two cases suffice.
+
+\subsection{The complement is in the prescribed orbit}
+Take $q\in G$ with $qa=a^c$. Set $U=F$ and $P(S)=S^c$. Then $q$ normalizes $K$, $q^2\in K$ and $q\notin K$. For $B\in\B$ with $B\subseteq a$, both $K$ and $q$ fix $B\cup qB$, so maximality puts this union in $\A$. Thus
+\[
+                          B=a\cap(B\cup qB).
+\]
+The same argument works inside $a^c$. For any $S\in\B$ we can read off both $S\cap a$ and $S\cap a^c$ in this way, proving (iii). This works even when $a$ consists of many $K$-orbits on coordinates.
+
+\subsection{The complement is in a different orbit}
+First, $N=N_G(K)$ has cyclic quotient $N/K$. If $N=K$, take $q=1$. To prove the claim when $N\ne K$, take any $q\in N\setminus K$. Some coordinate orbit $D=K\cdot v$ has $G_D=K$, since $a\notin\A$ is a union of such orbits and each has stabilizer $K$ or $G$. The union $\bigcup_{j\in\mathbb Z}q^jD$ is fixed by $K$ and $q$, hence belongs to $\A$. Every $s\in N$ sends $D$ to a $K$-orbit in that union. Thus $sD=q^jD$ for some $j$, so $s\in q^j K$.
+
+In $U=G\cdot\T$, choose one representative in $\T$ for each $G$-orbit. Order them as
+\[
+                      a_0=a,\quad a_1=a^c,\quad\ldots,\quad a_{m-1}.
+\]
+Here $m\ge2$. Define the following arrows for all $g\in G$ at once,
+\[
+ ga_0\longmapsto ga_1\longmapsto\cdots\longmapsto ga_{m-1}
+                         \longmapsto gqa_0 .
+\]
+All representatives and $qa_0$ have stabilizer $K$, so the rule is well-defined and equivariant. Each step changes orbit. Since $P^{jm+i}(a)=q^ja_i$, the forward orbit of $a$ is precisely $\T$. Indeed, $ga_i$ has stabilizer $K$ exactly when $g\in N$, and nonnegative powers suffice in a finite cyclic group. This gives (i)--(iii).
+
+\section{Making the whole orbit fixed}
+Define the final table $h$ and an auxiliary map $R$ read directly from it by
+\[
+ h(S)=
+ \begin{cases}
+ S&S\in F,\\
+ P(S)&S\in U\setminus F,\\
+ f_0(S)&S\notin U,
+ \end{cases}
+ \qquad
+ R(S)=\begin{cases}
+ S^c&h(S)=S,\\
+ h(S)&h(S)\ne S.
+ \end{cases}
+\]
+All three regions are $G$-invariant, so $G\le\Sym(h)$. We have $\Fix(h)=F$ and $F\cap\A=\varnothing$ since $K<G$. By (ii), $U$ is disjoint from $\A$, so the marker cycle survives.
+
+Let $\sigma\in\Sym(h)$. It preserves $F$ and commutes with $R$. Since $P(ga)=(ga)^c$, we have $R|_U=P$. Consequently $U$ itself can be recovered as
+\[
+                         U=\bigcup_{k\ge0} R^k(F).
+\]
+If $\sigma a=a$, it fixes every $P^k(a)$. The marker cycle and (iii) imply that it fixes $\B$ pointwise.
+
+In general, given $x=gP^k(a)\in U$, take $t\in G$ with $\sigma ga=ta$. Then $t^{-1}\sigma g$ is a symmetry of $h$ fixing $a$, hence fixes both $y=P^k(a)$ and $f_0(y)$. It follows that
+\[
+          f_0(\sigma x)=f_0(ty)=t f_0(y)=\sigma g f_0(y)=\sigma f_0(x).
+\]
+Outside $U$, both rows $x$ and $\sigma x$ are unchanged, giving the same equality. Thus $\sigma\in\Sym(f_0)=G$. This proves exactness. Conversely, a NONO table itself represents its group and the trivial group cannot move a fixed point.\hfill\qedsymbol
+
+\section{Prescribing an entire rank}\label{sec:free}
+Write $V^{(k)}=\{S\subseteq V: |S|=k\}$ for rank $k$. Put
+\[
+ \wh G=\{\sigma\in\Sym(V):\ \forall S\subseteq V\ \forall x\in V\
+       \exists g\in G,\ (\sigma S,\sigma x)=(gS,gx)\}.
+\]
+This is the group preserving each orbit on table positions. The companion paper \emph{Fixed-point-free Boolean representations} proves $\wh G=G\iff\Rep(G)\iff\FPF(G)$. Theorem~\ref{thm:nono} now gives
+\[
+ \boxed{\quad\NONO(G)\iff G\ne1\ \text{and}\ \wh G=G.\quad}
+\]
+We can drop the maximality assumption on the prescribed orbit and even leave an entire rank available.
+
+\begin{theorem}[Extension on any one rank]\label{thm:rank}
+Suppose $\wh G=G$. Fix any $0\le k\le |V|$. Outside $V^{(k)}$ we can choose fixed-point-free values $w$ once and for all so that for \emph{every} rule $t:V^{(k)}\to\Pow(V)$ the combined table satisfies
+\[
+ \boxed{\qquad h|_{V^{(k)}}=t,\quad h|_{\Pow(V)\setminus V^{(k)}}=w,
+      \qquad \Sym(h)=G\cap\Sym(t).\qquad}
+\]
+Here $\Sym(t)$ tests equivariance on $V^{(k)}$ alone. In particular, every $G$-equivariant rule extends with full group exactly $G$. Conversely, if the property holds for even one rank, taking $t(S)=S^c$ gives an exact FPF table and hence $\wh G=G$.
+\end{theorem}
+
+\begin{cor}[Prescribing the fixed-point set]\label{cor:family}
+Suppose $\wh G=G$. A family $\mathcal F\subseteq V^{(k)}$ occurs as the entire fixed-point set of an exact representative if and only if it is a union of $G$-orbits. If it is nonempty and disjoint from $\A$, the resulting table is NONO.
+\end{cor}
+\begin{proof}
+Necessity follows from equivariance. Conversely, choose $t(S)=S$ on $\mathcal F$ and $t(S)=S^c$ elsewhere in the rank. Theorem~\ref{thm:rank} excludes all other fixed points.
+\end{proof}
+
+\begin{cor}[All minimizing fixed-point sets]\label{cor:min}
+If $G\ne1$ and $\wh G=G$, then
+\[
+    \min_{\substack{\Sym(h)=G\\h\ \text{of type NONO}}}|\Fix(h)|
+           =\min_{a\notin\A}|G\cdot a|.
+\]
+The fixed-point sets attaining the minimum are precisely the shortest orbits on the right.
+\end{cor}
+\begin{proof}
+A NONO fixed-point set is a nonempty union of orbits of size greater than one. This gives the lower bound, with equality only for a single shortest orbit. Each such orbit lies in a single rank, so Corollary~\ref{cor:family} applies. Alternatively, use Theorem~\ref{thm:nono} and orbit--stabilizer, since the stabilizer of a state in a shortest orbit has maximum order among proper state stabilizers.
+\end{proof}
+
+For $G=\langle(1234)\rangle$, send each singleton to its successor and complement every other state. This table is FPF, with full group the centralizer of the four-cycle, namely $G$. The two diagonals form an orbit of size two, so the minimum is two. Keeping the singleton rule, one can also fix just the diagonals, just the four edges, or both. This gives $2,4,6$ fixed points respectively.
+
+The uniform claim cannot cover two arbitrary ranks simultaneously. On three points $C_3$ has an exact table by the same successor construction. If all singletons and all pairs were fixed, each endpoint would have to map to an endpoint by transitivity. Every coordinate permutation would then be a symmetry.
+
+\section{How to leave a rank available}\label{sec:witness}
+We now prove Theorem~\ref{thm:rank}. Write $n=|V|$ and allow any integer $k$ for the induction on slices. For a table $u:\Pow(V)\to\Pow(V)$ require
+\begin{equation}\label{eq:ad}
+ u(S)=\varnothing\quad(|S|=k),\qquad
+ u(S)\ne\varnothing\quad(0<|S|<n,\ |S|\ne k).
+\end{equation}
+The first requirement is vacuous for $k$ out of range. Neither endpoint $\varnothing,V$ is constrained except by the first requirement. Set
+\[
+ q(1)=1,\qquad q(d)=1+2^{c(d)},\quad
+ c(d)=\begin{cases}d-1& 2\le d\le4,\\ \lfloor3d/2\rfloor-2&d\ge5.\end{cases}
+\]
+\begin{lemma}[Tables with a reserved rank]\label{lem:rank}
+If $\wh G=G$, then for every integer $k$ there are at least $q(n)$ isomorphism types of tables satisfying \eqref{eq:ad} with full group exactly $G$. Isomorphisms are relabelings of coordinates.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank} from Lemma~\ref{lem:rank}]
+Take one such table. Outside rank $k$, replace any empty value at an endpoint by $V$, obtaining $v$. Every permutation fixes the endpoints individually and both possible replacement values, so the group is unchanged. Put
+\[
+                   w(S)=S\triangle v(S)\qquad(|S|\ne k).
+\]
+All these values of $v$ are nonempty, so $w$ has no fixed point. Symmetric difference commutes with relabeling and is reversible row by row. As $v$ is constantly empty at rank $k$, the rows of $w$ outside this rank already have full group $G$. After writing $t$, a symmetry must satisfy both conditions on the two invariant domains. This gives the claimed intersection.
+\end{proof}
+
+\noindent\fpfbold{A short construction from an exact binary coloring.}
+Suppose $c(x,D)\in\{0,1\}$ on the pairs $x\notin D$ has full color-preserving group $G$. One can take
+\[
+ u(S)=\begin{cases}
+ S\cup\{x\notin S:c(x,S)=1\}& |S|< k,\\
+ \varnothing& |S|= k,\\
+ S^c\cup\{x\in S:c(x,S\setminus\{x\})=1\}& |S|> k.
+ \end{cases}
+\]
+If $|D|<k$, read $c(x,D)$ at bit $x$ of row $D$. Otherwise read it at bit $x$ of row $D\cup\{x\}$. Hence $\Sym(u)=G$, and \eqref{eq:ad} holds directly. In particular, if $G$ is the full stabilizer of a family $\mathcal R$ of subsets, take $c(x,D)=\one_{D\in\mathcal R}$.
+
+For the general case and the count needed in the induction of Lemma~\ref{lem:rank}, we use the intersection lemma, the parameter-orbit coloring proposition and the primitive classification and certificates from the companion FPF paper, retaining its literature dependencies. We adapt its slice induction to tables satisfying \eqref{eq:ad}. The direct proof of Theorem~\ref{thm:nono} uses none of these results.
+
+\subsection{Removing the ambient group restriction}\label{sec:remove}
+Call a rank available if it differs from $k$. At each available rank $i$, split table positions $(S,x)$ into the inside $x\in S$ and the outside $x\notin S$, omitting empty sides. Retaining a side as a constraint means requiring permutations to preserve the set of positions marked $1$ on it. The two sides are copies of the layers $|D|=i-1,i$ of pointed subsets $(x,D)$, where $D=S\setminus\{x\}$.
+
+Let $W$ be the full group preserving both parts of a bipartition individually, or the full group preserving a nontrivial system of equal blocks. Suppose some table satisfies \eqref{eq:ad} with $\Sym(u)\cap W=G$. Choose such a table with $M=\Sym(u)$ of minimum order. By the intersection lemma of the companion paper, a minimal family of sides still determining $M$ has size at most $n-1$. If $G$ is transitive, so is $M$, and at most $n-2$ sides suffice.
+
+\noindent\fpfbold{On every unselected side, $M$ preserves every $G$-invariant relation.}
+First fill all unselected sides with ones. To test a relation $R$ on one unselected side, write its indicator on rows where the opposite side has at least one bit set. Leave the tested side full on the other rows. At an endpoint write $R$ directly. Each trial satisfies \eqref{eq:ad}, and its group contains $G$ and lies in $M$. By minimality it equals $M$. If the opposite side is unselected, it is already full. If selected, repeat the trial after complementing every bit of that opposite side, which retains its constraint. The sets of rows admitting the test are individually $M$-invariant and together cover the rank. This proves the claim.
+
+For a bipartition there are at least $2n-2>n-1$ available sides. Testing whether $x$ belongs to the first part on an unselected side forces $M\le W$. In the transitive imprimitive case at least $2(n-2)-2$ available sides have $1\le|D|\le n-2$. This exceeds $n-2$ for $n\ge5$. For $n=4$ and $k\ne2$ there are also at least three such sides. On an unselected one test each value of $|D\cap X(x)|$, with $X(x)$ the block containing $x$. For fixed $x$ the indicator of block membership on the other $n-1$ points is determined by its sums on all $|D|$-subsets. Swapping one point gives all entry differences and any one sum finishes the recovery. Thus $M$ preserves the blocks. In both cases $M=M\cap W=G$. We handle the transitive imprimitive case $n=4,k=2$ directly below.
+
+\subsection{Counting isomorphism types by rank}\label{sec:count}
+Suppose $n\ge3$ and $G$ is intransitive or transitive imprimitive, with an exact table satisfying \eqref{eq:ad}. Again take an inclusion-minimal family of sides retaining its group. Write $m$ for the number of available internal ranks and $p$ for the number of available endpoints, so $m+p\ge n$. Let $a,b,e$ count internal available ranks with zero, one and two selected sides respectively, and $z$ the selected endpoints. Thus
+\[
+       a+b+e=m,\qquad b+2e+z\le
+       \begin{cases}n-1& G\text{ intransitive},\\ n-2& G\text{ transitive}.\end{cases}
+\]
+It suffices to use $G$-equivariant rules on each rank whose symmetries preserve all selected constraints. This retains the exact group. To distinguish types at rank $i$ use the multiset
+\[
+              \big\{\!\big\{(|u(S)\cap S|,\,|u(S)\setminus S|):|S|=i\big\}\!\big\}.
+\]
+These statistics are independent across ranks, so the numbers of choices multiply. The three standard values at an internal row are $S,S^c,V$.
+
+\fpfbold{An internal rank with one selected side.}
+If that side is empty or full in each row, it determines a nonconstant bipartition of the rows. Use any two standard values to record the bipartition, giving three choices. Otherwise some row is partially filled on the selected side, as is its whole orbit. Fill the opposite side everywhere, or clear it on that orbit only, giving two choices. If the rank has at least two row orbits, first complement the selected side throughout the rank if necessary to leave it nonempty on that orbit and one other. We may then clear the free side on both orbits as a third choice. The totals on the free side distinguish the three. This argument also works for any prescribed binary constraint on one side. A constant constraint simply allows all three standard values. Keep ranks with two selected sides unchanged.
+
+\fpfbold{An internal rank with both sides free.}
+If there are at least three row orbits, order three of them, split the list into three consecutive segments, possibly empty, and assign the three standard values in order. Use the first value on all other orbits. Positive orbit sizes recover the cutoffs from the counts, giving $\binom52=10$ choices. Two invariant nonempty parts of unequal size give nine choices by independent assignment. With exactly two equal orbits there are six multisets of standard values. If the row stabilizer $G_S$ for some $S$ has at least three orbits on points, choose a nonstandard nonempty $G_S$-invariant value on that row and transport it along $G$. Using any standard value on the other orbit gives three more possibilities, for a total of at least nine.
+
+For intransitive $G$ each internal rank has at least two row orbits, by comparing intersection sizes with an invariant part. Split the points into two nonempty invariant parts, one with at least two points. A row splitting this part has at least three point orbits under its stabilizer. Thus nine choices are always available at a free internal rank. At a free endpoint use $\varnothing,V$ or a nonempty proper invariant part. The total is at least
+\[
+                       3^{2a+b+p-z}\ge 3^{2m+p-n+1}\ge3^{n-1}\ge q(n).
+\]
+
+For transitive imprimitive $G$ let a nontrivial block system have block size $s$. At rank $2\le i\le n-2$, count same-block pairs in $S$. If the count were constant, replacing $x$ by $y$ would make all $(i-1)$-subset sums of the difference of their block indicators zero on the remaining $n-2$ points. The difference would vanish there, impossible for $x,y$ from different blocks and a third point in the block of $x$. Thus there are at least two row orbits.
+
+In degree four the pairs split into invariant parts of sizes two and four according to block membership. For $n\ge6$ assume $i\le n/2$ by complementation. We can choose a row with at least three point orbits under $G_S$. For $i=2$ and $s>2$ take two points of one block. For $i=s=2$ take two from different blocks, leaving an untouched block. For $3\le i\le s$ take $i-1$ and $1$ points from two blocks. For $i>s$ include one whole block and part of another. For instance, fill blocks in order, splitting the last full block into contributions $s-1$ and $1$ on two blocks if the division is exact. In each case some points in $S$ or in $S^c$ are distinguished by how many members of their block lie in $S$.
+
+This gives nine choices for each free rank in the indicated range. At $i=1,n-1$ take any nonempty union of the distinguished singleton, its blockmates and the points outside the block. The last two sizes $s-1,n-s$ are unequal, giving seven different statistics. Thus the estimates of nine and three choices at these two ranks each retain at least a fraction $2/3$ of the usual bound, since $7/9>2/3$. By transitivity, no endpoint is selected, and each has two choices. The total is at least
+\[
+  (2/3)^2\,2^p3^{2a+b}
+  \ \ge\ (2/3)^2\,2^p3^{2m-n+2}
+  \ \ge\ \frac{16}{9}3^{n-2}\ \ge\ q(n).
+\]
+For the last inequality check $n=4,5,6$ directly. Thereafter increasing $n$ by two multiplies the left side by nine and $q(n)$ by at most eight.
+
+\subsection{Slices and completion of the induction}\label{sec:complete}
+\begin{proof}[Proof of Lemma~\ref{lem:rank}]
+Induct strongly on $n$. Degree one is clear. For $n=2$ and $G=S_2$, if $k=1$ the two endpoints independently take the empty or full set, giving four types. Otherwise the singleton rank gives three standard choices. For $G=1$, at one available endpoint write a fixed singleton to force trivial symmetry. If $k=1$, at the other endpoint write the empty set, the full set or the same singleton. Otherwise use the three standard choices on singletons. Complete the remaining rows by \eqref{eq:ad}.
+
+\fpfbold{Primitive actions.}
+By the primitive case in the companion paper, $G$ is the full stabilizer of a family $\mathcal R$ of subsets or is given exactly by the indicator of one pointed-subset orbit. In the first case record membership in $\mathcal R$ with two standard values at each available internal rank. A constant layer uses any one standard value. Each rank gives three choices. If membership at rank $k$ is nonconstant we have missed one layer. Let $j$ be the last rank below $k$ with constant membership. Transitivity gives $1\le j<k$. For $j\le i<k$, write instead on the outside at rank $i$ the bits
+\[
+                 \one_{\{S\cup\{x\}\in\mathcal R\}},\qquad |S|=i,\quad x\notin S .
+\]
+These recover membership at ranks $j+1$ through $k$, and rank $j$ originally imposed no condition. The one-side count from the preceding subsection gives at least two choices at rank $j$. Each later rank used in the shift had nonconstant membership and hence at least two row orbits, giving three choices each.
+
+In the second case the pointed orbit lies at $|D|=j$, with $1\le j\le n-2$. Its indicator can be written outside at rank $j$ or inside at rank $j+1$, at least one of which is available. This rank gives at least two choices, and each other available internal rank gives three. In both cases each available endpoint may be empty or full, so there are at least
+\[
+ (2/3)\,2^p3^m\ \ge\ (8/3)3^{n-2}\ \ge\ q(n)
+\]
+types. Check $n=3$ directly and use the preceding estimate for $n\ge4$.
+
+\fpfbold{The four-point case.}
+If $G$ is transitive imprimitive and $n=4,k=2$, its order is four or eight. In order eight it is the full group preserving the partition into two pairs. Send each singleton to its blockmate. In order four it is regular abelian. Choose two generators $s,t$, allowing one to be the identity, and put $u(\{x\})=\{sx\}$, $u(V\setminus\{x\})=\{tx\}$. The full group is the centralizer of $G$, which equals $G$ since a permutation commuting with a regular group is determined by the image of one point. Use standard or empty values on all remaining rows as required by \eqref{eq:ad}, and apply Section~\ref{sec:count} for the count.
+
+\fpfbold{Encoding external parameters in local tables.}
+In the two remaining cases take $G\le W\le\Sym(V)$ and a $W$-invariant family of pairwise disjoint $d$-point blocks, $d<n$. For a block $X$ and $B\subseteq V\setminus X$ color the table positions on $X$ by
+\[
+      F_{X,B}(A,x)=G\cdot(A\cup B,x)
+          \qquad(A\subseteq X,\ x\in X).
+\]
+Its full color-preserving group $H_{X,B}$ is closed on positions because every color class is a union of its orbits. Suppose the parameters $(X,B)$ have a $G$-invariant coloring $\kappa$ with at most $q(d)$ colors such that its stabilizer in $W$ preserves every parameter orbit of $G$.
+
+For fixed $|B|$, choose a model for each conjugacy class of local groups $H_{X,B}$. By induction choose pairwise nonisomorphic local tables, one per parameter color, with reserved rank $k-|B|$ and full group equal to the model. Take one representative of each parameter orbit, select its table by color and relabel to obtain the actual group $H_{X,B}$. Transporting along $G$ gives tables $U_{X,B}$. The parameter stabilizer restricts to a subgroup of $H_{X,B}$ on $X$, so transport is well-defined. Write
+\[
+                     u(S)\cap X=U_{X,S\setminus X}(S\cap X).
+\]
+The written bits are $G$-invariant. Any $\sigma\in W$ preserving them induces isomorphisms of corresponding local tables, so it preserves $\kappa$. For each parameter choose $g\in G$ sending it to its image under $\sigma$. Then $(g^{-1}\sigma)|_X\in H_{X,B}$, so $\sigma$ preserves every original orbit on these positions. The reverse follows by $G$-equivariance.
+
+\fpfbold{Intransitive actions.}
+Take an invariant split $V=X\sqcup Z$ with $|X|\ge|Z|\ge1$ and $W=\Sym(X)\times\Sym(Z)$. Apply the construction first to the single block $X$. Its parameters are the subsets of $Z$. By the intersection lemma in $\Sym(Z)$, it suffices to mark at most $|Z|-1$ orbits individually and use a common color elsewhere, since $|Z|\le q(|X|)$. The group left in $W$ already preserves all subset orbits on $X$, by forgetting any mark $x\in X$ in the position $(A,x)$. Apply the same construction to $Z$ within this remaining group, using a constant parameter color.
+
+The stabilizer in $W$ is now $W\cap\wh G=G$. Rank $k$ has empty values. Each other internal row has nonempty output if it meets some block in a nonempty proper subset. The remaining rows are unions of whole blocks, each individually fixed by $W$. If one of them needs a nonempty value and is empty, replace its value by $V$ without changing the relative group.
+
+\fpfbold{Transitive imprimitive actions.}
+Choose a nontrivial block system with the fewest blocks. Each block has size $d\ge2$, the group $W$ preserves the system setwise and the induced action of $G$ on the blocks is primitive. The parameter-orbit coloring proposition of the companion paper provides $\kappa$. Call a parameter pure if $B$ is a union of entire blocks. We may require that pure parameters use at most two colors. Indeed, the group $B_0$ fixing each block fixes every pure parameter individually. Before dealing with block permutations in that proof, make $\kappa_0$ constantly $1$ on pure parameters. The final marking of size data or the index-two argument introduces at most one more color.
+
+Pure parameters and the others are separated by $W$, so we may select tables separately. For pure parameters with $k-|B|\ne0$ require also $U_{X,B}(\varnothing)\ne\varnothing$. Replace an empty value there by $X$. This preserves the full group and is at most two-to-one on isomorphism types. Since $q(d)\ge3$, at least two types remain, enough for the pure parameters.
+
+Write all blocks simultaneously. At rank $k$ the output is empty. At any other internal rank, a row meeting some block in a nonempty proper subset has nonempty output. If the row is a union of whole blocks, take any omitted block $X$. Its parameter is pure, its local input is empty and the local reserved rank is nonzero. Thus its output on that block is nonempty as well. We obtain a table satisfying \eqref{eq:ad} and exact within $W$.
+
+In these last two cases Section~\ref{sec:remove} removes the restriction to $W$, and Section~\ref{sec:count} supplies the isomorphism types. This completes the induction.
+\end{proof}
+
+\smallskip
+\noindent\fpfbold{Source and formal scope.}
+The direct criterion builds on Ziyu Zhou's Q2 problem and the NONO solution by 6.2astra. We give a single cyclic formula in place of successive orbit insertions. The first three sections use elementary group theory. The arbitrary-rank extension also uses the group-theoretic results of the companion FPF paper. With Lean and Mathlib 4.34.1, \texttt{nono\_iff} in \texttt{NONO.Main} proves the direct criterion. \texttt{NONO.Minimum} proves the prescribed-orbit theorem for maximal proper state stabilizers and both bounds, taking an exact FPF table for the upper bound. In \texttt{NONO.FreeRank}, \texttt{freeRank\_of\_witness} derives the extension formula of Theorem~\ref{thm:rank} from a witness in Lemma~\ref{lem:rank}, and the subsequent results give the fixed-family corollary. Theorems \texttt{freeRank\_of\_binary} and \texttt{freeRank\_of\_family} give the full extension for binary pointed colorings and ordinary families of subsets. The general existence induction in Lemma~\ref{lem:rank} has not been fully formalized.
+\end{document}

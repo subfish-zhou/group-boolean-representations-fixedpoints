@@ -1,8 +1,0 @@
-import PermGroupBoolean.Q2fpf.EndClRepresentability
-
-#print axioms PermGroupBoolean.Q2fpf.le_EndCl
-#print axioms PermGroupBoolean.Q2fpf.EndCl_le_of_representable
-#print axioms PermGroupBoolean.Q2fpf.EndCl_eq_of_representable
-#print axioms PermGroupBoolean.Q2fpf.outsider_EndCl_implies_not_representable
-#print axioms PermGroupBoolean.Q2fpf.exists_outsider_EndCl_implies_not_representable
-#print axioms PermGroupBoolean.Q2fpf.lt_EndCl_implies_not_representable

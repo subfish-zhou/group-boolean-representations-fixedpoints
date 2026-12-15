@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+% Self-contained source. Run XeLaTeX twice (TeX Live 2024 or later).
+\documentclass[UTF8,11pt,a4paper,scheme=plain,fontset=fandol]{ctexart}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{muted}{HTML}{475D6D}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={布尔映射的对称破缺不动点},pdfauthor={q2-research},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}布尔置换群与指定轨道}
+\fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad NONO}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\ctexset{section={format={\Large\bfseries\color{ink}},beforeskip=12pt,afterskip=6pt},
+subsection={format={\large\bfseries\color{teal}},beforeskip=9pt,afterskip=4pt}}
+\renewcommand{\tablename}{表}
+\setlength{\parindent}{2em}
+\linespread{1.08}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=2.2em}
+\raggedbottom
+\clubpenalty=6500
+\widowpenalty=6500
+\displaywidowpenalty=6500
+\newtheoremstyle{qstyle}{8pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{。}{.4em}{}
+\theoremstyle{qstyle}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{cor}[theorem]{推论}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\renewcommand{\qedsymbol}{\textcolor{teal}{$\square$}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\FPF}{\operatorname{FPF}}
+\newcommand{\NONO}{\operatorname{NONO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\coef}{\mathcal C}
+\newcommand{\old}{\mathcal O}
+\newcommand{\strip}{\mathcal D}
+\newcommand{\wh}{\widehat}
+\newcommand{\fpfbold}[1]{\textbf{\color{ink}#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\clG}{\widehat G}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\sffamily Q2\quad / \quad NONO \hfill 布尔置换群与指定轨道}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink}布尔映射的对称破缺不动点}\par
+\vspace{3pt}
+\noindent{\large\color{muted}直接判据、最小不动点数与任意一层的延拓}\par
+\vspace{3pt}
+\noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
+\smallskip
+
+设 $V$ 是有限非空集，$G\le\Sym(V)$。置换按直接像作用在布尔状态 $S\subseteq V$ 上。对一张表 $f:\Pow(V)\to\Pow(V)$，记
+\[
+ \Sym(f)=\{\sigma\in\Sym(V): f(\sigma S)=\sigma f(S)\ \text{对所有 }S\},
+ \qquad \Fix(f)=\{S:f(S)=S\}.
+\]
+$\Sym(f)=G$ 时称 $f$ 精确表示 $G$。记 $\A=\{S:gS=S\ \text{对每个 }g\in G\}$。若 $\Fix(f)=\varnothing$，称 $f$ 为 FPF 型。若 $\Fix(f)\ne\varnothing$ 且 $\Fix(f)\cap\A=\varnothing$，称它为 NONO 型。即每个不动点都被某个对称移动，该对称可以随不动点改变。
+
+\begin{theorem}[直接判据与指定轨道]\label{thm:nono}
+在原坐标集 $V$ 上，有
+\[
+ \boxed{\quad\NONO(G)\ \Longleftrightarrow\ G\ne1\ \text{且}\ \Rep(G).\quad}
+\]
+这里 $\Rep,\FPF,\NONO$ 分别表示存在普通、FPF 型、NONO 型的精确表示。
+
+更强地，设 $\FPF(G)$ 成立。任选状态 $a$，使 $K=G_a$ 在所有真状态稳定子中按包含关系极大。则存在单张表 $h$ 满足
+\[
+             \Sym(h)=G,\qquad \Fix(h)=G\cdot a .
+\]
+\end{theorem}
+
+这里 $G_a=\{g\in G:ga=a\}$，极大性只与其他状态稳定子比较。若 $G\ne1$，某个单点会被移动，因此这样的 $a$ 一定存在。第~\ref{sec:free} 节将去掉极大性假设，并允许指定同一秩上的任意不变子集族。直接证明的关键是让 $h$ 的对称在固定 $a$ 后也固定旧表中需要恢复的值。
+
+\section{从空集读出完全固定层}
+取任意精确表示 $f$。将 $\A$ 排成一个循环，以它的后继映射替换 $f$ 在 $\A$ 上的值，其他行不动，得到 $f_0$。$\A$ 含有两个不同的状态 $\varnothing,V$，故循环中没有不动点。又因 $G$ 逐点固定 $\A$，有 $G\le\Sym(f_0)$。
+
+每个坐标置换都固定空集。只要一张表在 $\A$ 上保留这个循环，它的每个对称就逐点固定空集的正向轨道，即整个 $\A$。对 $f_0$ 而言，这说明其对称保持 $\A$ 的补集，且在 $\A$ 上也与原表交换，因为 $f(\A)\subseteq\A$。故 $\Sym(f_0)=G$。
+
+若只求 NONO 存在性，且 $f_0$ 已有不动点，证明到此结束。否则 $f_0$ 为 FPF 型。若一开始就在证明指定轨道的结论，从精确 FPF 表出发做同一替换，$f_0$ 仍为 FPF 型。以下固定这样的 $f_0$ 和指定的 $a$。
+
+\section{固定一个状态能确定哪些状态}
+令
+\[
+ \B=\{S:K\le G_S\},\qquad \T=\{S:G_S=K\},\qquad F=G\cdot a .
+\]
+极大性给出 $\B=\A\sqcup\T$。又因 $G_S\le G_{f_0(S)}$，有 $f_0(\B)\subseteq\B$。
+我们构造在某个 $G$ 不变区域 $U\supseteq F$ 上的等变映射 $P:U\to U$，满足
+\begin{enumerate}[label=(\roman*)]
+\item $P$ 没有不动点，$P(a)=a^c$，且 $U=\bigcup_{k\ge0}G\cdot P^k(a)$。
+\item 每个 $P^k(a)$ 的稳定子都是 $K$。
+\item 若坐标置换逐点固定 $\A$ 及所有 $P^k(a)$，它就逐点固定 $\B$。
+\end{enumerate}
+记 $a^c=V\setminus a$，总有 $G_{a^c}=K$。以下两种情形给出全部构造。
+
+\subsection{补集与指定状态同轨}
+设 $qa=a^c$，其中 $q\in G$。取 $U=F$，$P(S)=S^c$。此时 $q$ 正规化 $K$，$q^2\in K$ 且 $q\notin K$。若 $B\in\B$ 且 $B\subseteq a$，则 $B\cup qB$ 同时被 $K$ 和 $q$ 固定，由极大性必属于 $\A$。因此
+\[
+                         B=a\cap(B\cup qB).
+\]
+在 $a^c$ 内同理。任意 $S\in\B$ 的两部分 $S\cap a,S\cap a^c$ 都可这样读出，故 (iii) 成立。这里允许 $a$ 包含任意多个 $K$ 的坐标轨道。
+
+\subsection{补集与指定状态不同轨}
+先证 $N=N_G(K)$ 满足 $N/K$ 循环。若 $N=K$，结论显然，取 $q=1$。以下在 $N\ne K$ 时任取 $q\in N\setminus K$ 来证明它。有一个坐标轨道 $D=K\cdot v$ 满足 $G_D=K$，因为 $a$ 是这些轨道的并且不属于 $\A$，而每条轨道的稳定子只能是 $K$ 或 $G$。集合 $\bigcup_{j\in\mathbb Z}q^jD$ 被 $K$ 和 $q$ 固定，故属于 $\A$。每个 $s\in N$ 将 $D$ 送到这个并中的一条 $K$ 轨道，即 $sD=q^jD$。于是 $s\in q^jK$。
+
+在 $U=G\cdot\T$ 中，每条 $G$ 轨道从 $\T$ 选一个代表，排成
+\[
+                     a_0=a,\quad a_1=a^c,\quad\ldots,\quad a_{m-1}.
+\]
+这里 $m\ge2$。对所有 $g\in G$ 同时定义
+\[
+ ga_0\longmapsto ga_1\longmapsto\cdots\longmapsto ga_{m-1}
+                         \longmapsto gqa_0 .
+\]
+各代表和 $qa_0$ 都有稳定子 $K$，所以公式良定义且等变。每一步改变轨道，故没有不动点。由于
+$P^{jm+i}(a)=q^ja_i$，从 $a$ 出发恰好遍历 $\T$。事实上 $ga_i$ 的稳定子为 $K$ 当且仅当 $g\in N$，有限循环群中用非负幂即可。故 (i)--(iii) 全部成立。
+
+\section{把整条轨道变成不动点}
+现在定义最终表 $h$ 和由它读出的辅助映射 $R$，
+\[
+ h(S)=
+ \begin{cases}
+ S&S\in F,\\
+ P(S)&S\in U\setminus F,\\
+ f_0(S)&S\notin U,
+ \end{cases}
+ \qquad
+ R(S)=\begin{cases}
+ S^c&h(S)=S,\\
+ h(S)&h(S)\ne S.
+ \end{cases}
+\]
+三个区域都在 $G$ 下不变，故 $G\le\Sym(h)$。直接可见 $\Fix(h)=F$，而 $K<G$ 给出 $F\cap\A=\varnothing$。由 (ii) 可知整个 $U$ 都与 $\A$ 不交，所以标记循环保留。
+
+任取 $\sigma\in\Sym(h)$。它保持 $F$，且与 $R$ 交换。由 $P(ga)=(ga)^c$ 得 $R|_U=P$。因此
+\[
+                   U=\bigcup_{k\ge0}R^k(F)
+\]
+也由 $h$ 唯一确定。若 $\sigma a=a$，则 $\sigma$ 固定所有 $P^k(a)$，再由标记循环和 (iii) 可知它逐点固定 $\B$。
+
+一般地，对 $x=gP^k(a)\in U$，取 $t\in G$ 使 $\sigma ga=ta$。置换 $t^{-1}\sigma g$ 是 $h$ 的对称且固定 $a$，故同时固定 $y=P^k(a)$ 和 $f_0(y)$。由此
+\[
+          f_0(\sigma x)=f_0(ty)=t f_0(y)=\sigma g f_0(y)=\sigma f_0(x).
+\]
+在 $U$ 外，$x$ 和 $\sigma x$ 都未改写，同一等式立即成立。于是 $\sigma\in\Sym(f_0)=G$。这就证明了精确性。反向判据来自 NONO 的定义，因为平凡群不能移动任何状态。\hfill\qedsymbol
+
+\section{任意指定一层}\label{sec:free}
+记 $V^{(k)}=\{S\subseteq V: |S|=k\}$，称为第 $k$ 层或秩 $k$。令
+\[
+ \wh G=\{\sigma\in\Sym(V):\ \forall S\subseteq V\ \forall x\in V\
+       \exists g\in G,\ (\sigma S,\sigma x)=(gS,gx)\}.
+\]
+这就是逐个保持表位轨道的群。按配套解答《布尔可表示群都有无不动点表示》，$\wh G=G\iff\Rep(G)\iff\FPF(G)$。结合定理~\ref{thm:nono} 已有
+\[
+ \boxed{\quad\NONO(G)\iff G\ne1\ \text{且}\ \wh G=G.\quad}
+\]
+实际上可以取消指定轨道时的稳定子极大条件，甚至预先留出整个秩。
+
+\begin{theorem}[任意一层的延拓]\label{thm:rank}
+设 $\wh G=G$。任选 $0\le k\le |V|$。在 $V^{(k)}$ 之外可以一次选定无不动点的表值 $w$，使得对\emph{任意}规则 $t:V^{(k)}\to\Pow(V)$，拼成的单张表都有
+\[
+ \boxed{\qquad h|_{V^{(k)}}=t,\quad h|_{\Pow(V)\setminus V^{(k)}}=w,
+      \qquad \Sym(h)=G\cap\Sym(t).\qquad}
+\]
+这里 $\Sym(t)$ 只在 $V^{(k)}$ 上检验等变性。特别地，每个 $G$ 等变的 $t$ 都给出完整群恰为 $G$ 的延拓。反过来，若任一层有上述性质，取 $t(S)=S^c$ 就得到精确 FPF 表，故 $\wh G=G$。
+\end{theorem}
+
+\begin{cor}[指定不动点集]\label{cor:family}
+设 $\wh G=G$。一族 $\mathcal F\subseteq V^{(k)}$ 能成为某张精确表示的全部不动点，当且仅当它是 $G$ 轨道之并。当 $\mathcal F$ 非空且与 $\A$ 不交时，所得表为 NONO 型。
+\end{cor}
+\begin{proof}
+必要性来自等变性。反之，在这一层内令 $t(S)=S$ 当 $S\in\mathcal F$，其余取 $t(S)=S^c$。定理~\ref{thm:rank} 保证层外没有别的不动点。
+\end{proof}
+
+\begin{cor}[所有达到最小值的不动点集]\label{cor:min}
+若 $G\ne1$ 且 $\wh G=G$，则
+\[
+   \min_{\substack{\Sym(h)=G\\ h\ \text{为 NONO 型}}}|\Fix(h)|
+        =\min_{a\notin\A}|G\cdot a|.
+\]
+使左端达到最小值的不动点集恰为右端的各条最短轨道。
+\end{cor}
+\begin{proof}
+不动点集是非空的 $G$ 轨道之并，其中每条轨道的长度都大于一。故下界成立，且取等时只能有一条最短轨道。每条这样的轨道都在单一秩上，可用推论~\ref{cor:family}。也可直接用定理~\ref{thm:nono}，因为由轨道--稳定子公式，最短轨道的状态稳定子在真状态稳定子中阶数最大。
+\end{proof}
+
+例如 $G=\langle(1234)\rangle$。把每个单点送到下一个单点，其余状态取补。这张表无不动点，完整群是该四循环的中心化子 $G$。两条对角线组成长度二的轨道，故最少只需两个不动点。还可保持单点规则不变，只把对角线、四条边或二者的并指定为不动点。这三种选择给出 $2,4,6$ 个不动点。
+
+不能把“任意一层”一概换成“任意两层”。三点循环群 $C_3$ 可用上述单点后继构造精确表示。若要求所有单点、二元集同时为不动点，由传递性可知两端点只能映到端点，结果每个坐标置换都是对称。
+
+\section{怎样留出一层}\label{sec:witness}
+以下证明定理~\ref{thm:rank}。记 $n=|V|$，下面允许 $k$ 为任意整数，以便在切片上归纳。对表 $u:\Pow(V)\to\Pow(V)$ 要求
+\begin{equation}\label{eq:ad}
+ u(S)=\varnothing\quad(|S|=k),\qquad
+ u(S)\ne\varnothing\quad(0<|S|<n,\ |S|\ne k).
+\end{equation}
+若 $k$ 超出范围，就没有第一项约束。两个端点 $\varnothing,V$ 除第一项外不受限制。记
+\[
+ q(1)=1,\qquad q(d)=1+2^{c(d)},\quad
+ c(d)=\begin{cases}d-1& 2\le d\le4,\\ \lfloor3d/2\rfloor-2&d\ge5.\end{cases}
+\]
+\begin{lemma}[留出一层的表]\label{lem:rank}
+若 $\wh G=G$，则对每个整数 $k$，满足 \eqref{eq:ad} 且完整群恰为 $G$ 的表至少有 $q(n)$ 个不同构类型。同构只允许重标坐标。
+\end{lemma}
+
+\begin{proof}[由引理~\ref{lem:rank} 推出定理~\ref{thm:rank}]
+取一张这样的表。在第 $k$ 层以外，若端点的值为空则改为 $V$，记所得表为 $v$。端点各自被所有置换固定，两种输出也一样，故完整群未变。令
+\[
+                   w(S)=S\triangle v(S)\qquad(|S|\ne k).
+\]
+层外 $v(S)$ 处处非空，故 $w$ 无不动点。对称差逐行可逆且与坐标置换交换，第 $k$ 层的 $v$ 又恒空，所以仅由层外 $w$ 确定的对称群已恰为 $G$。写入 $t$ 后，两个不变区域的对称条件同时成立就得到所列交群。
+\end{proof}
+
+\noindent\fpfbold{有精确二色着色时的短构造。}
+设 $c(x,D)\in\{0,1\}$ 是所有 $x\notin D$ 上的着色，完整保色群为 $G$。可以直接取
+\[
+ u(S)=\begin{cases}
+ S\cup\{x\notin S:c(x,S)=1\}& |S|< k,\\
+ \varnothing& |S|= k,\\
+ S^c\cup\{x\in S:c(x,S\setminus\{x\})=1\}& |S|> k.
+ \end{cases}
+\]
+当 $|D|<k$，在 $D$ 行的 $x$ 位可读回 $c(x,D)$。否则在 $D\cup\{x\}$ 行的 $x$ 位读回它。由此 $\Sym(u)=G$，且 \eqref{eq:ad} 直接成立。特别地，若 $G$ 是普通子集族 $\mathcal R$ 的完整稳定子，取 $c(x,D)=\one_{D\in\mathcal R}$ 即可。
+
+为处理一般情形并得到归纳所需的数量，引理~\ref{lem:rank} 用到配套 FPF 论文的保交引理、参数轨道着色命题和本原群分类及证书，因而沿用该文的文献依赖。下文把切片归纳中的着色换成满足 \eqref{eq:ad} 的表。定理~\ref{thm:nono} 的直接证明不需要这些结果。
+
+\subsection{去掉环境群的限制}\label{sec:remove}
+称 $|S|\ne k$ 的秩为可用秩。把每个可用秩 $i$ 上的表位 $(S,x)$ 分成内侧 $x\in S$ 和外侧 $x\notin S$，略去空侧。在一侧保留约束，是指要求置换保持这一侧所有值为 $1$ 的表位所成的集合。两侧分别等同于带标记子集 $(x,D)$ 的 $|D|=i-1,i$ 层，其中 $D=S\setminus\{x\}$。
+
+令 $W$ 为保持一个二分两侧各自不变的全群，或为保持某个非平凡等大分块的全群。设已有一张满足 \eqref{eq:ad} 的表，使 $\Sym(u)\cap W=G$。在这些表中取 $M=\Sym(u)$ 阶数最小者。对所有非空侧的约束用配套论文的保交引理，选取极小子族仍确定 $M$。所选至多 $n-1$ 侧。若 $G$ 传递，则 $M$ 也传递，至多 $n-2$ 侧就够了。
+
+\noindent\fpfbold{每个未选侧上的任意 $G$ 不变关系都由 $M$ 保持。}
+先把未选侧全部填满。要检验某个未选侧上的关系 $R$，在对侧非空值的行上把本侧改为 $R$ 的指示函数，其他行本侧仍填满。若是端点，则可直接写入 $R$。每次试验的表满足 \eqref{eq:ad}，完整群包含 $G$ 且包含于 $M$，因极小性必为 $M$。对侧若也未选，已经全满。若它被选中，可在另一次试验中把对侧逐位取反，保留同一约束。两次试验中允许写入 $R$ 的行各自被 $M$ 保持，且合起来覆盖该秩的每一行。这就证明了断言。
+
+二分情形中至少有 $2n-2>n-1$ 个可用侧。在未选侧上检验 $x$ 是否属于第一部分，得到 $M\le W$。传递非本原情形中，$1\le |D|\le n-2$ 的可用侧至少有 $2(n-2)-2$ 个。若 $n\ge5$，此数大于 $n-2$。当 $n=4$ 且 $k\ne2$ 时也至少有三个这样的侧。在其中一个未选侧上检验 $|D\cap X(x)|$ 的每个取值，$X(x)$ 表示含 $x$ 的块。对固定的 $x$，其余 $n-1$ 个点的同块指示向量由全部 $|D|$ 项和确定，因为交换一项可得所有坐标差，再用任一和即可。因此 $M$ 保持分块。两种情形都得到 $M=M\cap W=G$。四点且 $k=2$ 的传递非本原情形稍后直接处理。
+
+\subsection{各秩能提供多少种不同构的表}\label{sec:count}
+先设 $n\ge3$ 且 $G$ 非传递或传递非本原，并已有满足 \eqref{eq:ad} 的精确表。在该表中仍选极小的保交子族。设有 $m$ 个可用内部秩，$p$ 个可用端点，因而 $m+p\ge n$。设留零、一、两侧的内部秩数分别为 $a,b,e$，选中的端点数为 $z$。则
+\[
+       a+b+e=m,\qquad b+2e+z\le
+       \begin{cases}n-1& G\ \text{非传递},\\ n-2& G\ \text{传递}.\end{cases}
+\]
+只要每个秩的新规则都 $G$ 等变，且其对称必保持各项选中约束，完整群就仍是 $G$。在每个秩上用多重集
+\[
+              \big\{\!\big\{(|u(S)\cap S|,\,|u(S)\setminus S|):|S|=i\big\}\!\big\}
+\]
+区分同构类型。这些统计量按秩独立，故方案数可相乘。内部行的三种标准输出为 $S,S^c,V$。
+
+\fpfbold{选中一侧的内部秩。}
+若该侧在每一行都全空或全满，它给出一个非常量的行二分。任选两种标准输出按二分写入，便有三种方案。若有一行在该侧部分填充，则在整条行轨道上都是如此。把另一侧全部填满，或只在这条轨道上清空，已有两种方案。当该秩至少有两条行轨道时，先决定是否将选中侧整体取反，使其在这条轨道和另一条轨道上都非空。于是还可以在这两条轨道上同时清空自由侧，得到第三种方案。三种方案的自由侧总数各异。这个论证也适用于任何给定的单侧二色约束，常量约束可直接取三种标准输出。选中两侧的秩沿用原表。
+
+\fpfbold{没有选中侧的内部秩。}
+若有至少三条行轨道，把其中三条按固定次序分成连续三段，允许空段，分别赋予三种标准输出，其余轨道取第一种。轨道大小为正，由总数可恢复分界，故有 $\binom52=10$ 种。若可分成两个大小不等的非空不变部分，独立赋值便有九种。若恰有两条等大轨道，则有六种标准输出的多重集。此时只要有一行 $S$ 的集合稳定子 $G_S$ 在坐标上有至少三条轨道，就能在该行选一个非标准非空的 $G_S$ 不变输出，沿 $G$ 运输到整条行轨道，另一条行轨道任选一种标准输出。这又给出三种，总数至少九。
+
+若 $G$ 非传递，每个内部秩至少有两条行轨道，比较与一个不变部分的交数即可。将坐标分成两个非空不变部分，其中一部分至少有两点。取一行把这部分分开，则行稳定子至少有三条点轨道。因此上面的九种方案总可得到。每个自由端点还可写 $\varnothing,V$ 或一个非空真不变部分。于是总数至少为
+\[
+                       3^{2a+b+p-z}\ge 3^{2m+p-n+1}\ge3^{n-1}\ge q(n).
+\]
+
+若 $G$ 传递非本原，设非平凡分块的块大小为 $s$。对 $2\le i\le n-2$，考察 $S$ 内同块点对数。若为常数，则把 $S$ 中的点 $x$ 换为 $y$，可知两点的同块指示向量之差在其余 $n-2$ 点上的全部 $i-1$ 项和为零，故差恒为零。取不同块的 $x,y$ 及 $x$ 的同块伙伴就有矛盾。因此至少有两条行轨道。
+
+四点时，二元集按同块与否分成大小为二和四的两部分。设 $n\ge6$，取补后可设 $i\le n/2$。可选一行使 $G_S$ 至少有三条点轨道。若 $i=2$ 且 $s>2$，取同块两点，若 $i=s=2$，取异块两点，此时还有一整块未碰到。若 $3\le i\le s$，取两块分别含 $i-1$ 和 $1$ 个选中点。若 $i>s$，取一整块并使另一块仅取一部分，剩余各块可容纳其余点，例如依次填块，恰好填整时把最后填入的一块拆成 $s-1$ 和 $1$ 分给两块。各情形中 $S$ 或 $S^c$ 内都有点因所在块的交数不同而不能互换。
+
+故中间各秩同样有九种自由方案。对 $i=1,n-1$，可在单点、其同块伙伴、所有异块点三部分中任取非空的部分组合为输出。后两部分大小 $s-1,n-s$ 不等，故有七种不同的统计量。于是这两个秩中每个相对九种或三种的估计至多损失因子 $2/3$，这里 $7/9>2/3$。传递性使端点均未选中，每个有两种输出。故总数至少为
+\[
+  (2/3)^2\,2^p3^{2a+b}
+  \ \ge\ (2/3)^2\,2^p3^{2m-n+2}
+  \ \ge\ \frac{16}{9}3^{n-2}\ \ge\ q(n).
+\]
+最后一步直接验 $n=4,5,6$，以后每增加二，左边乘九，$q(n)$ 至多乘八。
+
+\subsection{切片与归纳的完成}\label{sec:complete}
+\begin{proof}[引理~\ref{lem:rank} 的证明]
+按 $n$ 作强归纳。$n=1$ 时显然。$n=2$ 时，若 $G=S_2$ 且 $k=1$，两个端点可独立取空或全，有四种。若 $k\ne1$，单点层的三种标准输出已足够。若 $G=1$，先在一个可用端点写固定的单点，迫使对称为恒等。$k=1$ 时另一端点可写空、全或同一单点，$k\ne1$ 时仍用单点层的三种标准输出。未指定的行按 \eqref{eq:ad} 补足即可。
+
+\fpfbold{本原作用。}
+按配套 FPF 论文的本原情形，$G$ 是某个子集族 $\mathcal R$ 的完整稳定子，或可由一条带标记子集轨道的指示函数精确给出。第一种情形中，在每个可用内部秩用三种标准输出中的两种记录是否属于 $\mathcal R$，常量层任选一种。每层都有三种方案。若第 $k$ 层的成员资格非常量，这样还漏掉一层。取 $k$ 以下最后一个成员资格恒定的秩 $j$，传递性给出 $1\le j<k$。对 $j\le i<k$，改在第 $i$ 层外侧写
+\[
+                 \one_{\{S\cup\{x\}\in\mathcal R\}},\qquad |S|=i,\quad x\notin S .
+\]
+这依次恢复第 $j+1$ 至第 $k$ 层的成员资格，而第 $j$ 层原无约束。上一小节的单侧计数表明第 $j$ 层至少有两种方案，其余被改写的秩因原来成员资格非常量，均有至少两条行轨道，故各有三种方案。
+
+第二种情形的标记轨道在 $|D|=j$，$1\le j\le n-2$。可在秩 $j$ 的外侧或秩 $j+1$ 的内侧写入其指示函数，二者至少一个可用。该秩有至少两种方案，其他内部可用秩各有三种。两种情形的端点各可取空或全，故均有至少
+\[
+ (2/3)\,2^p3^m\ \ge\ (8/3)3^{n-2}\ \ge\ q(n)
+\]
+种，$n=3$ 直接核对，$n\ge4$ 用上一小节的估计。
+
+\fpfbold{四点的特殊情形。}
+若 $G$ 传递非本原且 $n=4,k=2$，它的阶为四或八。阶八时它就是二二分块的全群，令每个单点输出其同块伙伴即可。阶四时它正则且交换，取两个生成元 $s,t$（允许一个为恒等），令
+$u(\{x\})=\{sx\}$、$u(V\setminus\{x\})=\{tx\}$。完整群为 $G$ 的中心化子，恰为 $G$，因为与正则群交换的置换由一个点的像确定。其余行用标准值或空值满足 \eqref{eq:ad}，再用第~\ref{sec:count} 小节计数。
+
+\fpfbold{把外部参数写进局部表。}
+余下两类作用中，考虑 $G\le W\le\Sym(V)$ 和一族由 $W$ 保持的两两不交的 $d$ 点块，$d<n$。对块 $X$ 和 $B\subseteq V\setminus X$，在 $X$ 上定义带颜色的表位
+\[
+      F_{X,B}(A,x)=G\cdot(A\cup B,x)
+          \qquad(A\subseteq X,\ x\in X).
+\]
+其完整保色群 $H_{X,B}$ 在表位上闭，因为每个色类是该群的轨道之并。设参数 $(X,B)$ 有至多 $q(d)$ 色的 $G$ 不变着色 $\kappa$，其在 $W$ 内的保色者逐个保持这些参数的 $G$ 轨道。
+
+在固定的 $|B|$ 下，对每类共轭的 $H_{X,B}$ 取模型。由归纳假设，为各个参数颜色选取两两不同构的局部表，局部留出的秩为 $k-|B|$，完整群恰为模型群。每条参数轨道选一代表，按颜色选表，重标至实际群 $H_{X,B}$，再沿 $G$ 运输，得到 $U_{X,B}$。参数稳定子在 $X$ 上的限制属于 $H_{X,B}$，所以运输良定义。写入
+\[
+                     u(S)\cap X=U_{X,S\setminus X}(S\cap X).
+\]
+所写位置由 $G$ 保持。在 $W$ 内保持它们的置换 $\sigma$ 必保持 $\kappa$，因为它给出对应局部表间的同构。对每个参数可取 $g\in G$ 将它送到与 $\sigma$ 相同的像。于是 $(g^{-1}\sigma)|_X\in H_{X,B}$，故 $\sigma$ 逐个保持这部分原始表位的 $G$ 轨道。反向来自 $G$ 等变性。
+
+\fpfbold{非传递作用。}
+取不变二分 $V=X\sqcup Z$，$|X|\ge|Z|\ge1$，$W=\Sym(X)\times\Sym(Z)$。先对单块 $X$ 作上述构造。参数为 $Z$ 的子集，用保交引理在 $\Sym(Z)$ 中至多单独标记 $|Z|-1$ 条子集轨道，其余共用一色，因 $|Z|\le q(|X|)$ 而可行。写完 $X$ 后，$W$ 中保持这些位置的群已经逐个保持 $X$ 上的子集轨道，因为可从表位 $(A,x)$ 忘掉任一标记 $x\in X$。在这个剩余群内对单块 $Z$ 作同样构造，常色即可。
+
+此时 $W$ 内的完整群为 $W\cap\wh G=G$。第 $k$ 层必写空，其余内部行只要在某一块上取非空真子集就有非空输出。余下的行是整块的并，都被 $W$ 逐点固定。若其中有应填非空而输出为空的行，将其值改为 $V$，不改变相对群。
+
+\fpfbold{传递非本原作用。}
+取块数最少的非平凡分块，每块大小为 $d\ge2$，$W$ 为保持分块的全群，块作用本原。配套论文的参数轨道着色命题给出所需 $\kappa$。称 $B$ 为整块之并的参数为纯参数。可以要求纯参数至多用两色。事实上，在该命题的证明中，逐块固定的群 $B_0$ 逐点固定纯参数，故在处理块置换之前，可把 $\kappa_0$ 在纯参数上统一改成颜色 $1$。最后的大小数据标记或指数二情形至多再引进一色。
+
+纯参数与其他参数在 $W$ 下分开，可分别选表。对纯参数，当 $k-|B|\ne0$ 时再要求 $U_{X,B}(\varnothing)\ne\varnothing$。若此行为空，就改为 $X$。该操作保持完整群，在同构类型上至多二对一。由于 $q(d)\ge3$，仍至少有两种类型，足以表示纯参数的颜色。
+
+现在同时写入所有块。每个第 $k$ 层的行必为空值。其余内部行若在某一块上取非空真子集，输出即非空。若该行是整块之并，取一个未被使用的块 $X$。它对应纯参数，局部输入为空集且局部留出的秩不为零，故该块上的输出仍非空。这样得到满足 \eqref{eq:ad} 且在 $W$ 内精确的表。
+
+最后对这两类作用用第~\ref{sec:remove} 小节消去 $W$ 的限制，再用第~\ref{sec:count} 小节得到所需的不同构类型数，归纳完成。
+\end{proof}
+
+\smallskip
+\noindent\fpfbold{来源与形式化。}
+直接判据源自 Ziyu Zhou 的 Q2 问题及 6.2astra 的 NONO 解答。本文用一个显式循环替代逐轨道插入。前三节只用初等群论。任意一层的延拓另用配套 FPF 论文的群论结果。Lean 4.34.1 与同版 Mathlib 工程中，\texttt{NONO.Main} 的 \texttt{nono\_iff} 证明直接判据。\texttt{NONO.Minimum} 证明稳定子极大时的指定轨道和最小值的上下界，上界显式接收精确 FPF 表。\texttt{NONO.FreeRank} 的 \texttt{freeRank\_of\_witness} 从引理~\ref{lem:rank} 的一个见证推出定理~\ref{thm:rank} 的延拓公式，并证明指定不动点族的推论。\texttt{freeRank\_of\_binary} 和 \texttt{freeRank\_of\_family} 完整证明上述二色和普通子集族情形。引理~\ref{lem:rank} 的一般存在性归纳尚未完整形式化。
+\end{document}

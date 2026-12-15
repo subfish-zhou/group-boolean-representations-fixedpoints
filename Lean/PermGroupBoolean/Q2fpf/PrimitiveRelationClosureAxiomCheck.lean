@@ -1,9 +1,0 @@
-import PermGroupBoolean.Q2fpf.PrimitiveRelationClosure
-
-open PermGroupBoolean.Q2fpf
-
-#print axioms Sym_relationDirectFPF_eq_relationStabilizer
-#print axioms FPFRepresentable_of_relationStabilizer_eq
-#print axioms EndCl_mem_outsideStab
-#print axioms preservesLabel_of_mem_EndCl
-#print axioms outsider_EndCl_implies_not_KActExact

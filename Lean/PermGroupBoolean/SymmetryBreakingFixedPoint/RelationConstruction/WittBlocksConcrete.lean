@@ -1,7 +1,0 @@
-/-
-Concrete Witt block families split by design size.
--/
-
-import PermGroupBoolean.SymmetryBreakingFixedPoint.RelationConstruction.WittBlocksConcrete.W24
-import PermGroupBoolean.SymmetryBreakingFixedPoint.RelationConstruction.WittBlocksConcrete.W23
-import PermGroupBoolean.SymmetryBreakingFixedPoint.RelationConstruction.WittBlocksConcrete.W22
