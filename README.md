@@ -6,7 +6,7 @@
 
 The representation theory of permutation groups by Boolean functions asks which subgroups of a symmetric group arise as the full invariance groups of functions on a Boolean cube. We investigate the corresponding problem for **Boolean systems**, whose transition functions map a Boolean cube to itself and whose symmetries permute input and output coordinates simultaneously.
 
-The main representation theorem gives a necessary and sufficient condition for an arbitrary finite permutation group to admit an exact Boolean representation: the only coordinate permutations preserving every orbit of the group on pointed subsets must be members of the group itself. Equivalently, it must be the intersection of the symmetry groups of a family of Boolean systems. Every such group admits a fixed-point-free representation on the original coordinate set, and at least $3^{n-1}$ pairwise nonisomorphic representations of this kind exist in degree $n$. The bound is sharp.
+The main representation theorem gives a necessary and sufficient condition for an arbitrary finite permutation group to admit an exact Boolean representation: the only coordinate permutations preserving every orbit of the group on pointed subsets must be members of the group itself. Equivalently, it must be the intersection of the symmetry groups of a family of Boolean systems. Every such group admits a fixed-point-free representation on the original coordinate set, and at least $`3^{n-1}`$ pairwise nonisomorphic representations of this kind exist in degree $n$. The bound is sharp.
 
 We also study the fixed-point structure of exact representations. Every nontrivial representable group admits a representation with a nonempty fixed-point set containing no globally invariant state. The minimum possible size of this set is the size of a shortest nontrivial orbit of the group on the Boolean cube. More generally, one entire Hamming rank can be reserved for an arbitrary equivariant rule without losing the ability to realize the group exactly.
 
@@ -16,7 +16,7 @@ These results address the two questions posed by Cao and Hsiung (2026). As an ap
 
 ### 1.1. Symmetry groups of Boolean functions
 
-Let $V$ be a finite coordinate set and let $S_V$ be its symmetric group. The classical representation problem considers scalar-valued Boolean functions
+Let $V$ be a finite coordinate set and let $`S_V`$ be its symmetric group. The classical representation problem considers scalar-valued Boolean functions
 
 ```math
 b:\{0,1\}^V\longrightarrow\{0,1\}.
@@ -42,7 +42,7 @@ f:\{0,1\}^V\longrightarrow\{0,1\}^V.
 
 Unlike the scalar-valued setting, the output coordinates are permuted as well as the input coordinates. Consequently, the appropriate symmetry condition is equivariance rather than invariance of a scalar value.
 
-Cao and Hsiung (2026), in [*Symmetry Groups of Boolean Self-referential Systems*](https://doi.org/10.1007/s10992-026-09846-6), studied this representation problem in connection with self-referential systems. They introduced the invariance preorder on Boolean states, established the nonrepresentability of the natural alternating group $A_n$ for $n\geq4$, and characterized maximally symmetric paradoxical systems.
+Cao and Hsiung (2026), in [*Symmetry Groups of Boolean Self-referential Systems*](https://doi.org/10.1007/s10992-026-09846-6), studied this representation problem in connection with self-referential systems. They introduced the invariance preorder on Boolean states, established the nonrepresentability of the natural alternating group $`A_n`$ for $`n\geq4`$, and characterized maximally symmetric paradoxical systems.
 
 Their concluding section (p. 660) asks for a necessary and sufficient algebraic condition for Boolean-system representability (Question 1), and for a comparison between ordinary representability and representability by the two types of paradoxical systems (Question 2).
 
@@ -52,14 +52,14 @@ The present work treats these questions as problems in the representation theory
 
 ### 2.1. Exact representation
 
-Let $V$ be nonempty and finite, $|V|=n$, and put $X=\mathcal P(V)$. We use the direct-image action of $S_V$ on $X$. For a Boolean system with transition function $f:X\to X$, define
+Let $V$ be nonempty and finite, $`\lvert V\rvert=n`$, and put $`X=\mathcal P(V)`$. We use the direct-image action of $`S_V`$ on $X$. For a Boolean system with transition function $`f:X\to X`$, define
 
 ```math
 \operatorname{Sym}(f)
 =\{\sigma\in S_V:\forall A\in X,\ f(\sigma A)=\sigma f(A)\}.
 ```
 
-For a subgroup $G\leq S_V$, write $\operatorname{Rep}(G)$ if there exists a total map $f:X\to X$ with $\operatorname{Sym}(f)=G$.
+For a subgroup $`G\leq S_V`$, write $`\operatorname{Rep}(G)`$ if there exists a total map $`f:X\to X`$ with $`\operatorname{Sym}(f)=G`$.
 
 The equality is an equality of actual coordinate subgroups, not merely abstract group isomorphism. Neither additional coordinates nor a change of the given permutation action is allowed. No invertibility, monotonicity, or bound on the syntactic complexity of the coordinate functions is assumed.
 
@@ -68,7 +68,7 @@ The equality is an equality of actual coordinate subgroups, not merely abstract 
 The values of $f$ are determined by the bits
 
 ```math
-b_f(A,x)=\mathbf 1_{x\in f(A)},\qquad (A,x)\in X\times V.
+b_f(A,x)=\mathbf{1}_{x\in f(A)},\qquad (A,x)\in X\times V.
 ```
 
 A coordinate permutation is a symmetry of $f$ precisely when it preserves this bit function under its simultaneous action on $A$ and $x$.
@@ -76,10 +76,13 @@ A coordinate permutation is a symmetry of $f$ precisely when it preserves this b
 Define the closure of $G$ on table positions by
 
 ```math
-\widehat G=\{\sigma\in S_V:\forall A\subseteq V\ \forall x\in V\ \exists g\in G,\ (\sigma A,\sigma x)=(gA,gx)\}.
+\begin{aligned}
+\widehat{G}=\bigl\{\sigma\in S_V:\;&\forall A\subseteq V\ \forall x\in V\ \exists g\in G,\\
+& (\sigma A,\sigma x)=(gA,gx)\bigr\}.
+\end{aligned}
 ```
 
-Thus $\widehat G$ is the subgroup preserving every individual $G$-orbit on table positions. The element $g$ may depend on the entire position $(A,x)$. Call $G$ *closed on table positions* if $\widehat G=G$.
+Thus $`\widehat G`$ is the subgroup preserving every individual $G$-orbit on table positions. The element $g$ may depend on the entire position $(A,x)$. Call $G$ *closed on table positions* if $`\widehat G=G`$.
 
 Equivalently, it suffices to consider the pointed subsets
 
@@ -87,19 +90,19 @@ Equivalently, it suffices to consider the pointed subsets
 E(V)=\{(x,D):x\in V,\ D\subseteq V\setminus\{x\}\}.
 ```
 
-The two kinds of positions, those with $x\notin A$ and those with $x\in A$, are each equivariantly identifiable with $E(V)$.
+The two kinds of positions, those with $`x\notin A`$ and those with $`x\in A`$, are each equivariantly identifiable with $E(V)$.
 
 ### 2.3. Relation to the classical problem
 
 | | Scalar Boolean function | Boolean system |
 |---|---|---|
-| Map | $\mathcal P(V)\to\{0,1\}$ | $\mathcal P(V)\to\mathcal P(V)$ |
-| Symmetry | $b(\sigma A)=b(A)$ | $f(\sigma A)=\sigma f(A)$ |
+| Map | $`\mathcal P(V)\to\{0,1\}`$ | $`\mathcal P(V)\to\mathcal P(V)`$ |
+| Symmetry | $`b(\sigma A)=b(A)`$ | $`f(\sigma A)=\sigma f(A)`$ |
 | Relevant positions | Subsets | Pointed subsets |
 | Orbit closure | Preserves each subset orbit | Preserves each pointed-subset orbit |
 | Fixed-point questions | Not intrinsic to the representation | Part of the representation theory |
 
-Every relation group is Boolean-system representable: for a scalar function $b$, set $f(A)=V$ when $b(A)=1$, and $f(A)=\varnothing$ otherwise. Then $\operatorname{Sym}(f)=\operatorname{Inv}(b)$.
+Every relation group is Boolean-system representable: for a scalar function $b$, set $f(A)=V$ when $b(A)=1$, and $`f(A)=\varnothing`$ otherwise. Then $`\operatorname{Sym}(f)=\operatorname{Inv}(b)`$.
 
 The converse fails already in degree three. Pointing a subset retains information about the relative position of a distinguished coordinate that the subset alone cannot express.
 
@@ -107,12 +110,12 @@ The converse fails already in degree three. Pointing a subset retains informatio
 
 ### 3.1. An exact algebraic criterion
 
-**Theorem (Boolean Representation and Fixed-Point-Free Representation).** For every permutation group $G\leq S_V$ on a nonempty finite coordinate set, the following conditions are equivalent:
+**Theorem (Boolean Representation and Fixed-Point-Free Representation).** For every permutation group $`G\leq S_V`$ on a nonempty finite coordinate set, the following conditions are equivalent:
 
-1. $\widehat G=G$.
+1. $`\widehat G=G`$.
 2. $G$ is the intersection of the full symmetry groups of a family of Boolean systems on $V$.
 3. $G$ is the full symmetry group of a single Boolean system on $V$.
-4. There exists a total Boolean map $h:X\to X$ such that
+4. There exists a total Boolean map $`h:X\to X`$ such that
 
 ```math
 \operatorname{Sym}(h)=G,\qquad h(A)\neq A\quad\text{for every }A\subseteq V.
@@ -124,19 +127,19 @@ In particular, the paper theorem gives the uniform criterion
 \boxed{\operatorname{Rep}(G)\ \Longleftrightarrow\ \widehat G=G\ \Longleftrightarrow\ \operatorname{FPF}(G).}
 ```
 
-Here $\operatorname{FPF}(G)$ denotes exact representability by a fixed-point-free map. The criterion applies to all finite permutation actions, including nontransitive and imprimitive ones. It is a necessary-and-sufficient test, not an enumeration of abstract group isomorphism types or a claim that every action is representable.
+Here $`\operatorname{FPF}(G)`$ denotes exact representability by a fixed-point-free map. The criterion applies to all finite permutation actions, including nontransitive and imprimitive ones. It is a necessary-and-sufficient test, not an enumeration of abstract group isomorphism types or a claim that every action is representable.
 
-For any explicitly given finite action, the criterion can be checked by computing its orbits on $E(V)$ and their common setwise stabilizer in $S_V$. This avoids searching over all $2^{n2^n}$ Boolean tables; it does not imply a polynomial-time decision procedure.
+For any explicitly given finite action, the criterion can be checked by computing its orbits on $E(V)$ and their common setwise stabilizer in $`S_V`$. This avoids searching over all $`2^{n2^n}`$ Boolean tables; it does not imply a polynomial-time decision procedure.
 
 ### 3.2. The Three-Color Theorem
 
-**Theorem (Three Colors).** Every group $G\leq S_V$ closed on table positions is the full color-preserving group of at least $3^n$ pairwise nonisomorphic colorings
+**Theorem (Three Colors).** Every group $`G\leq S_V`$ closed on table positions is the full color-preserving group of at least $`3^n`$ pairwise nonisomorphic colorings
 
 ```math
 c:E(V)\longrightarrow\{0,1,2\}.
 ```
 
-A color-preserving permutation satisfies $c(\sigma x,\sigma D)=c(x,D)$ for every pointed subset. Isomorphisms relabel coordinates; they do not relabel the colors.
+A color-preserving permutation satisfies $`c(\sigma x,\sigma D)=c(x,D)`$ for every pointed subset. Isomorphisms relabel coordinates; they do not relabel the colors.
 
 This is the main existence theorem of the first paper. It converts the potentially large family of orbit conditions into a single coloring with just three available labels.
 
@@ -148,52 +151,52 @@ This is the main existence theorem of the first paper. It converts the potential
 3^{n-1}
 ```
 
-pairwise nonisomorphic exact fixed-point-free Boolean representations. The lower bound is attained by $S_V$.
+pairwise nonisomorphic exact fixed-point-free Boolean representations. The lower bound is attained by $`S_V`$.
 
-For the full symmetric group, the endpoint states $\varnothing$ and $V$ must be exchanged. For a nonempty proper subset $A$, equivariance permits four possible outputs, $\varnothing$, $V$, $A$, and $A^c$. Excluding $A$ leaves three choices, independently for each of the $n-1$ internal ranks. Thus the number of exact FPF representations of $S_V$ is exactly $3^{n-1}$.
+For the full symmetric group, the endpoint states $`\varnothing`$ and $V$ must be exchanged. For a nonempty proper subset $A$, equivariance permits four possible outputs, $`\varnothing`$, $V$, $A$, and $`A^c`$. Excluding $A$ leaves three choices, independently for each of the $n-1$ internal ranks. Thus the number of exact FPF representations of $`S_V`$ is exactly $`3^{n-1}`$.
 
 ## 4. Examples and Nonexamples
 
 ### 4.1. Cyclic groups and the extra expressive power of Boolean systems
 
-Let $r=(1\ 2\ \cdots\ n)$ and $n\geq2$. Define
+Let $`r=(1\ 2\ \cdots\ n)`$ and $`n\geq2`$. Define
 
 ```math
 h(A)=\begin{cases}
 \{r(i)\},&A=\{i\},\\
-V\setminus A,&|A|\neq1.
+V\setminus A,&\lvert A\rvert\neq1.
 \end{cases}
 ```
 
-The map has no fixed points. A permutation commutes with $h$ exactly when it commutes with $r$ on singletons, since the complement rule commutes with every coordinate permutation. The centralizer of an $n$-cycle in $S_n$ is the cyclic group it generates. Hence
+The map has no fixed points. A permutation commutes with $h$ exactly when it commutes with $r$ on singletons, since the complement rule commutes with every coordinate permutation. The centralizer of an $n$-cycle in $`S_n`$ is the cyclic group it generates. Hence
 
 ```math
 \operatorname{Sym}(h)=\langle r\rangle=C_n.
 ```
 
-In particular, $C_3=A_3$ is Boolean-system representable, although $C_3$ and $S_3$ have identical orbits on all subsets of three points. No scalar-valued function on those subsets, even with an arbitrary finite range, distinguishes the two groups.
+In particular, $`C_3=A_3`$ is Boolean-system representable, although $`C_3`$ and $`S_3`$ have identical orbits on all subsets of three points. No scalar-valued function on those subsets, even with an arbitrary finite range, distinguishes the two groups.
 
 ### 4.2. Symmetric and alternating groups
 
-For the natural action of $S_n$, the complement map $h(A)=A^c$ gives a fixed-point-free exact representation.
+For the natural action of $`S_n`$, the complement map $`h(A)=A^c`$ gives a fixed-point-free exact representation.
 
-For the natural action of $A_n$ with $n\geq4$, any table position has a stabilizer in $S_n$ containing an odd permutation: after marking one coordinate, at least two of the remaining $n-1$ coordinates have the same Boolean value. Transposing them fixes the position. Consequently $A_n$ and $S_n$ have the same orbits on table positions, and
+For the natural action of $`A_n`$ with $`n\geq4`$, any table position has a stabilizer in $`S_n`$ containing an odd permutation: after marking one coordinate, at least two of the remaining $n-1$ coordinates have the same Boolean value. Transposing them fixes the position. Consequently $`A_n`$ and $`S_n`$ have the same orbits on table positions, and
 
 ```math
 \widehat{A_n}=S_n\neq A_n\qquad(n\geq4).
 ```
 
-Thus $A_n$ is not representable in its natural degree-$n$ action. This recovers the main nonrepresentability result of Cao and Hsiung from the closure viewpoint. The case $A_3=C_3$ is genuinely different.
+Thus $`A_n`$ is not representable in its natural degree-$n$ action. This recovers the main nonrepresentability result of Cao and Hsiung from the closure viewpoint. The case $`A_3=C_3`$ is genuinely different.
 
 ### 4.3. Relation groups, regular actions, and concrete versus abstract groups
 
 Every relation group is representable, including the dihedral group of a polygon in its action on the vertices: the polygon's edge family is an unordered relation with precisely that automorphism group.
 
-Every finite **regular** permutation group is also closed on table positions. Indeed, preserving the orbits of positions of the form $(\{a\},b)$ entails preserving all orbits on ordered pairs. Identify a regular action with left multiplication on a finite group $H$. If $\sigma$ preserves these orbits, then for each $b\in H$ the pair $(\sigma(e),\sigma(b))$ is a left translate of $(e,b)$; hence $\sigma(b)=\sigma(e)b$. Thus $\sigma$ itself is a left translation. The representation criterion now applies.
+Every finite **regular** permutation group is also closed on table positions. Indeed, preserving the orbits of positions of the form $`(\{a\},b)`$ entails preserving all orbits on ordered pairs. Identify a regular action with left multiplication on a finite group $H$. If $`\sigma`$ preserves these orbits, then for each $`b\in H`$ the pair $`(\sigma(e),\sigma(b))`$ is a left translate of $(e,b)$; hence $`\sigma(b)=\sigma(e)b`$. Thus $`\sigma`$ itself is a left translation. The representation criterion now applies.
 
-In particular, the regular actions of $C_3,C_4,C_5$ and the Klein four group $C_2\times C_2$ are all Boolean-system representable, despite being the four exceptions to scalar Boolean-function representability among regular permutation groups (Grech 2010).
+In particular, the regular actions of $`C_3,C_4,C_5`$ and the Klein four group $`C_2\times C_2`$ are all Boolean-system representable, despite being the four exceptions to scalar Boolean-function representability among regular permutation groups (Grech 2010).
 
-Every finite abstract group therefore admits a Boolean-system representation in its regular action. This does not contradict the negative result for alternating groups in their natural actions: for example, the natural four-point action of $A_4$ is not representable, whereas its regular twelve-point action is representable by the criterion.
+Every finite abstract group therefore admits a Boolean-system representation in its regular action. This does not contradict the negative result for alternating groups in their natural actions: for example, the natural four-point action of $`A_4`$ is not representable, whereas its regular twelve-point action is representable by the criterion.
 
 ### 4.4. Further examples from the finite certificates
 
@@ -201,15 +204,15 @@ The first paper includes the following more specialized examples in the indicate
 
 | Group | Degree | Boolean-system representable? |
 |---|---:|---|
-| $\mathrm{AGL}(1,5)$ | 5 | Yes |
-| $\mathrm{AGL}(1,8)$ | 8 | Yes |
-| $\mathrm{A}\Gamma\mathrm{L}(1,8)$ | 8 | Yes |
-| $\mathrm{AGL}(1,9)$ | 9 | Yes |
-| $\mathrm{ASL}(2,3)$ | 9 | Yes |
-| $\mathrm{P}\Gamma\mathrm{L}(2,8)$ | 9 | Yes |
-| $\mathrm{PGL}(2,5)$ | 6 | No; same position orbits as $S_6$ |
-| $\mathrm{PSL}(2,8)$ | 9 | No; same position orbits as $\mathrm{P}\Gamma\mathrm{L}(2,8)$ |
-| $\mathrm{PGL}(2,9)$ | 10 | No; same position orbits as $\mathrm{P}\Gamma\mathrm{L}(2,9)$ |
+| $`\mathrm{AGL}(1,5)`$ | 5 | Yes |
+| $`\mathrm{AGL}(1,8)`$ | 8 | Yes |
+| $`\mathrm{A}\Gamma\mathrm{L}(1,8)`$ | 8 | Yes |
+| $`\mathrm{AGL}(1,9)`$ | 9 | Yes |
+| $`\mathrm{ASL}(2,3)`$ | 9 | Yes |
+| $`\mathrm{P}\Gamma\mathrm{L}(2,8)`$ | 9 | Yes |
+| $`\mathrm{PGL}(2,5)`$ | 6 | No; same position orbits as $`S_6`$ |
+| $`\mathrm{PSL}(2,8)`$ | 9 | No; same position orbits as $`\mathrm{P}\Gamma\mathrm{L}(2,8)`$ |
+| $`\mathrm{PGL}(2,9)`$ | 10 | No; same position orbits as $`\mathrm{P}\Gamma\mathrm{L}(2,9)`$ |
 
 See [FPF/Certificates.lean](FPF/Certificates.lean) and the appendix of the [FPF manuscript](FPF/strong-fpf-en.pdf) for the coordinate conventions and finite tests. These entries report the manuscript's certificates rather than a new independent kernel verification.
 
@@ -224,7 +227,7 @@ For an exact representative $f$ of $G$, put
 \qquad X^G=\{A\subseteq V:\forall g\in G,\ gA=A\}.
 ```
 
-Call such a map symmetry-breaking if $\operatorname{Fix}(f)$ is nonempty and disjoint from $X^G$. This is the condition called NONO in the companion manuscript and the Lean development.
+Call such a map symmetry-breaking if $`\operatorname{Fix}(f)`$ is nonempty and disjoint from $`X^G`$. This is the condition called NONO in the companion manuscript and the Lean development.
 
 **Theorem (Direct Criterion).** On the same coordinate set,
 
@@ -240,7 +243,7 @@ The direct proof is independent of the Three-Color Theorem and uses elementary f
 
 ### 5.2. Prescribed orbits and the sharp minimum
 
-For a state $a\in X$, let $G_a=\{g\in G:ga=a\}$ denote its setwise stabilizer. If an exact FPF representation exists and $G_a$ is maximal by inclusion among proper state stabilizers, there is an exact map $h$ with
+For a state $`a\in X`$, let $`G_a=\{g\in G:ga=a\}`$ denote its setwise stabilizer. If an exact FPF representation exists and $`G_a`$ is maximal by inclusion among proper state stabilizers, there is an exact map $h$ with
 
 ```math
 \operatorname{Fix}(h)=G\cdot a.
@@ -249,23 +252,23 @@ For a state $a\in X$, let $G_a=\{g\in G:ga=a\}$ denote its setwise stabilizer. I
 For a nontrivial representable group the minimum number of fixed points of a symmetry-breaking representation is therefore
 
 ```math
-\min_{\substack{\operatorname{Sym}(h)=G\\h\text{ of type NONO}}}|\operatorname{Fix}(h)|
-=\min_{a\notin X^G}|G\cdot a|.
+\min_{\substack{\operatorname{Sym}(h)=G\\h\text{ of type NONO}}}\lvert \operatorname{Fix}(h)\rvert
+=\min_{a\notin X^G}\lvert G\cdot a\rvert.
 ```
 
 The minimizing fixed-point sets are exactly the shortest nontrivial orbits on the Boolean cube. Every fixed-point set is a union of $G$-orbits by equivariance, giving the lower bound. The prescribed-orbit theorem gives the matching upper bound using a state with a largest proper state stabilizer.
 
-For $S_n$ with $n\geq2$, the minimum is $n$. For the natural cyclic action of $C_n$ with $n\geq2$, it is the smallest prime divisor of $n$: orbit sizes divide $n$, and a coset of a subgroup of prime index has that index as its orbit size.
+For $`S_n`$ with $`n\geq2`$, the minimum is $n$. For the natural cyclic action of $`C_n`$ with $`n\geq2`$, it is the smallest prime divisor of $n$: orbit sizes divide $n$, and a coset of a subgroup of prime index has that index as its orbit size.
 
 ### 5.3. Extension on any one Hamming rank
 
 Write
 
 ```math
-X_k=\{A\subseteq V:|A|=k\},\qquad 0\leq k\leq n.
+X_k=\{A\subseteq V:\lvert A\rvert=k\},\qquad 0\leq k\leq n.
 ```
 
-**Theorem (One-Rank Extension).** Suppose $\widehat G=G$. For any rank $k$, one can choose a fixed-point-free rule $w$ on $X\setminus X_k$ such that for **every** map $t:X_k\to X$, the combined table
+**Theorem (One-Rank Extension).** Suppose $`\widehat G=G`$. For any rank $k$, one can choose a fixed-point-free rule $w$ on $`X\setminus X_k`$ such that for **every** map $`t:X_k\to X`$, the combined table
 
 ```math
 h(A)=\begin{cases}t(A),&A\in X_k,\\w(A),&A\notin X_k\end{cases}
@@ -277,13 +280,13 @@ satisfies
 \boxed{\operatorname{Sym}(h)=G\cap\operatorname{Sym}(t).}
 ```
 
-Here $\operatorname{Sym}(t)$ tests equivariance on rank $k$ alone. The rule $w$ is chosen independently of $t$. Thus any $G$-equivariant rule on that rank extends to an exact representative of $G$. Conversely, the property for even one rank implies closure on table positions.
+Here $`\operatorname{Sym}(t)`$ tests equivariance on rank $k$ alone. The rule $w$ is chosen independently of $t$. Thus any $G$-equivariant rule on that rank extends to an exact representative of $G$. Conversely, the property for even one rank implies closure on table positions.
 
-In particular, a family $\mathcal F\subseteq X_k$ occurs as the entire fixed-point set of an exact representative of a closed group if and only if $\mathcal F$ is a union of $G$-orbits. Use the identity on $\mathcal F$ and complementation on the remaining states of that rank.
+In particular, a family $`\mathcal F\subseteq X_k`$ occurs as the entire fixed-point set of an exact representative of a closed group if and only if $`\mathcal F`$ is a union of $G$-orbits. Use the identity on $`\mathcal F`$ and complementation on the remaining states of that rank.
 
-### 5.4. Example: $C_4$ and a limit of the extension theorem
+### 5.4. Example: $`C_4`$ and a limit of the extension theorem
 
-For $G=\langle(1234)\rangle$, the rank-two states consist of two orbits:
+For $`G=\langle(1234)\rangle`$, the rank-two states consist of two orbits:
 
 ```math
 \begin{aligned}
@@ -294,7 +297,7 @@ O_2&=\{\{1,2\},\{2,3\},\{3,4\},\{1,4\}\}.
 
 The singleton successor rule from §4.1 retains the exact cyclic group. We may fix just the diagonals, just the edges, or both orbits, complementing the remaining nonsingleton states. The resulting exact representations have respectively $2$, $4$, and $6$ fixed points. The minimum is $2$.
 
-The arbitrary-rank theorem cannot simply be extended to two arbitrary ranks simultaneously. On three points, if every singleton and every pair is fixed and the transition function is $C_3$-equivariant, the two endpoint states can only map to endpoint states. Every coordinate permutation then commutes with the entire table, so its full symmetry group is $S_3$, not $C_3$.
+The arbitrary-rank theorem cannot simply be extended to two arbitrary ranks simultaneously. On three points, if every singleton and every pair is fixed and the transition function is $`C_3`$-equivariant, the two endpoint states can only map to endpoint states. Every coordinate permutation then commutes with the entire table, so its full symmetry group is $`S_3`$, not $`C_3`$.
 
 ## 6. Application to Self-Reference and Semantic Paradoxes
 
@@ -304,34 +307,37 @@ A finite Boolean self-referential system has equations of the form
 \delta_i\equiv F_i(T\ulcorner\delta_1\urcorner,\ldots,T\ulcorner\delta_n\urcorner),\qquad 1\leq i\leq n,
 ```
 
-where each $F_i$ is a Boolean formula. Its transition function is the vector of the coordinate functions $F_i$. A consistent classical truth assignment corresponds to a fixed point of this transition function. Conversely, a Boolean table can be expressed by Boolean coordinate formulas and realized as a self-referential system using diagonalization (Cao–Hsiung 2026, §§2–3).
+where each $`F_i`$ is a Boolean formula. Its transition function is the vector of the coordinate functions $`F_i`$. A consistent classical truth assignment corresponds to a fixed point of this transition function. Conversely, a Boolean table can be expressed by Boolean coordinate formulas and realized as a self-referential system using diagonalization (Cao–Hsiung 2026, §§2–3).
 
 A **Boolean paradox** has no fixed point. Therefore the FPF criterion answers the Boolean-paradox part of Question 2: every representable finite permutation group has a Boolean-paradox representative on its original coordinates.
 
 The **no-no type paradox** of Cao–Hsiung (Definition 8 and Proposition 6) uses the stronger quantifier order
 
 ```math
-\operatorname{Fix}(f)\neq\varnothing,\qquad
-\exists\sigma\in\operatorname{Sym}(f)\setminus\{1\}\ \forall A\in\operatorname{Fix}(f),\ \sigma A\neq A.
+\begin{gathered}
+\operatorname{Fix}(f)\neq\varnothing,\\
+\exists\sigma\in\operatorname{Sym}(f)\setminus\{1\}\ \forall A\in\operatorname{Fix}(f),\\
+\sigma A\neq A.
+\end{gathered}
 ```
 
 The manuscript's NONO condition only requires that each fixed point be moved by some group element, which may depend on that point. These conditions are not identical. Nevertheless, the original existence question follows from the paper results:
 
-Choose a nontrivial orbit $O=G\cdot a$ with maximal proper state stabilizer, and apply the FPF and prescribed-orbit theorems to obtain $\operatorname{Fix}(h)=O$ and $\operatorname{Sym}(h)=G$. By the orbit-counting lemma,
+Choose a nontrivial orbit $`O=G\cdot a`$ with maximal proper state stabilizer, and apply the FPF and prescribed-orbit theorems to obtain $`\operatorname{Fix}(h)=O`$ and $`\operatorname{Sym}(h)=G`$. By the orbit-counting lemma,
 
 ```math
-\frac{1}{|G|}\sum_{g\in G}|\operatorname{Fix}_O(g)|=1.
+\frac{1}{\lvert G\rvert}\sum_{g\in G}\lvert \operatorname{Fix}_O(g)\rvert=1.
 ```
 
-Since the identity fixes all $|O|>1$ points, some $g\in G$ fixes no point of $O$. This single element moves every fixed point of $h$, as required by the original definition.
+Since the identity fixes all $`\lvert O\rvert>1`$ points, some $`g\in G`$ fixes no point of $O$. This single element moves every fixed point of $h$, as required by the original definition.
 
 Thus the consequences for Cao–Hsiung's two questions, at the level of the paper proofs, are
 
 | Representation type | Necessary and sufficient condition |
 |---|---|
-| Boolean system | $\widehat G=G$ |
-| Boolean paradox | $\widehat G=G$ |
-| No-no type paradox (original definition) | $\widehat G=G$ and $G\neq1$ |
+| Boolean system | $`\widehat G=G`$ |
+| Boolean paradox | $`\widehat G=G`$ |
+| No-no type paradox (original definition) | $`\widehat G=G`$ and $`G\neq1`$ |
 
 The trivial group is representable but cannot be a no-no type paradox symmetry group, since it has no nonidentity element. The stronger no-no conclusion above is a mathematical corollary; it is not identified with the weaker Lean definition or claimed as a separately formalized endpoint.
 
@@ -365,13 +371,13 @@ Empty outputs can be repaired in complementary pairs in a way that allows the or
 h(A)=A\triangle v(A)
 ```
 
-is fixed-point-free because every $v(A)$ is nonempty. Symmetric difference commutes with coordinate permutations and is reversible, so $\operatorname{Sym}(h)=G$.
+is fixed-point-free because every $v(A)$ is nonempty. Symmetric difference commutes with coordinate permutations and is reversible, so $`\operatorname{Sym}(h)=G`$.
 
 The only ambiguity relevant to counting is an endpoint tag with at most three possible original values. This yields the sharp lower bound from the Three-Color Theorem.
 
 ### 7.3. A direct construction for symmetry-breaking fixed points
 
-Starting with an exact representative, the fully invariant states $X^G$ are arranged into a cycle recoverable from the orbit of $\varnothing$. This eliminates fixed points from $X^G$ while preserving the group.
+Starting with an exact representative, the fully invariant states $`X^G`$ are arranged into a cycle recoverable from the orbit of $`\varnothing`$. This eliminates fixed points from $`X^G`$ while preserving the group.
 
 If there are no remaining fixed points, a maximal proper state stabilizer $K$ is chosen. Its fixed states decompose as
 
