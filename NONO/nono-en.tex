@@ -8,7 +8,7 @@
 \definecolor{teal}{HTML}{006D68}
 \definecolor{muted}{HTML}{475D6D}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
- pdftitle={Symmetry-breaking fixed points of Boolean maps},pdfauthor={q2-research},bookmarksnumbered=true}
+ pdftitle={Symmetry-breaking fixed points of Boolean maps},pdfauthor={group-boolean-representations-fixedpoints},bookmarksnumbered=true}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}Prescribed orbits on the Boolean cube}
 \fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad NONO}
@@ -86,7 +86,7 @@ An exact representation $f$ is of strong NONO type if
 A single element must move every fixed point. The pointwise version allows $g$ to depend on $S$, requiring $\Fix(f)$ to be nonempty and disjoint from $\A$. Write $\NONO(G)$ and $\NONO_{\rm pt}(G)$ for the two existence assertions.
 
 \begin{theorem}[Strong NONO criterion]\label{thm:nono}
-Let $\wh G$ be the group preserving every orbit on table positions, given by
+Let $\wh G$ preserve every orbit on table positions, that is,
 \[
  \wh G=\{\sigma\in\Sym(V):\ \forall S\subseteq V\ \forall x\in V\
        \exists g\in G,\ (\sigma S,\sigma x)=(gS,gx)\}.
@@ -166,7 +166,7 @@ replace $|S|=k$ by $\mathcal F$, and use the third rule elsewhere. The antichain
 Replace empty outputs by $V$ only outside $\mathcal F$ and take symmetric differences on all rows to obtain $h_{\mathcal F}$. Its fixed points are exactly $\mathcal F$. Any isomorphism transports the fixed-point sets and hence the corresponding lower regions $L$. The internal rows can be inverted directly. Each endpoint is fixed by relabeling and falls in corresponding regions for the two tables. Its original output is therefore the same in both tables. The only possible change there replaces the empty set by the full set, leaving the isomorphism condition intact. Thus the isomorphism preserves $c$ and belongs to $G$. The converse follows from the formulas.
 \end{proof}
 
-For $\wh G=G$, an antichain is the entire fixed-point set of some exact representation precisely when it is a union of $G$-orbits. For a nonempty union the strong condition also requires a common derangement on those orbits.
+An antichain can therefore be the entire fixed-point set of an exact representation precisely when it is a union of $G$-orbits. For a nonempty union the strong condition also requires a common derangement on those orbits.
 
 \noindent\fpfbold{The two conditions differ for individual tables.}
 Take $V=\FF_2^2$ with basis $a,b$. Act by translation by $a$ on singletons, by translation by $b$ on triples, fix all pairs and interchange the endpoints. A symmetry must commute with both translations. Hence the full group is the translation group, since a commuting permutation is determined by the image of zero. None of the six fixed points is globally invariant. Yet translation by any $v\ne0$ fixes the pair $\{0,v\}$. This table satisfies only the pointwise condition.
@@ -257,5 +257,7 @@ Outside $U$, both rows $x$ and $\sigma x$ are unchanged, giving the same equalit
 
 \smallskip
 \noindent\fpfbold{Source and formal scope.}
-The direct construction adapts Ziyu Zhou's Q2 problem and the 6.2astra NONO sample, using one explicit cycle in place of successive insertions. In Lean 4.34.1, \texttt{pointwise\_nono\_iff} in \texttt{NONO.Main} proves the pointwise criterion independently. \texttt{NONO.Minimum} proves the derangement lemma, the prescribed-orbit construction for the strong condition, the minimum and the equality criterion. The construction for maximal stabilizers takes an exact FPF table as input. From one exact binary coloring, \texttt{NONO.FreeRank} and \texttt{NONO.Antichain} prove rank extension and the isomorphism criterion for antichains. In \texttt{NONO.Equivalence}, \texttt{nono\_iff} takes the implication from ordinary to FPF representability as input. Theorem \texttt{criteria\_of\_binary} takes the implication from closure to binary colorability. The general existence induction in the companion paper has not been fully formalized.
+The direct construction adapts Ziyu Zhou's Q2 problem and the 6.2astra NONO sample, using one explicit cycle in place of successive insertions. In Lean 4.34.1, \texttt{pointwise\_nono\_iff} in \texttt{NONO.Main} proves the pointwise criterion independently. \texttt{NONO.Minimum} proves the derangement lemma, prescribed-orbit construction for the strong condition, the minimum and its equality criterion. The modules \texttt{NONO.FreeRank} and \texttt{NONO.Antichain} prove rank extension and the antichain construction from an exact binary coloring.
+
+The main equivalences in \texttt{NONO.Equivalence} use the explicitly stated premise \texttt{FPF.DVS}, the primitive-action classification of Dalla Volta and Siemons (Theorems~2.6 and~4.2). The proof of the general binary theorem and all ten finite certificates are included in Lean. Thus \texttt{nono\_iff} no longer assumes that ordinary representability already implies an FPF representation. The finite simple group classification underlying DVS remains an external literature input.
 \end{document}

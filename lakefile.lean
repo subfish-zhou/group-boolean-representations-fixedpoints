@@ -4,18 +4,15 @@ Q2 · Lean 4.34.1 and Mathlib v4.34.1, pinned below.
     lake +leanprover/lean4:v4.34.1 build
     lake +leanprover/lean4:v4.34.1 env leanchecker -v NONO FPF
 
-NONO.Main proves the pointwise criterion. NONO.Minimum proves the
-common derangement and the minimum from an exact FPF table. FPF.Closure
-formalizes the intersection criterion. FPF.Binary identifies extensive
-tables with binary colorings and derives the sharp uniform FPF count
-via FPF.Ternary and FPF.Counting. FPF.Sharp gives the matching upper
-bound for the symmetric group. FPF.Point gives the direct construction
-from a point stabilizer. NONO.FreeRank and NONO.Antichain
-derive the extensions from a binary coloring. NONO.Equivalence lists
-the implications proved with an explicit coloring input. FPF.Checks
-proves local lemmas and FPF.Certificates runs the finite calculations.
-The general binary coloring induction is in the papers. All TeX files
-build with two passes of XeLaTeX in their own directory.
+NONO.Equivalence gives the main statements. The general theorems take
+FPF.DVS explicitly. This is the published classification of primitive
+actions needed in FPF.Primitive. No axiom is added to Lean.
+
+FPF.Induction reduces the binary coloring problem to primitive actions.
+FPF.Certificates uses kernel-checked proofs for all ten exceptional
+actions. FPF.TwoColors, FPF.Checks and FPF.Sharp give the counting
+results. The proof of the pointwise criterion in NONO.Main is independent
+of the classification. All four TeX sources build with XeLaTeX.
 -/
 import Lake
 open Lake DSL

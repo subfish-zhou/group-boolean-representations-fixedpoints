@@ -8,7 +8,7 @@
 \definecolor{teal}{HTML}{006D68}
 \definecolor{muted}{HTML}{475D6D}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
- pdftitle={布尔映射的对称破缺不动点},pdfauthor={q2-research},bookmarksnumbered=true}
+ pdftitle={布尔映射的对称破缺不动点},pdfauthor={group-boolean-representations-fixedpoints},bookmarksnumbered=true}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}布尔置换群与指定轨道}
 \fancyhead[R]{\small\color{teal}\sffamily Q2\quad / \quad NONO}
@@ -63,7 +63,7 @@ subsection={format={\large\bfseries\color{teal}},beforeskip=9pt,afterskip=4pt}}
 \vspace{7pt}
 \noindent{\LARGE\bfseries\color{ink}布尔映射的对称破缺不动点}\par
 \vspace{3pt}
-\noindent{\large\color{muted}强 NONO 判据、最小不动点数与指定反链}\par
+\noindent{\large\color{muted}同一个对称移动全部不动点、最小值与指定反链}\par
 \vspace{3pt}
 \noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
 \smallskip
@@ -110,7 +110,7 @@ $\Rep(G)\iff\wh G=G\iff\FPF(G)$，并证明只要 $\wh G=G$，就存在二色着
 \[
         c(x,D)\in\{0,1\}\qquad(x\in V,\ D\subseteq V\setminus\{x\})
 \]
-使完整保色群恰为 $G$。构造只用这个二色结论。每一位 $c(x,D)$ 可写在 $D$ 行或 $D\cup\{x\}$ 行的 $x$ 位置。这两行相邻，所以总能避开指定的一层。记 $V^{(k)}=\{S\subseteq V:|S|=k\}$。
+使完整保色群恰为 $G$。以下只用这个二色结论。每一位 $c(x,D)$ 可写在 $D$ 行或 $D\cup\{x\}$ 行的 $x$ 位置。这两行相邻，所以总能避开指定的一层。记 $V^{(k)}=\{S\subseteq V:|S|=k\}$。
 
 \begin{theorem}[任意一层的延拓]\label{thm:rank}
 设 $\wh G=G$。任选 $0\le k\le |V|$。在 $V^{(k)}$ 之外可以一次选定无不动点的表值 $w$，使得对\emph{任意}规则 $t:V^{(k)}\to\Pow(V)$，拼成的单张表都有
@@ -165,7 +165,7 @@ $\Rep(G)\iff\wh G=G\iff\FPF(G)$，并证明只要 $\wh G=G$，就存在二色着
 仅在 $\mathcal F$ 外将空值改为 $V$，再对所有行作对称差，得到 $h_{\mathcal F}$。它恰好固定 $\mathcal F$。任何表间同构都运送不动点集，因而也运送相应的 $L$。内部各行可直接反解。端点行的输入在重标下不动，且在两表中落在同一种区域，所以两表的原始端点值相同，改写只可能将空值变成全集，不影响同构条件。故同构也保持 $c$，即属于 $G$。反向由公式直接得到。
 \end{proof}
 
-因此在 $\wh G=G$ 时，一个反链可以是某张精确表示的全部不动点，当且仅当它是 $G$ 轨道之并。若它非空，则强 NONO 还要求这些轨道有公共的错排元。
+因此，一个反链可以是某张精确表示的全部不动点，当且仅当它是 $G$ 轨道之并。若它非空，则强 NONO 还要求这些轨道有公共的错排元。
 
 \noindent\fpfbold{量词不能在一张表上互换。}
 取 $V=\FF_2^2$，选基 $a,b$。表在单点上作平移 $a$，在三元集上作平移 $b$，固定所有二元集，两个端点互换。对称必须与两平移交换，所以恰为平移群（交换者由原点的像决定）。六个不动点无一被全群固定。但平移 $v\ne0$ 总会固定二元集 $\{0,v\}$，故这张表只有逐点性质。
@@ -257,5 +257,7 @@ $P^{jm+i}(a)=q^ja_i$，从 $a$ 出发恰好遍历 $\T$。事实上 $ga_i$ 的稳
 
 \smallskip
 \noindent\fpfbold{来源与形式化。}
-直接构造改写自 Ziyu Zhou 的 Q2 问题及 6.2astra 的 NONO 样例，用一个显式循环替代逐轨道插入。Lean 4.34.1 中，\texttt{NONO.Main} 的 \texttt{pointwise\_nono\_iff} 独立证明逐点判据。\texttt{NONO.Minimum} 证明错排引理、强型的指定轨道构造及最小值与取等条件。指定极大稳定子轨道的构造显式接收精确 FPF 表。\texttt{NONO.FreeRank} 与 \texttt{NONO.Antichain} 从一个精确二色着色证明任意层延拓及反链间的同构判据。\texttt{NONO.Equivalence} 的 \texttt{nono\_iff} 显式接收普通表示到 FPF 表的蕴含，\texttt{criteria\_of\_binary} 则接收闭性到二色着色的蕴含。一般群的二色存在性归纳见配套论文，尚未完整形式化。
+直接构造改写自 Ziyu Zhou 的 Q2 问题及 6.2astra 的 NONO 样例，用一个显式循环替代逐轨道插入。Lean 4.34.1 中，\texttt{NONO.Main} 的 \texttt{pointwise\_nono\_iff} 独立证明逐点判据。\texttt{NONO.Minimum} 证明错排引理、强条件的指定轨道构造、最小值及其取等判据。\texttt{NONO.FreeRank} 与 \texttt{NONO.Antichain} 从精确二色着色证明任意层延拓及反链构造。
+
+\texttt{NONO.Equivalence} 中的主等价只显式使用 Dalla Volta--Siemons 的本原作用分类 \texttt{FPF.DVS}（定理~2.6、4.2）。一般二色定理及十个有限证书均已在 Lean 中证明。因此 \texttt{nono\_iff} 不再把普通可表示推出 FPF 表作为输入。DVS 所依据的有限单群分类仍是外部文献输入。
 \end{document}
