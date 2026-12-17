@@ -46,7 +46,7 @@ private theorem primitive_many (dvs : DVS.{u}) (hp : IsPreprimitive G V)
     exact (hg (top_unique fun σ _ => (Subsingleton.elim (1 : Perm V) σ) ▸ G.one_mem)).elim
   rcases dvs G hp h with ⟨R,hR⟩ | he
   · exact manyBinary_of_relation R hR
-  · exact he.many hc
+  · exact (listed_iff_exceptional.mp he).many hc
 
 theorem two_colors (dvs : DVS.{u}) (hc : Closed G)
     (hne : ¬ (Fintype.card V = 3 ∧ G = alternatingGroup V)) :

@@ -110,6 +110,8 @@ subsection={format={\large\bfseries\color{teal}},beforeskip=9pt,afterskip=4pt}}
 设 $\wh G=G$。则 $G$ 是 $E(\Omega)$ 上某个二色着色的完整保色群。这样的二色着色至少有 $2^n$ 个不同构类型，唯一的例外是三点自然作用的 $C_3$，此时恰有四个类型。用三色时对所有 $G$ 至少有 $3^n$ 个类型。允许有些颜色不出现。
 \end{theorem}
 
+第~\ref{sec:slice}~节和第~\ref{sec:finite}~节证明二色着色的存在性，第~\ref{sec:count}~节证明二色计数。三色下界只需一个二色着色，下面先给出推导。
+
 \begin{proof}[由定理~\ref{thm:binary} 推出定理~\ref{thm:main}]
 取完整群为 $G$ 的二色着色 $c$，令
 \[
@@ -152,7 +154,7 @@ $(\varnothing,\Omega)$、$(\Omega,\varnothing)$ 和 $(\Omega,\Omega)$ 三种可�
 这里 $\Aut(c)$ 表示保色群。这样 $\Aut(c)=\widehat H$。要求在空集处取零有一个用处。把地面分块后，在每个块内的空输入处可以另外记一位，专门检验块外输入。计数可以等存在性证完之后再做。
 
 \subsection{在可互相运送的切片上选择检验}
-以下一直假设检验已在点数小于 $n$ 的所有作用上构造好。设一族切片以 $z$ 为参数，每片有地面 $X_z$，大小小于 $n$。给定从 $z$ 到 $w$ 的一族许可双射 $X_z\to X_w$。允许没有这样的双射，要求有恒等双射，并对复合、取逆封闭。许可双射可以是某个环境置换在片上的限制。
+对 $n$ 作强归纳。一点时取常零着色。以下设 $n\ge2$，并假设点数小于 $n$ 的所有非空作用都已有检验。设一族切片以 $z$ 为参数，每片有非空地面 $X_z$，大小小于 $n$。给定从 $z$ 到 $w$ 的一族许可双射 $X_z\to X_w$。允许没有这样的双射，要求有恒等双射，并对复合、取逆封闭。许可双射可以是某个环境置换在片上的限制。
 
 \begin{lemma}[运输]\label{lem:transport}
 可在各片取空输入为零的二色检验，使所有许可双射保色。若从 $z$ 到 $w$ 至少有一个许可双射，则对这两片间的任一保色双射 $s$ 和任一 $(x,D)\in E(X_z)$，都有一个许可双射 $p$ 满足
@@ -238,62 +240,98 @@ $M\cup\bigcup_{Y\in U}Y$。它的未满部分仍是 $M$，满块族恰为 $U$。
 于是 $gB=\sigma B$，完成归纳。由引理~\ref{lem:read}，任意 $(x,D)$ 均可匹配。这个论证对块上诱导的群没有额外要求。
 
 \section{本原作用与十个有限例外}\label{sec:finite}
-$G$ 本原时，其表位闭包 $H=\widehat G$ 仍本原。事实上 $H$ 的块也是 $G$ 的块。$H$ 与 $G$ 在带标记子集上同轨道，故 $H$ 闭。若找到完整保色群为 $H$ 的二色着色，空输入处由传递性取常值，改为零即得 $G$ 的检验。下文只需考虑闭的本原群 $H$。
+若 $G$ 本原，则 $H=\widehat G$ 也本原，因为 $H$ 的任何分块都由 $G$ 保持。由定义，$G$ 与 $H$ 在 $E(\Omega)$ 上同轨道，故 $\widehat H=H$。只要给 $H$ 构造精确二色着色，就得到了 $G$ 所需的检验。事实上，传递性保证空输入层为常色，将它统一改成零不改变保色群。
 
-若 $\Alt(\Omega)\le H$ 且 $n\ge4$，任一带标记子集的稳定子都含一个奇置换。只要在标记以外选两个同属或同不属该子集的点并交换即可。因此每个置换都能逐位置匹配到偶置换，闭性给出 $H=S_\Omega$。当 $n\le3$，传递的这种群除全对称群外只有 $C_3$。它有自由点，前面的一点构造适用。
+先设 $\Alt(\Omega)\le H$。当 $n\ge4$ 时，对每个 $(x,D)$，在 $x$ 以外总能找到两个同属或同不属 $D$ 的点。交换这两点固定 $(x,D)$，故任一奇置换都能在该位置匹配到一个偶置换。闭性给出 $H=S_\Omega$。全对称群取常零着色即可。当 $n\le3$ 时，除全对称群外只须处理三点上的 $C_3$。在 $\mathbb Z/3\mathbb Z$ 上令 $c(x,D)=1$ 当且仅当 $D=\{x+1\}$。保色者必须满足 $\sigma(x+1)=\sigma(x)+1$，恰为三个平移。
 
 \noindent\fpfbold{唯一的分类输入。}
-称 $H$ 为子集族的完整群，若存在 $\mathcal R\subseteq\Pow(\Omega)$ 使
+称 $H$ 为子集族的完整群，若有 $\mathcal R\subseteq\Pow(\Omega)$ 使
 \[
-                   H=\{\sigma:\sigma\mathcal R=\mathcal R\}.
+                  H=\{\sigma\in S_\Omega:\sigma\mathcal R=\mathcal R\}.
 \]
-在此情形取 $c(x,D)=\one_{D\in\mathcal R}$ 即可。因为每个真子集都可用作 $D$，而全集被一切置换固定。
-据 Dalla Volta 与 Siemons 的定理~2.6、4.2 \cite{DVS}，不包含交错群的本原群如果不是子集族的完整群，那么在重标坐标后必为下面两表中的十个作用之一。这里引用这一分类结论，保留它对有限单群分类的依赖。有关\emph{带标记}轨道的判定由下面的计算完成。
+此时取 $c(x,D)=\one_{D\in\mathcal R}$。每个真子集都可用作 $D$，全集又被所有置换固定，故该着色精确。
 
-\subsection{七个精确着色}
-从 $0$ 起按点的编号写字 $w$。唯一的 $3$ 标记 $x$，字母 $1$ 的位置组成 $D$，其余为 $0$。把 $w$ 的 $H$ 轨道染为一，其余染为零。下表中 $k=|D|$，$W$ 是一个含 $w$ 且在生成元下封闭的字集，$m$ 为固定标记位置后 $W$ 中的最大字数。$p$ 是除 $w$ 外用于检验的字数。
+据 Dalla Volta 与 Siemons 的定理~4.2 及其例外表 \cite[定理 2.6、4.2]{DVS}，不包含交错群的本原群若非子集族的完整群，则在重标后必为下列十个作用之一。其中七个有精确着色，另三个不闭。我们只引用上述分类，以下逐一证明关于带标记子集的结论。
+
+\subsection{七个精确二色着色}\label{sec:seven}
+在下表中，$w$ 从点 $0$ 起依次记录各点的标签。唯一的 $3$ 标出 $x$，标签 $1$ 的位置组成 $D$，其余位置为 $0$。染成一的恰是 $w$ 的 $H$ 轨道。记 $k=|D|$，$m$ 为固定标记点后染成一的 $k$ 元集数。各群都传递，故 $m$ 与标记点无关。
 \begin{center}\small
-\begin{tabular}{@{}lrrcrrrr@{}}
+\begin{tabular}{@{}lrrcrrr@{}}
 \toprule
-$H$ & $n$ & $|H|$ & $w$ & $|W|$ & $m$ & $\binom{n-1}{k}$ & $p$\\
+$H$ & $n$ & $|H|$ & $w$ & $k$ & $m$ & $\binom{n-1}{k}$\\
 \midrule
-$C_5$ &5&5&\texttt{30011}&5&1&6&1\\
-$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&2&6&1\\
-$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&7&35&2\\
-$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&7&35&3\\
-$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&14&70&3\\
-$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&8&70&3\\
-$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&8&70&3\\
+$C_5$ &5&5&\texttt{30011}&2&1&6\\
+$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&2&2&6\\
+$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&3&7&35\\
+$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&4&8&70\\
+$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&3&7&35\\
+$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&4&14&70\\
+$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&4&8&70\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-为说明这组有限证书为什么充分，用右作用 $w^g(i)=w(g(i))$。由于 $H$ 对取逆封闭，所得轨道不变。每个保色者可右乘一个 $H$ 元素而固定 $w$。设修正后为 $t$。它只能在 $w$ 的各同字母类内部置换，因此只需枚举 $k!(n-1-k)!$ 个候选，最多 $576$ 个。逐位给源点指定未用且字母相同的像即可无遗漏地枚举。每一个候选或者等于一项给出的生成元乘积，或者有某个证书所给的 $g\in H$ 使 $(w^g)^t\notin W$。后一种情形与保色矛盾，因为 $w^H\subseteq W$。这就证明完整保色群恰为 $H$。
+取 $\FF_8=\FF_2[u]/(u^3+u+1)$，$\FF_9=\FF_3[u]/(u^2+1)$。多项式的系数从常数项起依次作二进制或三进制的低位到高位。射影直线将 $\infty$ 排在最后。以下记 $\sigma$ 为保色置换。
 
-\subsection{三个不闭的作用}
-下面的 $s$ 都固定射影直线上的 $\infty$。这一次用辅助字 $w$ 区分 $s$ 与群元素，字母 $2$ 也可以出现。字集 $W$ 含 $w$ 且在生成元下封闭，而 $w^s\notin W$，故 $s\notin H$。
-\begin{center}\small
-\begin{tabular}{@{}lrrccrr@{}}
-\toprule
-$H$ & $n$ & $|H|$ & $s$ & $w$ & $|W|$ & $2^{n-1}$\\
-\midrule
-$\mathrm{PGL}(2,5)$ &6&120& $(0\,1)$ &\texttt{010221}&30&32\\
-$\mathrm{PSL}(2,8)$ &9&504& $z\mapsto z^2$ &\texttt{000001122}&252&256\\
-$\mathrm{PGL}(2,9)$ &10&720& $z\mapsto z^3$ &\texttt{0000010212}&360&512\\
-\bottomrule
-\end{tabular}
-\end{center}
+\noindent\fpfbold{五点上的两个群。}
+对 $C_5$，每个 $x$ 只选中 $D_x=\{x-1,x-2\}$。其中 $y=x-1$ 是唯一满足 $D_x\cap D_y\ne\varnothing$ 的点。因此 $\sigma$ 保持有向五边形，只能是平移。对 $\mathrm{AGL}(1,5)$，选中的是以 $x$ 为中点的两对点。故 $\sigma$ 保持中点。减去 $\sigma(0)$ 后得到的映射 $f$ 满足 $f(2z)=2f(z)$，进而 $f(a+b)=f(a)+f(b)$，所以是乘以非零常数。
 
-为证 $s\in\widehat H$，对每个点 $x$，证书给出两个 $H$ 元素 $a,b$，满足
+\noindent\fpfbold{八点和九点上的仿射群。}
+对 $q=8,9$，分别取本原元 $\lambda=u,\,1+u$，乘法阶分别为 $7,8$。两行在标记点 $x$ 处选中的集合是
 \[
-                          ax=\infty,\qquad sa=bs .
+     x+t\{\lambda^i:i\in I\},\qquad t\in\FF_q^\times,\qquad
+     I=\begin{cases}\{4,5,6\}&(q=8),\\ \{2,3,5,7\}&(q=9).\end{cases}
 \]
-于是只须验证根为 $\infty$ 时的所有子集。具体地，对 $\Omega\setminus\{\infty\}$ 的每个子集 $T$，给出或从一张短表中找到 $g\in H_\infty$，使 $g^{-1}T=s^{-1}T$。加入 $\infty$ 不影响检验。给定任意 $A$，取 $T=saA$，便有 $gaA=saA$。从而 $b^{-1}ga$ 同时把 $A$ 和 $x$ 送到 $sA$ 和 $sx$。这排除了三个群的闭性。
+两个指数集在模 $q-1$ 下都无非零平移周期。第二个只须排除周期 $4$。故 $m=q-1$。两个不同点 $x+\lambda^a,x+\lambda^b$ 同时出现的次数是 $|I\cap(I+b-a)|$。八点情形对循环距离 $1,2,3$ 依次为 $2,1,0$，九点情形对循环距离 $1,2,3,4$ 依次为 $1,2,2,2$。因此可从着色恢复每个 $x$ 处的无向圈，其边为
+\[
+                      \{x+t,x+\lambda t\}\quad(t\ne0).
+\]
+复合一个仿射变换后可令 $\sigma$ 固定 $0,1$。它在 $0$ 处的圈上固定顶点 $1$，故为恒等或取逆。若是取逆，对 $x\notin\{0,-1,-\lambda\}$ 考察 $x$ 处的边 $\{x+1,x+\lambda\}$。像边相对新中心的两个差之比为
+\[
+ \frac{(x+\lambda)^{-1}-x^{-1}}{(x+1)^{-1}-x^{-1}}
+             =\lambda\,\frac{x+1}{x+\lambda}.
+\]
+右端是单射，至少有五个取值，而边只允许比值 $\lambda^{\pm1}$。这就排除了取逆。
 
-\noindent\fpfbold{作用的坐标。}
-$\FF_8$ 取 $u^3+u+1=0$，$\FF_9$ 取 $u^2+1=0$，由常数项起按二进制或三进制低位优先编号。射影直线将 $\infty$ 放在最后。仿射群取平移 $z\mapsto z+1$ 和乘以本原元，在 $\FF_5,\FF_8,\FF_9$ 中依次取编号 $2,2,4$。乘法的共轭给出所有平移。射影群再加 $z\mapsto1/z$，半线性群再加 Frobenius。偶特征下 $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$。$\mathrm{ASL}(2,3)$ 将 $(a,b)$ 编为 $a+3b$，取第一坐标平移、$(a,b)\mapsto(-b,a)$ 及 $(a,b)\mapsto(a+b,b)$。后两者生成初等行变换。$C_5$ 只取平移。Lean 以十六进制整数记录生成元和字，第 $i$ 个低位记录点 $i$ 的像或字母。
+\noindent\fpfbold{八元域上的两个半线性群。}
+先考虑 $\mathrm A\Gamma\mathrm L(1,8)$。在 $x$ 处选中满足下式的三元集 $D=\{a,b,c\}$，
+\begin{equation}\label{eq:reciprocal}
+ \frac1{a-x}+\frac1{b-x}+\frac1{c-x}=0
+ \quad\Longleftrightarrow\quad x^2=ab+ac+bc .
+\end{equation}
+通分即得右式。每个三元集唯一确定 $x$，且 $x$ 不属于它，因为代入 $x=a$ 将给出 $(a-b)(a-c)=0$。在 $x=0$ 处取逆后，选中的三元集形如 $\{s,t,s+t\}$，共 $\binom72/3=7$ 个。乘法群阶为素数 $7$，在这些三元集上自由传递。其中包括对 $\{4,6,7\}$ 逐点取逆所得的集合，因为三者的逆元编号为 $7,3,4$，和为零。故式~\eqref{eq:reciprocal} 确实给出表中的轨道。
 
-至此式~\eqref{eq:test} 的次数归纳完成。特别地，任何在表位上闭的群都有精确二色着色。由第~1~节，三色及无不动点表的计数也已得到。下节补证二色计数本身。
+复合仿射变换，设 $\sigma$ 固定 $0,1$。取 $c=0$，式~\eqref{eq:reciprocal} 表明 $\sigma$ 在乘法群上保持几何平均 $\sqrt{ab}$。这是指数群 $\mathbb Z/7\mathbb Z$ 上的中点运算，对相等的两点也自然成立。由五点情形的中点论证，$\sigma(t)=t^j$，其中 $1\le j\le6$。指数 $1,2,4$ 对应 Frobenius 的幂，余下三个为它们的负数。取逆不能保色，否则 $x=0$ 处选中的三元集还须满足 $a+b+c=0$。结合 $ab+ac+bc=0$ 得 $(a/b)^2+a/b+1=0$，而阶为 $7$ 的群没有三阶元。故完整群恰为 $\mathrm A\Gamma\mathrm L(1,8)$。
+
+再看 $\mathrm P\Gamma\mathrm L(2,8)$。对每个 $x$，取分式线性变换 $h$ 将 $x$ 送到 $\infty$，选中满足 $\sum_{y\in D}h(y)=0$ 的四元集 $D$。更换 $h$ 只差仿射变换，条件不变，也在 Frobenius 下不变。每三个不同的域元素恰好确定一个不同的第四点使和为零，故 $m=\binom83/4=14$。平移使四元集含零，再用上述乘法群的传递性，可知它们构成一条点稳定子轨道。取 $x=0$ 和 $h(z)=1/z$ 即得表中的种子。将 $\sigma$ 调整到固定 $\infty$，只读 $x$ 有限且 $D$ 含 $\infty$ 的位置。取 $h(z)=1/(z-x)$，余下三个点恰满足式~\eqref{eq:reciprocal}。故 $\sigma$ 在有限点上属于 $\mathrm A\Gamma\mathrm L(1,8)$，这就是所求。
+
+\noindent\fpfbold{九点上的特殊仿射群。}
+在 $\FF_3^2$ 将 $(a,b)$ 编为 $a+3b$。固定 $x$，对每个 $t\ne x$ 选中
+\[
+           D=\{t\}\cup L,\qquad L=\{y:\det(t-x,y-x)=1\}.
+\]
+这里 $L$ 是与 $t-x$ 平行的直线，也是 $D$ 中唯一的直线。取 $x=0,t=(-1,0)$ 即为表中种子。行列式一的线性群在非零向量上传递，因为每个非零向量都能补成行列式一的基。因此这是一个轨道，且 $m=8$。
+
+忘掉标记后得到全部含直线的四元集。事实上，给定 $L$ 和线外点 $t$，让 $x$ 取过 $t$ 的平行线上其余两点，两个行列式互为相反数且非零，恰有一个为一。一个三元集若共线，可以补成六个这样的四元集，若不共线，则只能补出三对点各自所定直线上的第三点，共三种。因此 $\sigma$ 保持直线，也就保持中点，因为在 $\FF_3^2$ 中两点的中点恰是线上第三点。由中点论证，$\sigma$ 为仿射变换。又因 $L$ 在 $D$ 中唯一，$t$ 可读回，选中条件迫使线性部分的行列式为一。
+
+\subsection{三个不闭的作用}\label{sec:three}
+若 $H<K$ 都在 $\Omega$ 上传递，则二者在 $E(\Omega)$ 上同轨道，当且仅当对某个选定的点 $p$，$H_p,K_p$ 在 $\Omega\setminus\{p\}$ 的子集上同轨道。只需先用 $H$ 把标记点送到 $p$，此后两组标记为 $p$ 的数据之间只能用点稳定子匹配。
+
+取 $H=\mathrm{PGL}(2,q)$ 在射影直线上的作用，$q=5,8,9$，其中 $\mathrm{PGL}(2,8)=\mathrm{PSL}(2,8)$。依次取 $K=S_6,\mathrm P\Gamma\mathrm L(2,8),\mathrm P\Gamma\mathrm L(2,9)$。第一对的阶分别为 $120,720$。后两对中的 Frobenius 固定 $0,1,\infty$ 而非恒等，故不是分式线性变换。取 $p=\infty$，则 $H_p=\mathrm{AGL}(1,q)$。它二重传递，又可取补集，所以在五点上按大小传递，$q=5$ 已证。其余情形只须证明 Frobenius 保持每条三元集和四元集轨道。
+
+\noindent\fpfbold{在 $\FF_8$ 上。}
+三元集的稳定子嵌入 $S_3$。群阶 $56$ 不被三整除，而非平凡对合必为平移，不能保持奇数个点。因此稳定子平凡，三元集构成一条轨道。和为零的四元集由上节知构成一条大小为 $14$ 的轨道。若四元集的和非零，保持它的仿射变换比较元素和可知乘数为一。非零平移会把四点配成两对，每对之和都是平移量，迫使总和为零。故其余 $\binom84-14=56$ 个四元集也构成一条轨道。Frobenius 保持和是否为零。
+
+\noindent\fpfbold{在 $\FF_9$ 上。}
+将域看成 $\FF_3$ 上的仿射平面。十二条直线构成一条轨道。非共线三元集的稳定子平凡，因为三阶元是平移，三点轨道共线，而对合若交换两点又固定第三点，则第三点是中点。故其余 $\binom93-12=72$ 个三元集构成一条轨道。
+
+含直线的四元集共 $12\cdot6=72$ 个。保持这样的集合必须保持其中唯一的直线并固定线外点。保持直线方向的乘数只能是 $\pm1$。乘数为 $-1$ 时，对称中心应在线上，不能固定该线外点。因此这些四元集也构成一条轨道。剩余 $54$ 个恰为
+\[
+                  \{z+a,z-a,z+b,z-b\},\qquad \FF_3a\ne\FF_3b,\quad a,b\ne0.
+\]
+这些集合无三点共线，元素和给出中心 $z$，两个方向也随之确定，故共有 $9\binom42=54$ 个。平移可调整中心。方向群 $\FF_9^\times/\FF_3^\times$ 是四阶循环群，乘法在指数上作平移，Frobenius 在指数上作取负。无序对 $\{i,j\}$ 取负等于将它平移 $-i-j$，故仍在同一轨道。Frobenius 也保持共线性，所有情形已证。
+
+于是三对群都满足 $H<K\le\widehat H$，与 $H$ 闭矛盾。至此式~\eqref{eq:test} 的次数归纳完成，任何表位闭群都有精确二色着色。第~1~节随即给出三色与无不动点表的下界。下面补证二色计数。
 
 \section{二色同构类型的数目}\label{sec:count}
 以下设 $G$ 闭。颜色取值于 $\FF_2$。层号 $j=|D|$ 从 $0$ 到 $n-1$。在一层上同时翻转两色不会改变保色群，但两个版本可能同构。以下分别处理这一问题。
@@ -332,14 +370,22 @@ $v_2(k!)=\sum_{i\ge1}\lfloor k/2^i\rfloor\le k-1$（$k\ge1$），得到 $|J|\le2
 \noindent\fpfbold{传递非本原。}
 单元素层整体算作一个区域，允许翻转。这个同块标记与其反色不同构。取同块的两个不同点以及另一块的一点，若某同构颠倒同块关系，则前两点的像都与第三点的像同块，彼此却不同块，矛盾。因此版本间同构保持分块。
 
-两个端层各作一区。在 $2\le j\le n-2$ 的每层，按 $|D\cap X(x)|$ 的奇偶分两区。两区都非空。取同块伙伴 $y$ 和异块点 $z$，在 $x,y,z$ 之外任选 $j-1$ 个点，分别再添 $y$ 或 $z$ 即可。这给出 $r=2n-3$ 个区域。由传递性，可左乘 $G$ 元素使同构固定一点 $x_0$，从而分开保持 $L=X(x_0)\setminus\{x_0\}$ 和 $M=\Omega\setminus X(x_0)$。此时 $a+b=n-1$，引理仍给出 $2^n$。这完成了定理~\ref{thm:binary}。在 $S_\Omega$ 上每层恰为一条轨道，所以二色和三色的下界都取等。\hfill\qedsymbol
+两个端层各作一区。在 $2\le j\le n-2$ 的每层，按 $|D\cap X(x)|$ 的奇偶分两区。两区都非空。取同块伙伴 $y$ 和异块点 $z$，在 $x,y,z$ 之外任选 $j-1$ 个点，分别再添 $y$ 或 $z$ 即可。这给出 $r=2n-3$ 个区域。由传递性，可左乘 $G$ 元素使同构固定一点 $x_0$，从而分开保持 $L=X(x_0)\setminus\{x_0\}$ 和 $M=\Omega\setminus X(x_0)$。此时 $a+b=n-1$，引理仍给出 $2^n$。这完成了定理~\ref{thm:binary}。对 $S_\Omega$，每层恰为一条轨道，所以二色和三色的下界都取等。\hfill\qedsymbol
 
 \section{Lean 证明的范围}
-\texttt{FPF.Primitive} 中的命题 \texttt{DVS} 明确列出唯一的外部输入，即第~\ref{sec:finite}~节引用的本原群分类。它按具体生成元及坐标重标指明十个作用，不包含任何二色或无不动点结论。一般定理把该命题列作显式前提。库中没有为这项引用另加公理。
+\texttt{FPF.Primitive} 中的命题 \texttt{DVS} 明确列出唯一的外部输入，即第~\ref{sec:finite}~节引用的本原群分类。分类只涉及普通子集族及十个具体置换作用。在 Lean 中，\texttt{FPF.Closed.binary} 的类型略去类型参数后为
+\[
+          \mathtt{DVS}\ \longrightarrow\ \mathtt{Closed}\ G\ \longrightarrow\ \mathtt{Binary}\ G .
+\]
+\texttt{DVS} 是显式前提。库中没有为它另加公理，也没有形式化从有限单群分类到该文献定理的推导。第~\ref{sec:finite}~节给出的十个手证与 Lean 中的有限证书分别证明了同一批结论。
+
+\noindent\fpfbold{作用的识别。}
+第~\ref{sec:seven}~节的坐标下，$C_5$ 由平移 $z\mapsto z+1$ 生成。仿射群再加乘以本原元，在 $\FF_5,\FF_8,\FF_9$ 中分别取编号 $2,2,4$。共轭即得所有平移。射影群再加取逆，交换 $0$ 与 $\infty$。这是因为任何分母非常数的分式线性函数均可写成 $a+b/(z-c)$。半线性群再加 Frobenius。$\mathrm{ASL}(2,3)$ 用第一坐标平移、$(a,b)\mapsto(-b,a)$ 及 $(a,b)\mapsto(a+b,b)$。后两者给出两种初等行加法，由消元法生成 $\mathrm{SL}(2,3)$。
 
 \begin{itemize}
+\item \texttt{FPF.Models} 用上述坐标公式定义十组生成元。\texttt{FPF.listed\_iff\_exceptional} 证明在任意重标下，它们生成的群与有限证书中用十六进制编码的生成元所生成的群完全相同。
 \item \texttt{FPF.Transport}、\texttt{Gluing}、\texttt{Cut}、\texttt{Blocks} 和 \texttt{Induction} 证明检验的运输、拼接及次数归纳。\texttt{FPF.Parity} 处理包含交错群的情形。
-\item \texttt{FPF.Certificates} 汇总十个有限证明。\texttt{Positive} 与 \texttt{Negative} 的数值证书由 \texttt{decide +kernel} 验证。群阶列用于识别作用，证明不以表列阶数或独立枚举程序的输出为依据。
+\item \texttt{FPF.Certificates} 汇总十个有限证明。\texttt{Positive} 与 \texttt{Negative} 的数值证书由 \texttt{decide +kernel} 验证。它们直接检验七个种子轨道的完整稳定子和三个群外置换的逐位置匹配。
 \item 二色数量由 \texttt{FPF.binary\_count} 给出，\texttt{FPF.Triangle.count} 证明三点例外恰有四类。精确三色着色至少有 $3^n$ 个同构类，FPF 表至少有 $3^{n-1}$ 个同构类，对应 \texttt{FPF.three\_colors} 与 \texttt{FPF.fpf\_count}。全对称群的上界由 \texttt{FPF.Checks} 与 \texttt{FPF.Sharp} 证明。
 \item \texttt{NONO.Equivalence} 中的 \texttt{FPF.criteria} 汇总判据。\texttt{nono\_iff} 证明强 NONO 等价于群非平凡且普通可表示。二者仅引用 \texttt{DVS}，不要求再提供给定群的着色或 FPF 表。
 \end{itemize}
@@ -348,74 +394,6 @@ $v_2(k!)=\sum_{i\ge1}\lfloor k/2^i\rfloor\le k-1$（$k\ge1$），得到 $|J|\le2
 lake +leanprover/lean4:v4.34.1 build
 lake +leanprover/lean4:v4.34.1 env leanchecker -v NONO FPF
 \end{verbatim}
-
-\appendix
-
-
-
-
-
-
-\section{本原例外与可复核的有限证书}\label{sec:certificates}
-\subsection{一个轨道的完整稳定子}
-
-表~\ref{tab:cert} 中除 $C_3$ 外是 \cite[定理 4.2]{DVS} 列出的十项。各群取所示的置换作用。在同一地面上作共轭，证书也同时作共轭。字串的第一个位置编号为 $0$，唯一的 $3$ 指定标记位置，其他数字为固定标签。
-
-前八行字串只用 $0,1$ 作为非标记标签。它们同时给出第~\ref{sec:slice} 节的带标记子集和第~\ref{sec:count} 节的大小数据。后三行非标记标签还用到 $2$，只用于大小数据，因为在该处每块大小至少为二。
-
-\begin{table}[htbp]
-\centering\small
-\renewcommand{\arraystretch}{1.13}
-\caption{令 $O=Hw$，$S_w$ 为全对称群中的字稳定子，$J_w=S_w\cap\Stab(O)$。}\label{tab:cert}
-\begin{tabular}{@{}lrrlrrr@{}}
-\toprule
-$H$ & 次数 & $|H|$ &\hspace{4pt} $w$ & $|O|$ & $|S_w|$ & $|J_w|$\\
-\midrule
-$C_3$ &3&3&\texttt{301}&3&1&1\\
-$C_5$ &5&5&\texttt{30011}&5&4&1\\
-$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&4&2\\
-$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&144&1\\
-$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&144&3\\
-$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&576&12\\
-$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&576&1\\
-$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&576&3\\
-\midrule
-$\mathrm{PGL}(2,5)$ &6&120&\texttt{300122}&60&4&2\\
-$\mathrm{PSL}(2,8)$ &9&504&\texttt{300010122}&252&96&2\\
-$\mathrm{PGL}(2,9)$ &10&720&\texttt{3000111022}&360&288&2\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\fpfbold{坐标约定。}
-$C_3,C_5$ 用模素数的平移。$\FF_8$ 用 $u^3+u+1=0$，$\FF_9$ 用 $u^2+1=0$。按元素的多项式系数从常数项起作低位优先的二进制或三进制编号。$\FF_3^2$ 将 $(a,b)$ 编为 $a+3b$。射影直线上最后一点为 $\infty$。仿射群用 $x\mapsto ax+b$，其中 $a\ne0$。特殊仿射群用行列式一的线性变换及所有平移。射影群用可逆二阶矩阵的分式线性变换，偶特征下 $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$。半线性版本加入域的 Frobenius 自同构。
-
-\fpfbold{计数验证。}
-写 $C_a=\{i:w_i=a\}$。先枚举 $H$ 并将重复像去掉，得到 $O$。对 $\prod_a\Sym(C_a)$ 中每个 $\sigma$，检查所有 $v\in O$ 是否有 $(v_{\sigma(i)})_i\in O$。成功的个数就是 $|J_w|$，每行至多枚举 $576$ 个候选。因 $\Stab(O)$ 包含作用在 $O$ 上传递的 $H$，
-\[
-             |\Stab(O)|=|O|\,|J_w|=|H|.
-\]
-故每行的完整稳定子就是所列的群。
-
-\subsection{三项不可表示的验证}
-对后三项 $H$，分别取严格上群 $K=S_6,\mathrm{P}\Gamma\mathrm{L}(2,8),\mathrm{P}\Gamma\mathrm{L}(2,9)$。对所有恰有一个 $3$、其余为 $0,1$ 的字 $w$，逐轨道比较 $Hw=Kw$。轨道数按 $1$ 的个数从小到大排列如下。
-\[
-\begin{array}{c|r|c}
- H&\text{字总数}&\text{逐秩轨道数}\\ \hline
- \mathrm{PGL}(2,5)&192&(1,1,1,1,1,1)\\
- \mathrm{PSL}(2,8)&2304&(1,1,1,1,2,1,1,1,1)\\
- \mathrm{PGL}(2,9)&5120&(1,1,1,2,3,3,2,1,1,1)
-\end{array}
-\]
-字对应 $(x,D)$，$x\notin D$。每条轨道给出两份实际表位 $(D,x)$ 与 $(D\cup\{x\},x)$。所以 $H,K$ 在全部表位上同轨道，即 $H<K\le\wh H$。任何 $H$ 等变表也必为 $K$ 等变，完整群不可能是 $H$。
-
-\renewcommand{\refname}{参考文献}
-
-\renewcommand{\refname}{参考文献}
-
-\renewcommand{\refname}{参考文献}
-
-\renewcommand{\refname}{参考文献}
 
 \renewcommand{\refname}{参考文献}
 \begin{thebibliography}{9}\small

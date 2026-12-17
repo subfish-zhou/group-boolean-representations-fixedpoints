@@ -20,7 +20,7 @@
 \titlespacing*{\section}{0pt}{12pt}{6pt}
 \titlespacing*{\subsection}{0pt}{9pt}{4pt}
 \setlength{\parindent}{1.45em}
-\linespread{1.06}
+\linespread{1.03}
 \setlength{\parskip}{2.5pt}
 \setlength{\emergencystretch}{2em}
 \setlist{nosep,leftmargin=2.2em}
@@ -112,6 +112,8 @@ Each pointed subset $(x,D)$ corresponds to two table positions $(D,x)$ and $(D\c
 If $\wh G=G$, then $G$ is the full stabilizer of a binary coloring of $E(\Omega)$. There are at least $2^n$ such colorings up to isomorphism, with one exception. The natural action of $C_3$ on three points has exactly four types. For three colors there are at least $3^n$ types for every such $G$. Colors may be unused.
 \end{theorem}
 
+Sections~\ref{sec:slice} and~\ref{sec:finite} prove binary existence. Section~\ref{sec:count} proves the binary count. The ternary bound needs just one binary coloring, as we show first.
+
 \begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:binary}]
 Take a binary coloring $c$ with full group $G$ and put
 \[
@@ -153,7 +155,7 @@ For the induction, the group induced inside a block need not itself be closed on
 Here $\Aut(c)$ is the color-preserving group. Thus $\Aut(c)=\widehat H$. Requiring zero on the empty input lets us use that input to record information from outside a block.
 
 \subsection{Choosing tests on transportable slices}
-Assume tests have been constructed for all actions of degree less than $n$. Consider slices with parameter $z$ and ground set $X_z$, each of size less than $n$. Between any two slices we specify a collection of permitted bijections. These include identities and are closed under composition and inverses, and the collection may be empty.
+Induct strongly on $n$. The zero coloring works in degree one. For $n\ge2$ assume tests have been constructed for all actions of smaller positive degree. Consider slices with parameter $z$ and nonempty ground set $X_z$ of size less than $n$. Between any two slices we specify a collection of permitted bijections. These include identities and are closed under composition and inverses, and the collection may be empty.
 
 \begin{lemma}[Transport]\label{lem:transport}
 The slices admit zero-at-empty binary test colorings which are preserved by every permitted bijection. If there is a permitted bijection from $z$ to $w$, then every color-preserving bijection $s:X_z\to X_w$ agrees on each pointed subset with some permitted bijection $p:X_z\to X_w$.
@@ -169,7 +171,7 @@ Suppose $G\le S_\Omega$ preserves a partition into proper blocks. Write $X(x)$ f
 \[
                  D=A\mathbin{\dot\cup}B,\qquad A=D\cap X(x),\quad B=D\setminus X(x).
 \]
-For $(X,B)$ use a slice with ground set $X$. Its permitted maps to $(Y,C)$ are restrictions to $X$ of elements $g\in G$ satisfying $gX=Y$ and $gB=C$. Call $(X,B)$ matchable for $\sigma$ if such a $g$ exists with $Y=\sigma X$ and $C=\sigma B$.
+For $(X,B)$ use a slice with ground set $X$. Its permitted maps to $(Y,C)$ are restrictions to $X$ of elements $g\in G$ satisfying $gX=Y$ and $gB=C$. Write $c_{X,B}$ for the test supplied by the transport lemma. Call $(X,B)$ matchable for $\sigma$ if such a $g$ exists with $Y=\sigma X$ and $C=\sigma B$.
 
 Choose a $G$-invariant pair marker $m(x,y)$, for $x\ne y$, which recovers the blocks. Choose also a $G$-invariant exterior bit $b(X,B)$ with
 \[
@@ -206,7 +208,7 @@ Take a nontrivial block system with at least two points in each block. Let $m(x,
 \]
 Then $B=M(B)\mathbin{\dot\cup}\bigcup_{Y\in U(B)}Y$. For fixed $M$, let $\mathcal X_M$ be the blocks disjoint from $M$. Apply the transport lemma inductively to the action on $\mathcal X_M$, whose degree is less than $n$. The permitted maps are induced by elements of $G$ carrying $M$ to its new value. Let $d_M$ be the resulting test on the block set and set $b(X,B)=d_{M(B)}(X,U(B))$. The singleton and empty cases meet the required marker convention.
 
-Now fix a color-preserving $\sigma$ and induct on $|B|$ to show $(X,B)$ is matchable. First match $M$. If it is nonempty, choose a block $Y$ meeting both $M$ and its complement, with $y\in M\cap Y$ and $z\in Y\setminus B$. The exterior input $M\setminus Y$ has smaller size, so induction and the slice-reading lemma give $g\in G$ with $gM=\sigma M$. This step only needs to match the image of $M$.
+Now fix a color-preserving $\sigma$ and induct on $|B|$ to show $(X,B)$ is matchable. First match $M$. The identity suffices for empty $M$. Otherwise, choose a block $Y$ meeting both $M$ and its complement, with $y\in M\cap Y$ and $z\in Y\setminus B$. Since $y\in M\cap Y$, we have $|M\setminus Y|<|B|$. Induction matches $(Y,M\setminus Y)$, and the slice-reading lemma at $(z,M)$ gives $g\in G$ with $gM=\sigma M$. This step only needs to match the image of $M$.
 
 For this fixed $M$, test every pair $T\in\mathcal X_M$ and $U\subseteq\mathcal X_M\setminus\{T\}$ by taking exterior input $M\cup\bigcup_{Y\in U}Y$. Reading all these inputs shows that $\sigma$ induces a color-preserving map from $d_M$ to $d_{\sigma M}$ on the blocks. The first step provides an allowed map, so transport matches $(X,U(B))$. The same element $g\in G$ then satisfies
 \[
@@ -215,62 +217,112 @@ For this fixed $M$, test every pair $T\in\mathcal X_M$ and $U\subseteq\mathcal X
 and hence $gB=\sigma B$. The slice-reading lemma finishes the test at every position. This argument places no extra condition on the induced group on blocks.
 
 \section{Primitive actions and ten finite exceptions}\label{sec:finite}
-If $G$ is primitive, its position closure $H=\widehat G$ is also primitive, since any block system for $H$ is one for $G$. The groups $G$ and $H$ have the same orbits on positions, so $H$ is closed. It is enough to construct an exact coloring for this closed primitive group. Transitivity makes the coloring on the empty input constant, and that constant can be reset to zero.
+If $G$ is primitive, then $H=\widehat G$ is primitive since any block system for $H$ is preserved by $G$. By definition $G,H$ have the same orbits on $E(\Omega)$, so $\widehat H=H$. An exact binary coloring for $H$ supplies the required test for $G$. Indeed, transitivity makes the empty-input layer constant, so resetting it to zero preserves the group.
 
-If $\Alt(\Omega)\le H$ and $n\ge4$, every position stabilizer contains an odd permutation: among the points other than the marked point, two lie both in or both out of the subset, and their transposition changes parity while fixing the position. Thus every permutation is matched by an even one and closedness gives $H=S_\Omega$. In degrees at most three the only remaining transitive group is the natural $C_3$ action, which has a free point and is handled by the point-stabilizer construction.
+Suppose $\Alt(\Omega)\le H$. If $n\ge4$, then for each $(x,D)$ we can choose two points other than $x$ either both in $D$ or both outside it. Their transposition fixes $(x,D)$, so any odd permutation can be matched there by an even one. Closedness gives $H=S_\Omega$. The all-zero coloring works for the symmetric group. In degrees at most three the only other transitive case is $C_3$ on three points. On $\mathbb Z/3\mathbb Z$ set $c(x,D)=1$ exactly when $D=\{x+1\}$. The color-preserving permutations satisfy $\sigma(x+1)=\sigma(x)+1$, so they are precisely the translations.
 
-\noindent\fpfbold{The only classification input.}
-Call $H$ a full set-family group if some family $\mathcal R\subseteq\Pow(\Omega)$ has $H=\{\sigma:\sigma\mathcal R=\mathcal R\}$. Then $c(x,D)=\mathbf1_{D\in\mathcal R}$ is exact. Dalla Volta and Siemons prove that a primitive group not containing the alternating group is either a full set-family group or, up to relabeling, one of the ten actions below \cite[Theorems 2.6 and 4.2]{DVS}. We use this published classification as an external premise. Its proof retains the classification of finite simple groups. The marked-orbit assertions needed here are verified separately.
+\noindent\fpfbold{The classification input.}
+Call $H$ a full set-family group if some $\mathcal R\subseteq\Pow(\Omega)$ has
+\[
+                  H=\{\sigma\in S_\Omega:\sigma\mathcal R=\mathcal R\}.
+\]
+Then $c(x,D)=\one_{D\in\mathcal R}$ is exact. Every proper subset can occur as $D$, and every permutation fixes the whole set.
 
-\subsection{Seven exact colorings}
-Write a word from left to right in point order, starting at zero. Its unique $3$ marks $x$, its $1$ positions form $D$, and the remaining positions are $0$. Color the $H$-orbit of this word by one and all other words by zero. In the table, $k=|D|$, $W$ is a finite set of words containing the seed and closed under the generators, $m$ is the maximum number of words in $W$ with a fixed marked position, and $p$ is the size of the auxiliary check list.
+By Theorem~4.2 and the exception lists of Dalla Volta and Siemons \cite[Theorems 2.6 and 4.2]{DVS}, a primitive group not containing the alternating group that fails to be a full set-family group is, up to relabeling, one of the ten actions below. This is the only classification result we invoke. We prove directly that seven of the actions admit exact binary colorings and the other three fail to be closed on positions.
+
+\subsection{Seven exact binary colorings}\label{sec:seven}
+Read each word $w$ in point order, starting at zero. The unique $3$ marks $x$, the entries $1$ form $D$ and all other entries are $0$. Color the $H$-orbit of $w$ with one and its complement with zero. Put $k=|D|$ and let $m$ count the selected $k$-sets for a fixed mark. By transitivity, $m$ is independent of the mark.
 \begin{center}\small
-\begin{tabular}{@{}lrrcrrrr@{}}
+\begin{tabular}{@{}lrrcrrr@{}}
 \toprule
-$H$ & $n$ & $|H|$ & seed & $|W|$ & $m$ & $\binom{n-1}{k}$ & $p$\\
+$H$ & $n$ & $|H|$ & $w$ & $k$ & $m$ & $\binom{n-1}{k}$\\
 \midrule
-$C_5$ &5&5&\texttt{30011}&5&1&6&1\\
-$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&2&6&1\\
-$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&7&35&2\\
-$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&7&35&3\\
-$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&14&70&3\\
-$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&8&70&3\\
-$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&8&70&3\\
+$C_5$ &5&5&\texttt{30011}&2&1&6\\
+$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&2&2&6\\
+$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&3&7&35\\
+$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&4&8&70\\
+$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&3&7&35\\
+$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&4&14&70\\
+$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&4&8&70\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Here is why the finite certificates suffice. Use the right action $w^g(i)=w(g(i))$. As $H$ is closed under inverses, this gives its usual orbit. A color-preserving permutation can be multiplied by an element of $H$ to fix the seed. It must then permute positions within each letter class, leaving at most $k!(n-1-k)!\le576$ candidates. Assigning each source point an unused target of the same letter enumerates all candidates. Each is either a displayed product of generators or is excluded by a listed $g\in H$ for which $(w^g)^t\notin W$. The latter contradicts preservation of the orbit color. Thus the full color-preserving group is exactly $H$.
+Use $\FF_8=\FF_2[u]/(u^3+u+1)$ and $\FF_9=\FF_3[u]/(u^2+1)$. Read the coefficients as digits in base two or three, with the constant coefficient least significant. Put $\infty$ last on the projective line. Write $\sigma$ for a permutation preserving the coloring.
 
-\subsection{Three actions that are not closed}
-For the remaining three actions let $s$ fix infinity on the projective line. A finite set $W$ of words is closed under the generators and contains a word $w$ with $w^s\notin W$, so $s\notin H$.
-\begin{center}\small
-\begin{tabular}{@{}lrrccrr@{}}
-\toprule
-$H$ & $n$ & $|H|$ & $s$ & $w$ & $|W|$ & $2^{n-1}$\\
-\midrule
-$\mathrm{PGL}(2,5)$ &6&120& $(0\ 1)$ &\texttt{010221}&30&32\\
-$\mathrm{PSL}(2,8)$ &9&504& $z\mapsto z^2$ &\texttt{000001122}&252&256\\
-$\mathrm{PGL}(2,9)$ &10&720& $z\mapsto z^3$ &\texttt{0000010212}&360&512\\
-\bottomrule
-\end{tabular}
-\end{center}
+\noindent\fpfbold{Two actions of degree five.}
+For $C_5$ each $x$ selects just $D_x=\{x-1,x-2\}$. Of these two points, only $y=x-1$ satisfies $D_x\cap D_y\ne\varnothing$. Thus $\sigma$ preserves the directed pentagon and is a translation. For $\mathrm{AGL}(1,5)$ the selected sets are the two pairs with midpoint $x$. Thus $\sigma$ preserves midpoints. Subtracting $\sigma(0)$ gives a map $f$ with $f(2z)=2f(z)$ and hence $f(a+b)=f(a)+f(b)$. Such a permutation is multiplication by a nonzero scalar.
 
-To show $s\in\widehat H$, for each point $x$ the certificate gives $a,b\in H$ with $ax=\infty$ and $sa=bs$. It remains to check subsets with marked point infinity. For each $T\subseteq\Omega\setminus\{\infty\}$, a short table supplies $g\in H_\infty$ with $g^{-1}T=s^{-1}T$. Adding infinity does not affect the check. Taking $T=saA$ shows that $b^{-1}ga$ sends both $A$ to $sA$ and $x$ to $sx$. Thus $s$ preserves every pointed-subset orbit, so these groups are not closed.
+\noindent\fpfbold{The affine groups of degrees eight and nine.}
+For $q=8,9$ take $\lambda=u,\,1+u$, of multiplicative orders $7,8$ respectively. The selected sets at $x$ are
+\[
+     x+t\{\lambda^i:i\in I\},\qquad t\in\FF_q^\times,\qquad
+     I=\begin{cases}\{4,5,6\}&(q=8),\\ \{2,3,5,7\}&(q=9).\end{cases}
+\]
+Neither exponent set has a nonzero translation period modulo $q-1$. For the second one it suffices to rule out period $4$. Thus $m=q-1$. Two distinct points $x+\lambda^a,x+\lambda^b$ occur together $|I\cap(I+b-a)|$ times. For $q=8$ these counts are $2,1,0$ at cyclic distances $1,2,3$. For $q=9$ they are $1,2,2,2$ at distances $1,2,3,4$. The counts recover the undirected cycle at each $x$ with edges
+\[
+                       \{x+t,x+\lambda t\}\quad(t\ne0).
+\]
+After composing with an affine map, assume $\sigma$ fixes $0,1$. On the cycle at zero it fixes the vertex $1$, so it is the identity or inversion. If it is inversion, consider the edge $\{x+1,x+\lambda\}$ at $x$ for $x\notin\{0,-1,-\lambda\}$. The ratio of the differences from the new center is
+\[
+ \frac{(x+\lambda)^{-1}-x^{-1}}{(x+1)^{-1}-x^{-1}}
+             =\lambda\,\frac{x+1}{x+\lambda}.
+\]
+The right side is injective and takes at least five values, whereas an edge allows only $\lambda^{\pm1}$. This rules out inversion.
 
-For coordinates, take $\mathbb F_8$ with $u^3+u+1=0$ and $\mathbb F_9$ with $u^2+1=0$, indexed from the constant coefficient in low-digit-first order. Put infinity last. For affine groups use translation by one and multiplication by a primitive element, numbered $2,2,4$ over $\mathbb F_5,\mathbb F_8,\mathbb F_9$. Add inversion for projective groups and Frobenius for semilinear groups. In characteristic two, $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$. For $\mathrm{ASL}(2,3)$ encode $(a,b)$ by $a+3b$ and use the first-coordinate translation and maps $(a,b)\mapsto(-b,a)$ and $(a,b)\mapsto(a+b,b)$. Lean records generators and words by hexadecimal integers, with the $i$th low digit encoding the image of point $i$ or its letter.
+\noindent\fpfbold{Two semilinear actions over the field of order eight.}
+For $\mathrm A\Gamma\mathrm L(1,8)$ select the triples $D=\{a,b,c\}$ at $x$ satisfying
+\begin{equation}\label{eq:reciprocal}
+ \frac1{a-x}+\frac1{b-x}+\frac1{c-x}=0
+ \quad\Longleftrightarrow\quad x^2=ab+ac+bc .
+\end{equation}
+The equivalence follows by clearing denominators. Each triple determines a unique $x$ outside the triple, since substituting $x=a$ would imply $(a-b)(a-c)=0$. At zero, inversion takes the selected triples to the $\binom72/3=7$ triples $\{s,t,s+t\}$ of distinct nonzero elements. The multiplicative group of prime order seven acts freely and transitively on them. The inverses of $4,6,7$ have labels $7,3,4$ and sum to zero. Thus \eqref{eq:reciprocal} describes the orbit in the table.
 
-This completes the degree induction for the test property. In particular, every closed group has an exact binary coloring on pointed subsets.
+Compose with an affine map so that $\sigma$ fixes $0,1$. Taking $c=0$ in \eqref{eq:reciprocal} shows that $\sigma$ preserves the geometric mean $\sqrt{ab}$ on the multiplicative group. In the exponent group $\mathbb Z/7\mathbb Z$ this is the midpoint operation, automatically preserved on equal pairs as well. The midpoint argument in degree five gives $\sigma(t)=t^j$ with $1\le j\le6$. Exponents $1,2,4$ give powers of Frobenius, and the remaining three are their negatives modulo seven. Inversion cannot preserve the coloring. Otherwise a selected triple at zero would also satisfy $a+b+c=0$. Together with $ab+ac+bc=0$ this gives $(a/b)^2+a/b+1=0$, impossible in a multiplicative group of order seven. The full group is therefore $\mathrm A\Gamma\mathrm L(1,8)$.
+
+For $\mathrm P\Gamma\mathrm L(2,8)$ choose a fractional linear map $h$ taking $x$ to $\infty$. Select the four-sets $D$ satisfying $\sum_{y\in D}h(y)=0$. A different choice of $h$ changes the images by an affine map. The condition is invariant under this change and under Frobenius. Each triple extends uniquely to a zero-sum four-set, so $m=\binom83/4=14$. Translate one point to zero and use the preceding transitivity on zero-sum triples to see that these form one orbit under the point stabilizer. Taking $x=0$ and $h(z)=1/z$ gives the seed in the table. Adjust $\sigma$ to fix $\infty$ and read only positions with $x$ finite and $\infty\in D$. Using $h(z)=1/(z-x)$ gives exactly \eqref{eq:reciprocal} for the other three points. Thus $\sigma$ on finite points belongs to $\mathrm A\Gamma\mathrm L(1,8)$, as required.
+
+\noindent\fpfbold{The special affine group of degree nine.}
+Label $(a,b)\in\FF_3^2$ by $a+3b$. At each $x$ select for each $t\ne x$ the set
+\[
+           D=\{t\}\cup L,\qquad L=\{y:\det(t-x,y-x)=1\}.
+\]
+Here $L$ is parallel to $t-x$ and is the unique line in $D$. Taking $x=0,t=(-1,0)$ gives the seed. Every nonzero vector extends to a basis of determinant one, so the special linear group is transitive on nonzero vectors. This gives one orbit, with $m=8$.
+
+Forgetting the mark gives all four-sets containing a line. Given $L$ and $t$ off it, the two choices for $x$ on the parallel through $t$ other than $t$ give opposite nonzero determinants. Exactly one is one. A collinear triple extends to six such four-sets. A noncollinear triple extends to just three, by completing the line through one of its three pairs. Thus $\sigma$ preserves lines and hence midpoints, since in $\FF_3^2$ the midpoint is the third point of the line. The midpoint argument gives an affine map. Uniqueness of the line in $D$ recovers $t$, so the selection rule forces the linear part to have determinant one.
+
+\subsection{Three actions that fail to be closed}\label{sec:three}
+If $H<K$ are transitive on $\Omega$, their orbits on $E(\Omega)$ agree precisely when $H_p,K_p$ have the same orbits on subsets of $\Omega\setminus\{p\}$ for a chosen point $p$. Indeed, use $H$ to move the mark to $p$. Maps between positions so marked must then lie in the point stabilizer.
+
+Take $H=\mathrm{PGL}(2,q)$ on the projective line for $q=5,8,9$, where $\mathrm{PGL}(2,8)=\mathrm{PSL}(2,8)$. Take respectively $K=S_6,\mathrm P\Gamma\mathrm L(2,8),\mathrm P\Gamma\mathrm L(2,9)$. The first pair has orders $120,720$. In the other pairs Frobenius fixes $0,1,\infty$ without being the identity, so it cannot be fractional linear. At $p=\infty$ we have $H_p=\mathrm{AGL}(1,q)$. Double transitivity and complementation settle $q=5$. For the remaining fields it suffices to show that Frobenius preserves every orbit on triples and four-sets.
+
+\noindent\fpfbold{Over $\FF_8$.}
+A triple stabilizer embeds in $S_3$. The group order $56$ is prime to three, and every involution is a translation, which cannot preserve an odd set. Thus the stabilizer is trivial and all triples form one orbit. The zero-sum four-sets form one orbit of size $14$ by the preceding argument. An affine map stabilizing a four-set of nonzero sum must have multiplier one, by comparing sums. A nonzero translation would pair the four points into two pairs with equal sums, giving total sum zero. Thus the other $\binom84-14=56$ four-sets also form one orbit. Frobenius preserves the vanishing of the sum.
+
+\noindent\fpfbold{Over $\FF_9$.}
+Regard the field as an affine plane over $\FF_3$. The twelve lines form one orbit. A noncollinear triple has trivial stabilizer. Indeed, elements of order three are translations with collinear orbits, and an involution interchanging two points and fixing the third makes the third their midpoint. Thus the remaining $\binom93-12=72$ triples form one orbit.
+
+There are $12\cdot6=72$ four-sets containing a line. A stabilizer must preserve their unique line and fix the point off it. The multiplier preserving the line direction must be $\pm1$. With multiplier $-1$ the center of symmetry would be on the line, contradicting fixation of the point off it. These four-sets therefore form one orbit. The remaining $54$ are precisely
+\[
+                  \{z+a,z-a,z+b,z-b\},\qquad \FF_3a\ne\FF_3b,\quad a,b\ne0.
+\]
+No three of these points are collinear. Their sum recovers the center $z$, which in turn determines the two directions, giving $9\binom42=54$ sets. Translations can adjust the center. On the cyclic direction group $\FF_9^\times/\FF_3^\times$ of order four, multiplication translates exponents and Frobenius negates them. Negating an unordered pair $\{i,j\}$ translates it by $-i-j$, hence preserves its orbit. Frobenius also preserves collinearity, as required.
+
+All three pairs therefore satisfy $H<K\le\widehat H$, contradicting closedness of $H$. This completes the degree induction for \eqref{eq:test}. Every group closed on positions has an exact binary coloring. Section~1 now gives the ternary and fixed-point-free bounds. We turn to the binary count.
 
 \section{Counting binary coloring types}\label{sec:count}
-Assume $G$ is closed. We count isomorphism types of exact binary colorings. On one layer, reversing both colors may identify two choices, so this needs a separate argument.
+Assume $G$ is closed. We count isomorphism types of exact binary colorings. We work in $\FF_2$. Reversing the colors on a layer need not change the isomorphism type, so the count needs a separate argument.
 
 \subsection{Set families and primitive exceptions}
 Suppose $G$ is the full stabilizer of a set family $\mathcal R$. Let $r(A)=\mathbf1_{A\in\mathcal R}$ and choose bits $t_0,\ldots,t_{n-1}$, with $t_n=0$. Define
 \begin{equation}\label{eq:family}
  c_t(x,D)=r(D)+t_j+t_{j+1}r(D\cup\{x\}),\qquad j=|D|.
 \end{equation}
-Descending from $j=n$ shows that a color-preserving isomorphism forces each layer indicator $r$ to be preserved and recovers all $t_j$. If $t_j$ differed, the permutation would reverse $r$ on every $j$-set. Comparing the preceding layer forces $r(B\cup\{x\})$ to be independent of $x\notin B$. Since all $j$-sets are connected by single-point replacements, this makes $r$ constant on that layer, a contradiction. Thus these $2^n$ choices are pairwise nonisomorphic and exact.
+Suppose $c_t(\sigma x,\sigma D)=c_u(x,D)$. Descend from $j=n$, where $t_n=u_n=0$ and $\sigma$ fixes the full set. If the bits agree and $\sigma$ preserves $r$ on layer $j+1$, cancellation gives
+\[
+                  r(\sigma D)+t_j=r(D)+u_j .
+\]
+If $t_j\ne u_j$, then $\sigma$ reverses $r$ on all $j$-sets, so $j>0$. Comparing \eqref{eq:family} on layer $j-1$ at a fixed $B$, exactly one side has a term involving $x$. Thus $r(B\cup\{x\})$ or $r(\sigma(B\cup\{x\}))$ must be independent of $x\notin B$. Since all $j$-sets are connected by single-point replacements, this makes $r$ constant on that layer, a contradiction. Thus these $2^n$ choices are pairwise nonisomorphic and exact.
 
 For the seven positive exceptional actions, the table has $2m<\binom{n-1}{k}$. With the marked point fixed, a seed orbit and its image under any relabeling cannot together cover the entire rank-$k$ layer. Therefore no layer can be changed to its complement by a relabeling. Reversing the indicator on this layer and choosing a constant color independently on every other layer gives $2^n$ types. For $C_3$ in degree three, exactness means its two orientations have different colors. A reflection swaps them, leaving exactly four types from the end layers.
 
@@ -288,87 +340,33 @@ An extra symmetry preserves the regions, so undoing the flips puts it in $G$. Co
 Keep the entire singleton layer fixed as a marker. Split every other layer into two regions according to which side of the invariant bipartition contains the marked point. These regions are preserved by any isomorphism. Here $r=2(n-1)$ and $a+b=n$, giving $2^n$ types.
 
 \noindent\fpfbold{Transitive imprimitive case.}
-Treat the singleton layer as one region. Its within-block marker cannot be isomorphic to its reverse, as a triple consisting of two points in one block and a point in another distinguishes them. Thus isomorphisms preserve the block system. Make the two endpoint layers single regions. In each intermediate layer split by the parity of $|D\cap X(x)|$. Both parts are nonempty, as witnessed by choosing a blockmate and a point in another block. This gives $r=2n-3$ regions. Transitivity lets us adjust an isomorphism to fix a point $x_0$, after which it preserves $L=X(x_0)\setminus\{x_0\}$ and $M=\Omega\setminus X(x_0)$. Hence $a+b=n-1$, and the lemma again gives $2^n$ types.
+Treat the singleton layer as one region. Its within-block marker cannot be isomorphic to its reverse, as a triple consisting of two points in one block and a point in another distinguishes them. Thus isomorphisms preserve the block system. Make the two endpoint layers single regions. For $2\le j\le n-2$ split layer $j$ by the parity of $|D\cap X(x)|$. Choose a blockmate $y$ and a point $z$ in another block. Adjoin either $y$ or $z$ to any $j-1$ points outside $\{x,y,z\}$ to witness both parts. This gives $r=2n-3$ regions. Transitivity lets us adjust an isomorphism to fix a point $x_0$, after which it preserves $L=X(x_0)\setminus\{x_0\}$ and $M=\Omega\setminus X(x_0)$. Hence $a+b=n-1$, and the lemma again gives $2^n$ types.
 
-For the natural action of $S_\Omega$, every rank is a single orbit, so the binary count is $2^n$ and the ternary count is $3^n$. The only binary exception is the degree-three natural $C_3$ action, with exactly four types. From a binary coloring the independent rank choices give at least $3^n$ ternary types and at least $3^{n-1}$ exact fixed-point-free tables. The bound is attained by $S_\Omega$.
+For $S_\Omega$ each rank is a single orbit, so both bounds are sharp, with $2^n$ binary and $3^n$ ternary types.\hfill\qedsymbol
 
 \section{Lean verification and external input}
-The project uses Lean 4.34.1 and the pinned Mathlib revision in \texttt{lakefile.lean}. The general theorem takes the proposition \texttt{FPF.DVS} as an explicit parameter. This is the only external input. It states the Dalla Volta--Siemons primitive-action classification cited above. No Lean axiom is added for DVS or for any finite exceptional case.
+The project uses Lean 4.34.1 and the pinned Mathlib revision in \texttt{lakefile.lean}. Its only external input, \texttt{FPF.DVS}, concerns ordinary set families and ten specific permutation actions. Suppressing type parameters, \texttt{FPF.Closed.binary} has type
+\[
+          \mathtt{DVS}\ \longrightarrow\ \mathtt{Closed}\ G\ \longrightarrow\ \mathtt{Binary}\ G .
+\]
+This classification is an explicit hypothesis. The library adds no axiom for it. The derivation of the cited theorem from the classification of finite simple groups remains outside this development. Section~\ref{sec:finite} gives direct proofs of the ten conclusions verified in Lean by finite certificates.
+
+\noindent\fpfbold{Identifying the actions.}
+In the coordinates of Section~\ref{sec:seven}, translation $z\mapsto z+1$ generates $C_5$. For affine groups add multiplication by a primitive element, labeled $2,2,4$ in $\FF_5,\FF_8,\FF_9$ respectively. Conjugation gives all translations. For projective groups add inversion interchanging $0$ and $\infty$, since every fractional linear function with nonconstant denominator has the form $a+b/(z-c)$. For semilinear groups add Frobenius. For $\mathrm{ASL}(2,3)$ use translation in the first coordinate and the maps $(a,b)\mapsto(-b,a)$ and $(a,b)\mapsto(a+b,b)$. The latter two give both elementary row additions, which generate $\mathrm{SL}(2,3)$ by elimination.
 
 \begin{itemize}
+\item In \texttt{FPF.Models}, \texttt{FPF.listed\_iff\_exceptional} proves that the ten lists of coordinate formulas above and the hexadecimal encodings in the certificates generate the same groups up to relabeling.
 \item \texttt{FPF.Transport}, \texttt{Gluing}, \texttt{Cut}, \texttt{Blocks}, and \texttt{Induction} formalize slice transport, gluing, and the degree induction. \texttt{FPF.Parity} handles primitive groups containing the alternating group.
-\item \texttt{FPF.Positive} and \texttt{FPF.Negative} prove the ten finite certificates by kernel-checked computation. The orbit tables identify the concrete actions. The proofs do not trust an external enumerator's output.
+\item \texttt{FPF.Positive} and \texttt{FPF.Negative} prove the ten finite certificates by kernel-checked computation. They check seven full orbit stabilizers and three permutations outside their groups that match at every position.
 \item \texttt{FPF.BinaryCount}, \texttt{FPF.Triangle}, and \texttt{FPF.TwoColors} prove the binary counts, including the unique exception. \texttt{FPF.Checks} and \texttt{FPF.Sharp} prove the symmetric-group upper bounds.
 \item The theorem \texttt{FPF.criteria} in \texttt{NONO.Equivalence} gives the combined criteria. With the sole premise \texttt{FPF.DVS}, \texttt{nono\_iff} proves that strong NONO is equivalent to nontriviality and ordinary representability. It does not require a group-specific FPF witness as input.
 \end{itemize}
 
-The finite simple group classification used in the literature classification remains external. For verification run
+For verification run
 \begin{verbatim}
 lake +leanprover/lean4:v4.34.1 build
 lake +leanprover/lean4:v4.34.1 env leanchecker -v NONO FPF
 \end{verbatim}
-
-\appendix
-
-
-
-
-
-
-\section{The primitive exceptions and finite certificates}\label{sec:certificates}
-\subsection{The stabilizer of one orbit}
-Table~\ref{tab:cert} includes $C_3$ and the ten exceptions from \cite[Theorem 4.2]{DVS} in the indicated permutation actions. Conjugating an action on the same ground set conjugates its certificate as well. Positions start at zero. The unique $3$ marks a position and the other digits are fixed labels.
-
-The first eight words use only $0,1$ away from the mark. They give both pointed subsets in Section~\ref{sec:slice} and size data in Section~\ref{sec:count}. The last three words also use $2$ and serve only as size data, where every block has at least two points.
-
-\begin{table}[htbp]
-\centering\small
-\renewcommand{\arraystretch}{1.13}
-\caption{$O=Hw$, $S_w$ is the word stabilizer in the full symmetric group, and $J_w=S_w\cap\Stab(O)$.}\label{tab:cert}
-\begin{tabular}{@{}lrrlrrr@{}}
-\toprule
-$H$ & Degree & $|H|$ &\hspace{4pt} $w$ & $|O|$ & $|S_w|$ & $|J_w|$\\
-\midrule
-$C_3$ &3&3&\texttt{301}&3&1&1\\
-$C_5$ &5&5&\texttt{30011}&5&4&1\\
-$\mathrm{AGL}(1,5)$ &5&20&\texttt{30110}&10&4&2\\
-$\mathrm{AGL}(1,8)$ &8&56&\texttt{30000111}&56&144&1\\
-$\mathrm{A}\Gamma\mathrm{L}(1,8)$ &8&168&\texttt{30001011}&56&144&3\\
-$\mathrm{P}\Gamma\mathrm{L}(2,8)$ &9&1512&\texttt{300010111}&126&576&12\\
-$\mathrm{AGL}(1,9)$ &9&72&\texttt{300001111}&72&576&1\\
-$\mathrm{ASL}(2,3)$ &9&216&\texttt{301000111}&72&576&3\\
-\midrule
-$\mathrm{PGL}(2,5)$ &6&120&\texttt{300122}&60&4&2\\
-$\mathrm{PSL}(2,8)$ &9&504&\texttt{300010122}&252&96&2\\
-$\mathrm{PGL}(2,9)$ &10&720&\texttt{3000111022}&360&288&2\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\fpfbold{Coordinates.}
-Use translations modulo the prime for $C_3,C_5$. Use $u^3+u+1=0$ over $\FF_2$ for $\FF_8$ and $u^2+1=0$ over $\FF_3$ for $\FF_9$. Number elements by reading polynomial coefficients as base two or three digits with the constant term least significant. In $\FF_3^2$ label $(a,b)$ by $a+3b$. The last point of a projective line is $\infty$. Affine maps are $x\mapsto ax+b$ with $a\ne0$. Use all translations together with linear maps of determinant one for the special affine group. Projective maps are fractional linear maps induced by nonsingular two-by-two matrices. In characteristic two $\mathrm{PSL}(2,8)=\mathrm{PGL}(2,8)$. For semilinear groups add the Frobenius automorphism.
-
-\fpfbold{Counting.}
-Put $C_a=\{i:w_i=a\}$. Enumerate $H$ and form $O$ by removing duplicate images. For each $\sigma\in\prod_a\Sym(C_a)$, test whether $(v_{\sigma(i)})_i\in O$ for every $v\in O$. The number of successes is $|J_w|$, with at most $576$ candidates per row. Since $H\le\Stab(O)$ acts transitively on $O$,
-\[
-                |\Stab(O)|=|O|\,|J_w|=|H|.
-\]
-Thus the listed group is exactly the full stabilizer.
-
-\subsection{The three exclusions}
-For the last three groups $H$, take the respective proper overgroups
-$K=S_6,\mathrm{P}\Gamma\mathrm{L}(2,8),\mathrm{P}\Gamma\mathrm{L}(2,9)$.
-For all words with a single $3$ and only $0,1$ elsewhere, compare $Hw=Kw$ orbit by orbit. In increasing order of the number of ones the counts are
-\[
-\begin{array}{c|r|c}
- H&\text{Flags}&\text{Orbit counts by rank}\\ \hline
- \mathrm{PGL}(2,5)&192&(1,1,1,1,1,1)\\
- \mathrm{PSL}(2,8)&2304&(1,1,1,1,2,1,1,1,1)\\
- \mathrm{PGL}(2,9)&5120&(1,1,1,2,3,3,2,1,1,1)
-\end{array}
-\]
-
-Each word gives $(x,D)$ with $x\notin D$, hence two actual table positions $(D,x)$ and $(D\cup\{x\},x)$. Thus $H,K$ have identical orbits on all positions, giving $H<K\le\wh H$. Every $H$-equivariant table is $K$-equivariant, so its full group cannot be $H$.
 
 \begin{thebibliography}{9}\small
 \bibitem{project} \href{https://github.com/subfish-zhou/group-boolean-representations-fixedpoints}{\texttt{subfish-zhou/group-boolean-representations-fixedpoints}}, the project and complementary-row construction.

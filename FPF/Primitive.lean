@@ -1,5 +1,5 @@
 import FPF.Parity
-import FPF.Certificates
+import FPF.Models
 
 /-!
 # The external primitive classification and its application
@@ -9,8 +9,8 @@ and permutation groups defined by unordered relations*, J. Algebraic
 Combin. 35 (2012), 547–564, Theorems 2.6 and 4.2. We use only the
 exhaustion of the primitive groups not containing the alternating group
 which are not stabilizers of set families. The ten permutation actions
-are specified by generators up to relabeling, not by their abstract
-isomorphism types. No conclusion about pointed orbits is part of DVS.
+are specified by coordinate formulas up to relabeling in FPF.Models.
+No conclusion about pointed orbits is part of DVS.
 
 DVS is an explicit premise, not a new axiom. The proof of the induction
 and the checks of all ten entries are included here and in the imports.
@@ -28,7 +28,7 @@ def FamilyGroup {X : Type u} (H : Subgroup (Perm X)) : Prop :=
 /-- The part of the published classification used in this development. -/
 def DVS : Prop :=
   ∀ {X : Type u} [Fintype X] [DecidableEq X] (H : Subgroup (Perm X)),
-    IsPreprimitive H X → ¬alternatingGroup X ≤ H → FamilyGroup H ∨ Exceptional H
+    IsPreprimitive H X → ¬alternatingGroup X ≤ H → FamilyGroup H ∨ Actions.Listed H
 
 variable {V : Type u} {G : Subgroup (Perm V)}
 
@@ -42,7 +42,9 @@ theorem primitive_binary [Finite V] (dvs : DVS.{u}) (hp : IsPreprimitive G V)
   let _ := Fintype.ofFinite V
   by_cases h : alternatingGroup V ≤ G
   · exact binary_of_alternating h hc
-  exact (dvs G hp h).elim FamilyGroup.binary (fun e => (e.many hc).binary (by positivity))
+  rcases dvs G hp h with hR | e
+  · exact hR.binary
+  · exact ((listed_iff_exceptional.mp e).many hc).binary (by positivity)
 
 /-- All finite actions, including those not closed on positions. -/
 theorem tests [Finite V] (dvs : DVS.{u}) (G : Subgroup (Perm V)) : Tests G :=
