@@ -478,7 +478,7 @@ The subject is exact representation of finite permutation actions by total Boole
 | 2012 | Dalla Volta and Siemons investigate relation groups and orbit equivalence. |
 | 2017 | Hsiung studies Boolean paradoxes via transition functions and revision periods. |
 | 2021 | Hsiung studies the symmetry of no-no type paradoxes. |
-| 2026 | Cao and Hsiung establish the alternating-group limitation and pose the two general representation questions. |
+| 2024/6 | Cao and Hsiung establish the alternating-group limitation and pose the two general representation questions. |
 | December 2026 | The present manuscripts give the pointed-subset closure criterion, the three-color and FPF results, and exact fixed-point prescriptions; the Lean development formalizes the components indicated above. |
 
 ## References
